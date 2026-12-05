@@ -1,0 +1,115 @@
+HPA CPU 路径与单副本容量预留：验证记录
+时间：2026-12-04（Asia/Shanghai）
+范围：只操作 namespace other-clue；未改 homework5/custom.metrics.k8s.io 或其他 namespace。
+
+交付物/修改分支
+MODIFIED_FILE: E:\桌面\课业\大三上\云计算\大作业\the-other-clue\deploy\k8s\autoscaling\api-hpa-cpu.yaml
+DIFF_FILE: E:\桌面\课业\大三上\云计算\大作业\the-other-clue\变更记录\20261204_CPU_HPA\DIFF_FILE.diff
+VERIFICATION: E:\桌面\课业\大三上\云计算\大作业\the-other-clue\变更记录\20261204_CPU_HPA\VERIFICATION.txt
+ROLLBACK: E:\桌面\课业\大三上\云计算\大作业\the-other-clue\变更记录\20261204_CPU_HPA\ROLLBACK.sh
+
+变更字段
+- HPA 使用 autoscaling/v2 Resource/cpu，averageUtilization=70；minReplicas=1、maxReplicas=2；scaleUp每120秒最多增加1 Pod；scaleDown稳定窗口300秒。
+- quota.yaml: limits.cpu 600m -> 700m；limits.memory 1536Mi -> 1728Mi；requests.cpu=200m、requests.memory=1Gi、pods=8保持不变。
+- ecs-low/kustomization.yaml 加入 ../../autoscaling/api-hpa-cpu.yaml。
+- 第二个 API Pod 按当前模板需额外 requests 30m/160Mi、limits 100m/288Mi。扩为2副本后，配额预计 requests.cpu 170m/200m，requests.memory 992Mi/1Gi，limits.cpu 700m/700m，limits.memory 1728Mi/1728Mi，Pods 6/8。
+
+原文件哈希（备份保留）
+quota.yaml SHA256 444364D4A5940DFB3DC677C29968B55950A694576D3F7CB4D2291716A59DCC3D
+kustomization.yaml SHA256 D58143CF71395157A4CDA85D72E00035F7BB709FF7F3D82194F3C36645CCAC24
+api-hpa-EXPERIMENTAL.yaml SHA256 9DAE46ED1E5396B58AB1D04BB49FE2D69E18BE6927BD6F3E5F2941E769E9D50（源文件未覆盖）
+
+BASELINE（集群只读/服务端 dry-run）
+命令/输入：
+export KUBECONFIG=/etc/kubernetes/admin.conf
+kubectl apply --dry-run=server -f - <<'EOF'
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: other-clue-api, namespace: other-clue}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: other-clue-api}
+  minReplicas: 1
+  maxReplicas: 3
+  metrics:
+    - type: Pods
+      pods:
+        metric: {name: game_business_requests_per_second}
+        target: {type: AverageValue, averageValue: "1"}
+  behavior:
+    scaleDown: {stabilizationWindowSeconds: 300}
+EOF
+kubectl get --raw "/apis/custom.metrics.k8s.io/v1beta1/namespaces/other-clue/pods/*/game_business_requests_per_second"
+字面输出：
+horizontalpodautoscaler.autoscaling/other-clue-api created (server dry run)
+HPA_DRY_RUN_EXIT=0
+Error from server (NotFound): the server could not find the metric game_business_requests_per_second for pods
+METRIC_READ_EXIT=1
+结论：旧 HPA 对象格式被 API Server 接受，但运行指标不存在。
+
+MODIFIED（服务端 dry-run）
+命令1：kubectl patch resourcequota other-clue-budget -n other-clue --type=merge --dry-run=server -p '{"spec":{"hard":{"limits.cpu":"700m","limits.memory":"1728Mi"}}}'
+字面输出：resourcequota/other-clue-budget patched (server dry run)
+QUOTA_DRY_RUN_EXIT=0
+命令2/输入：
+kubectl apply --dry-run=server -f - <<'EOF'
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: other-clue-api
+  namespace: other-clue
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: other-clue-api
+  minReplicas: 1
+  maxReplicas: 2
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 60
+      selectPolicy: Max
+      policies:
+        - type: Pods
+          value: 1
+          periodSeconds: 120
+    scaleDown:
+      stabilizationWindowSeconds: 300
+EOF
+字面输出：horizontalpodautoscaler.autoscaling/other-clue-api created (server dry run)
+HPA_DRY_RUN_EXIT=0
+命令3：kubectl top pods -n other-clue
+字面输出：mysql-0 6m 455Mi; other-clue-api-58d778bd46-skd4k 2m 128Mi; other-clue-frontend-554dc5b76c-n44h8 1m 3Mi; other-clue-prometheus-5487bcb9b9-hvb5r 1m 23Mi; other-clue-worker-77b8848bf-j9wbv 4m 118Mi
+METRICS_PROBE_EXIT=0
+本地 PowerShell 静态断言输出：PASS: CPU HPA, one-replica cap, quota headroom, and overlay reference。
+
+MODIFIED（live apply，只限 other-clue）
+命令1：kubectl patch resourcequota other-clue-budget -n other-clue --type=merge -p '{"spec":{"hard":{"limits.cpu":"700m","limits.memory":"1728Mi"}}}'
+输出：resourcequota/other-clue-budget patched
+退出码：QUOTA_PATCH_EXIT=0
+命令2/输入：kubectl apply -f - <<'EOF'（上文同一份 CPU HPA YAML，Resource/cpu=70%、maxReplicas=2）
+输出：horizontalpodautoscaler.autoscaling/other-clue-api created
+退出码：HPA_APPLY_EXIT=0
+
+最终验证（live）
+命令：kubectl get hpa other-clue-api -n other-clue；kubectl get resourcequota other-clue-budget -n other-clue -o wide；kubectl get deploy other-clue-api -n other-clue -o wide；kubectl top node；kubectl top pods -n other-clue
+输出：HPA TARGETS cpu: 6%/70%, MINPODS=1, MAXPODS=2, REPLICAS=1；API READY=1/1；quota requests.cpu=140m/200m, requests.memory=832Mi/1Gi, limits.cpu=600m/700m, limits.memory=1440Mi/1728Mi, pods=5/8；node CPU=123m (6%), memory=2333Mi (66%)。
+HPA status：AbleToScale=True/ReadyForNewScale；ScalingActive=True/ValidMetricFound；ScalingLimited=False/DesiredWithinRange；currentReplicas=1、desiredReplicas=1；近期平均CPU utilization读数10%（3m），随后CLI目标读数6%，均低于70%。事件：No resources found in other-clue namespace。
+结果/退出码：指标链路正常，HPA计算成功并保持1副本。没有人工压测或强制扩到2副本，以免在单节点资源请求已96%时造成多余占用；真实负载触发scale-out/scale-in仍未验证。
+
+ROLLBACK（隔离副本/fake kubectl，不触碰live cluster）
+测试输入：TEST=/tmp/rollback-copy-test；REC="$TEST/变更记录/20261204_CPU_HPA"；先在测试副本写入 originals/quota.yaml 与 originals/kustomization.yaml、三份“modified”占位文件和 fake-kubectl（只记录参数并返回0），然后执行：
+chmod +x "$REC/ROLLBACK.sh"
+PROJECT_DIR="$TEST" KUBECTL="$TEST/fake-kubectl" KLOG="$TEST/calls.log" "$REC/ROLLBACK.sh"
+cmp "$REC/originals/quota.yaml" "$TEST/deploy/k8s/overlays/ecs-low/quota.yaml"
+cmp "$REC/originals/kustomization.yaml" "$TEST/deploy/k8s/overlays/ecs-low/kustomization.yaml"
+test ! -e "$TEST/deploy/k8s/autoscaling/api-hpa-cpu.yaml"
+字面输出：Rollback complete: HPA removed; API replicas set to 1; quota limits restored; local manifests restored.; ROLLBACK_COPY_EXIT=0; RESTORED=PASS; SCRIPT_EXECUTABLE=yes。
+fake-kubectl 调用：-n other-clue delete hpa other-clue-api --ignore-not-found；-n other-clue scale deployment/other-clue-api --replicas=1；-n other-clue rollout status deployment/other-clue-api --timeout=180s；-n other-clue patch resourcequota other-clue-budget --type=merge -p '{"spec":{"hard":{"limits.cpu":"600m","limits.memory":"1536Mi"}}}'。
+恢复行为/状态：两个测试副本 manifest 与 originals 比较一致，测试副本中的新 HPA 文件已删除，测试脚本退出0；live 集群未回滚，保留本次目标状态。

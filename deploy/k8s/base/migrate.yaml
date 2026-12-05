@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: Job
+metadata: {name: other-clue-migrate-v1}
+spec:
+  backoffLimit: 6
+  template:
+    metadata: {labels: {app: other-clue-migration}}
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: migrate
+          image: other-clue-backend:3.0.0
+          imagePullPolicy: IfNotPresent
+          command: ["python", "migrate.py"]
+          envFrom: [{configMapRef: {name: other-clue-config}}]
+          env:
+            - name: DATABASE_URL
+              valueFrom: {secretKeyRef: {name: other-clue-secrets, key: database-url}}
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 512Mi}

@@ -1,0 +1,15 @@
+# EXPERIMENTAL: placeholder target, do not apply before baseline calibration.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: other-clue-api, namespace: other-clue}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: other-clue-api}
+  minReplicas: 1
+  maxReplicas: 3
+  metrics:
+    - type: Pods
+      pods:
+        metric: {name: game_business_requests_per_second}
+        target: {type: AverageValue, averageValue: "1"}
+  behavior:
+    scaleDown: {stabilizationWindowSeconds: 300}

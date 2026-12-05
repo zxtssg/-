@@ -1,0 +1,19 @@
+--- deploy/k8s/overlays/ecs-low/quota.yaml (original)
++++ deploy/k8s/overlays/ecs-low/quota.yaml (modified)
+- limits.cpu: 600m
+- limits.memory: 1536Mi
++ limits.cpu: 700m
++ limits.memory: 1728Mi
+  requests.cpu: 200m (unchanged)
+  requests.memory: 1Gi (unchanged)
+  pods: "8" (unchanged)
+
+--- deploy/k8s/overlays/ecs-low/kustomization.yaml
+- resources: [../../base, quota.yaml]
++ resources: [../../base, quota.yaml, ../../autoscaling/api-hpa-cpu.yaml]
+
+--- deploy/k8s/autoscaling/api-hpa-EXPERIMENTAL.yaml -> deploy/k8s/autoscaling/api-hpa-cpu.yaml
+- metrics: Pods/game_business_requests_per_second (custom.metrics.k8s.io, unavailable)
+- maxReplicas: 3
++ metrics: Resource/cpu, averageUtilization: 70 (metrics.k8s.io)
++ maxReplicas: 2; scaleUp: at most 1 pod/120s; scaleDown stabilization: 300s

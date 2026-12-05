@@ -1,0 +1,9 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+COPY main.py migrate.py ./
+COPY forensics_workerfix.py ./forensics.py
+COPY case_data ./case_data
+ENV PYTHONUNBUFFERED=1 AUTO_CREATE_SCHEMA=0 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+CMD ["python", "forensics.py"]

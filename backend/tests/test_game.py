@@ -76,7 +76,14 @@ def test_complete_case_permissions_and_persistence():
     assert next(x for x in board["cards"] if x["id"]=="L1")["x"]==242
     assert get(f"/rooms/{code}/notes",a).json()["body"]=="只给自己看的笔记"
     assert get(f"/rooms/{code}/questions",a).json()["unlocked"]
-    answers=[{"question_id":"source","option_id":"digital","clue_id":"R1"},{"question_id":"cause","option_id":"scheduled","clue_id":"E2"},{"question_id":"departure","option_id":"protect","clue_id":"R3"}]
+    # Correct answers without a computed report cannot obtain full credit.
+    no_report=[{"question_id":"source","option_id":"digital","clue_id":"R1"},{"question_id":"cause","option_id":"scheduled","clue_id":"E2"},{"question_id":"departure","option_id":"protect","clue_id":"R3"}]
+    assert post(f"/rooms/{code}/submissions",{"answers":no_report},a).json()['score']==2
+    import forensics
+    task=post(f"/rooms/{code}/analysis",{"start":4,"end":6,"method":"right"},a).json()
+    assert forensics.run_once()
+    assert post(f"/rooms/{code}/analysis/{task['id']}/publish",{},a).status_code==200
+    answers=[{"question_id":"source","option_id":"digital","clue_id":"F"+str(task['id'])},{"question_id":"cause","option_id":"scheduled","clue_id":"E2"},{"question_id":"departure","option_id":"protect","clue_id":"R3"}]
     wrong=[dict(x) for x in answers];wrong[0]["option_id"]="tape"
     sub=post(f"/rooms/{code}/submissions",{"answers":wrong},a).json()
     assert sub["score"]==2 and not sub["can_reveal"]
@@ -87,7 +94,7 @@ def test_complete_case_permissions_and_persistence():
     main.engine.dispose()
     final=get(f"/rooms/{code}/result",c)
     assert final.status_code==200 and "数字" in final.json()["truth"]
-    assert len(final.json()["contributions"])==5
+    assert len(final.json()["contributions"])==6
     assert client.delete(f"/api/rooms/{code}/links/{linkid}",headers={"Authorization":"Bearer "+a}).status_code==200
     assert get(f"/rooms/{code}/board",c).json()["links"]==[]
 

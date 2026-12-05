@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: other-clue-budget
+  namespace: other-clue
+spec:
+  hard:
+    requests.cpu: 200m
+    limits.cpu: 700m
+    requests.memory: 1Gi
+    limits.memory: 1728Mi
+    pods: "8"

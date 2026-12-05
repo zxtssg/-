@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: other-clue-config}
+data:
+  AUTO_CREATE_SCHEMA: "0"
+  DB_POOL_SIZE: "5"
+  DB_MAX_OVERFLOW: "5"
+  DB_POOL_RECYCLE: "1800"
+  DEPLOYMENT_MODE: kubernetes
+  WORKER_LEASE_SECONDS: "300"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"

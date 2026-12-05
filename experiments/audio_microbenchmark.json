@@ -1,0 +1,62 @@
+{
+  "recorded_at_utc": "2026-12-02T13:12:22.312786+00:00",
+  "machine": "Windows-11-10.0.26200-SP0",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "python": "3.13.12",
+  "mode": "isolated algorithm microbenchmark",
+  "sample": {
+    "start": 4,
+    "end": 6,
+    "method": "right",
+    "audio_bytes": 705644,
+    "algorithm": "fft-stereo-v1"
+  },
+  "cold_audio_generation": {
+    "wall_seconds": 0.1146152000001166,
+    "cpu_seconds": 0.125
+  },
+  "cached_audio_access": {
+    "wall_seconds": 1.3999961083754897e-06,
+    "cpu_seconds": 0.0
+  },
+  "cold_analyse": {
+    "wall_seconds": 0.016678700005286373,
+    "cpu_seconds": 0.015625
+  },
+  "result_json_serialization": {
+    "wall_seconds": 0.0006233000021893531,
+    "cpu_seconds": 0.0
+  },
+  "hot_analyse_runs": [
+    {
+      "wall_seconds": 0.015746300006867386,
+      "cpu_seconds": 0.015625
+    },
+    {
+      "wall_seconds": 0.01670880000165198,
+      "cpu_seconds": 0.015625
+    },
+    {
+      "wall_seconds": 0.016187999994144775,
+      "cpu_seconds": 0.015625
+    },
+    {
+      "wall_seconds": 0.016080800007330254,
+      "cpu_seconds": 0.015625
+    },
+    {
+      "wall_seconds": 0.016073000006144866,
+      "cpu_seconds": 0.015625
+    }
+  ],
+  "hot_analyse_median_wall_seconds": 0.016080800007330254,
+  "process_rss_bytes_at_end": 143249408,
+  "not_measured": [
+    "database io",
+    "queue wait",
+    "end-to-end latency",
+    "multi-worker throughput",
+    "CPU utilization over time"
+  ],
+  "note": "Direct repeated algorithm calls are microbenchmark samples, not production requests; no sleeps or synthetic CPU work."
+}

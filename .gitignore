@@ -7,3 +7,15 @@ backend/.pytest_cache/
 backend/tests/__pycache__/
 backend/*.sqlite3
 
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+experiments/*.sqlite3
+experiments/test-tmp/
+experiments/__pycache__/
+load-tests/__pycache__/
+snapshot.sql
+*.py[cod]
+

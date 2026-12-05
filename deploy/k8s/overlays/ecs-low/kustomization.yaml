@@ -1,0 +1,44 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: [../../base, quota.yaml, ../../autoscaling/api-hpa-cpu.yaml]
+patches:
+  - target: {kind: StatefulSet, name: mysql}
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/resources
+        value: {requests: {cpu: 50m, memory: 320Mi}, limits: {cpu: 200m, memory: 512Mi}}
+      - op: replace
+        path: /spec/template/spec/containers/0/image
+        value: docker.m.daocloud.io/library/mysql:8.4
+  - target: {kind: Deployment, name: other-clue-api}
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/resources
+        value: {requests: {cpu: 30m, memory: 160Mi}, limits: {cpu: 100m, memory: 288Mi}}
+      - op: replace
+        path: /spec/template/spec/containers/0/image
+        value: localhost/other-clue-backend:3.0.0
+  - target: {kind: Deployment, name: other-clue-worker}
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/resources
+        value: {requests: {cpu: 30m, memory: 192Mi}, limits: {cpu: 150m, memory: 320Mi}}
+      - op: replace
+        path: /spec/template/spec/containers/0/image
+        value: localhost/other-clue-backend:3.0.0
+  - target: {kind: Deployment, name: other-clue-frontend}
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/resources
+        value: {requests: {cpu: 10m, memory: 32Mi}, limits: {cpu: 50m, memory: 64Mi}}
+      - op: replace
+        path: /spec/template/spec/containers/0/image
+        value: localhost/other-clue-frontend:3.0.0
+  - target: {kind: Job, name: other-clue-migrate-v1}
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/resources
+        value: {requests: {cpu: 20m, memory: 128Mi}, limits: {cpu: 100m, memory: 256Mi}}
+      - op: replace
+        path: /spec/template/spec/containers/0/image
+        value: localhost/other-clue-backend:3.0.0

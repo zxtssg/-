@@ -1,0 +1,35 @@
+{
+  "recorded_at_utc": "2026-12-02T13:16:12.630598+00:00",
+  "environment": "local Windows, temporary SQLite, one API process, one Worker process",
+  "poll_interval_seconds": 0.1,
+  "runs": [
+    {
+      "task_id": 1,
+      "method": "right",
+      "create_http_seconds": 1.4385620999964885,
+      "end_to_end_observed_seconds": 2.4482967000076314,
+      "queue_wait_seconds": 0.735982,
+      "worker_duration_seconds": 0.14423099999839906,
+      "status_read_http_seconds": 0.016118200001074
+    },
+    {
+      "task_id": 2,
+      "method": "left",
+      "create_http_seconds": 0.0253487000009045,
+      "end_to_end_observed_seconds": 1.0122703999950318,
+      "queue_wait_seconds": 0.837849,
+      "worker_duration_seconds": 0.05264999999781139,
+      "status_read_http_seconds": 0.019539499990059994
+    }
+  ],
+  "reuse": {
+    "same_task_id": true,
+    "request_seconds": 0.021661499995389022
+  },
+  "not_measured": [
+    "isolated database read/write times",
+    "resource utilization",
+    "throughput under concurrency"
+  ],
+  "note": "One cold right-channel task and one warm left-channel task; status polling adds up to 0.1s observation delay."
+}

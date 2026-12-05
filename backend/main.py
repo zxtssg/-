@@ -1,20 +1,31 @@
 from __future__ import annotations
-import hashlib, io, json, math, os, secrets, wave, struct
+import hashlib, io, json, math, os, secrets, wave, struct, time, hmac
+from threading import Lock
+from functools import lru_cache
+os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
+os.environ.setdefault('OMP_NUM_THREADS','1')
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from contextlib import contextmanager
-from typing import Optional
+from typing import Optional, Literal
 from fastapi import FastAPI, HTTPException, Header, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-from sqlalchemy import create_engine, String, Integer, Float, Text, ForeignKey, UniqueConstraint, select, func, text
+from sqlalchemy import create_engine, String, Integer, Float, Text, ForeignKey, UniqueConstraint, select, func, text, or_
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, Session
 
 ROOT = Path(__file__).resolve().parent
 CASE = json.loads((ROOT / "case_data" / "broadcast.json").read_text(encoding="utf-8"))
 CLUES = {c["id"]: c for c in CASE["clues"]}
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///" + (ROOT / "investigation.sqlite3").as_posix())
-engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False, "timeout": 30} if DATABASE_URL.startswith("sqlite") else {}, pool_pre_ping=True)
+engine_options = {'pool_pre_ping': True}
+if DATABASE_URL.startswith('sqlite'):
+    engine_options['connect_args']={'check_same_thread':False,'timeout':30}
+else:
+    engine_options.update(pool_size=int(os.getenv('DB_POOL_SIZE','5')),
+        max_overflow=int(os.getenv('DB_MAX_OVERFLOW','5')),
+        pool_recycle=int(os.getenv('DB_POOL_RECYCLE','1800')))
+engine = create_engine(DATABASE_URL, **engine_options)
 
 class Base(DeclarativeBase): pass
 def now(): return datetime.now(timezone.utc).isoformat()
@@ -78,9 +89,83 @@ class Submission(Base):
     score: Mapped[int] = mapped_column(Integer)
     created_at: Mapped[str] = mapped_column(String(40), default=now)
 
-Base.metadata.create_all(engine)
+from pydantic import BaseModel, Field, model_validator
+from sqlalchemy import LargeBinary
+
+class AnalysisTask(Base):
+    __tablename__='analysis_tasks'
+    id: Mapped[int] = mapped_column(primary_key=True)
+    room_id: Mapped[int] = mapped_column(ForeignKey('rooms.id'),index=True)
+    member_id: Mapped[int] = mapped_column(ForeignKey('members.id'),index=True)
+    clue_id: Mapped[str] = mapped_column(String(10))
+    params: Mapped[str] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(20),default='pending',index=True)
+    created_at: Mapped[str] = mapped_column(String(40),default=now)
+    started_at: Mapped[Optional[str]] = mapped_column(String(40),nullable=True)
+    finished_at: Mapped[Optional[str]] = mapped_column(String(40),nullable=True)
+    lease_until: Mapped[Optional[str]] = mapped_column(String(40),nullable=True)
+    worker: Mapped[Optional[str]] = mapped_column(String(100),nullable=True)
+    attempts: Mapped[int] = mapped_column(Integer,default=0)
+    duration_seconds: Mapped[Optional[float]] = mapped_column(Float,nullable=True)
+    error: Mapped[Optional[str]] = mapped_column(Text,nullable=True)
+    result: Mapped[Optional[str]] = mapped_column(Text,nullable=True)
+    audio: Mapped[Optional[bytes]] = mapped_column(LargeBinary(length=16777215),nullable=True)
+    note: Mapped[str] = mapped_column(Text,default='')
+    public: Mapped[int] = mapped_column(Integer,default=0)
+
+class AnalysisInput(BaseModel):
+    start: float = Field(ge=0,le=7.75,allow_inf_nan=False)
+    end: float = Field(ge=.25,le=8,allow_inf_nan=False)
+    method: str
+    @model_validator(mode='after')
+    def valid(self):
+        if self.end-self.start<.25 or self.method not in ('mix','left','right','difference'): raise ValueError('区间或方法无效')
+        return self
+
+def task_view(t):
+    return {'id':t.id,'clue_id':t.clue_id,'params':json.loads(t.params),'status':t.status,'created_at':t.created_at,'started_at':t.started_at,'finished_at':t.finished_at,'duration_seconds':t.duration_seconds,'error':t.error,'note':t.note,'public':bool(t.public),'result':json.loads(t.result) if t.result else None}
+
+def accessible_task(db,m,task_id,write=False):
+    t=db.get(AnalysisTask,task_id)
+    if not t or t.room_id!=m.room_id or (t.member_id!=m.id and (write or not t.public)): raise HTTPException(404,'报告不存在')
+    return t
+
+if os.getenv('AUTO_CREATE_SCHEMA', '1' if engine.dialect.name == 'sqlite' else '0') == '1':
+    Base.metadata.create_all(engine)
 app = FastAPI(title="另一份线索 API", docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173","http://127.0.0.1:5173"], allow_methods=["*"], allow_headers=["*"])
+
+# HTTP counters are process-local; unlike queue gauges, these can be summed across replicas.
+_http_lock=Lock()
+_http_counts={}
+_http_duration_sum=0.0
+_http_duration_count=0
+_business_counts={}
+_business_buckets={v:0 for v in (0.005,0.01,0.025,0.05,0.1,0.25,0.5,1.0,2.5,5.0)}
+_business_duration_sum=0.0
+_business_duration_count=0
+@app.middleware('http')
+async def record_http_metrics(request, call_next):
+    global _http_duration_sum, _http_duration_count, _business_duration_sum, _business_duration_count
+    started=time.perf_counter(); status=500
+    try:
+        response=await call_next(request);status=response.status_code
+        if os.getenv('EXPOSE_POD_NAME')=='1' and os.getenv('POD_NAME'): response.headers['X-Pod-Name']=os.environ['POD_NAME']
+        return response
+    finally:
+        duration=time.perf_counter()-started
+        method=request.method if request.method in ('GET','POST','PUT','DELETE','PATCH','OPTIONS','HEAD') else 'OTHER'
+        key=(method,str(status//100)+'xx')
+        with _http_lock:
+            _http_counts[key]=_http_counts.get(key,0)+1
+            _http_duration_count+=1
+            _http_duration_sum+=duration
+            if request.url.path.startswith('/api/rooms'):
+                _business_counts[key]=_business_counts.get(key,0)+1
+                _business_duration_count+=1;_business_duration_sum+=duration
+                for boundary in _business_buckets:
+                    if duration<=boundary:_business_buckets[boundary]+=1
+
 
 class NameInput(BaseModel):
     name: str = Field(min_length=1,max_length=32)
@@ -143,8 +228,107 @@ def room_view(db, room, member):
             "members":[{"id":m.id,"name":m.name,"role":m.role} for m in members],
             "roles":CASE["roles"],"shared_count":len(shared_ids(db,room.id))}
 
+@app.get('/api/live')
+def live(): return {'ok':True}
+
+@app.get('/api/ready')
 @app.get("/api/health")
-def health(): return {"ok":True}
+def health():
+    with engine.connect() as conn:
+        conn.execute(text("SELECT 1"))
+        conn.execute(text("SELECT id FROM analysis_tasks LIMIT 1"))
+    return {"ok":True}
+
+@app.get('/api/metrics', include_in_schema=False)
+def metrics():
+    # These are database-wide gauges: scrape exactly one API replica (do not sum replicas).
+    with Session(engine) as db:
+        counts=dict(db.execute(select(AnalysisTask.status,func.count(AnalysisTask.id)).group_by(AnalysisTask.status)).all())
+        completed=db.execute(select(AnalysisTask.created_at,AnalysisTask.started_at,AnalysisTask.duration_seconds).where(AnalysisTask.started_at.is_not(None))).all()
+    waits=[]; durations=[]
+    for created,started,duration in completed:
+        try: waits.append(max(0,(datetime.fromisoformat(started)-datetime.fromisoformat(created)).total_seconds()))
+        except (TypeError,ValueError): pass
+        if duration is not None: durations.append(duration)
+    lines=['# Database-wide gauges. Scrape one replica only.',
+        '# TYPE analysis_pending_tasks gauge',f"analysis_pending_tasks {counts.get('pending',0)}",
+        '# TYPE analysis_running_tasks gauge',f"analysis_running_tasks {counts.get('running',0)}",
+        '# TYPE analysis_failed_tasks gauge',f"analysis_failed_tasks {counts.get('failed',0)}",
+        '# TYPE analysis_succeeded_tasks gauge',f"analysis_succeeded_tasks {counts.get('succeeded',0)}",
+        '# TYPE analysis_duration_seconds_sum gauge',f'analysis_duration_seconds_sum {sum(durations):.6f}',
+        '# TYPE analysis_duration_seconds_count gauge',f'analysis_duration_seconds_count {len(durations)}',
+        '# TYPE analysis_queue_wait_seconds_sum gauge',f'analysis_queue_wait_seconds_sum {sum(waits):.6f}',
+        '# TYPE analysis_queue_wait_seconds_count gauge',f'analysis_queue_wait_seconds_count {len(waits)}']
+    with _http_lock:
+        counts_snapshot=dict(_http_counts); http_count=_http_duration_count; http_sum=_http_duration_sum
+        business_counts=dict(_business_counts); buckets=dict(_business_buckets); business_count=_business_duration_count; business_sum=_business_duration_sum
+    lines.extend(['# Process-local HTTP metrics; counters can be summed across replicas.',
+        '# TYPE http_requests_total counter'])
+    for (method,status_class),count in sorted(counts_snapshot.items()):
+        lines.append(f'http_requests_total{{method="{method}",status_class="{status_class}"}} {count}')
+    lines.extend(['# TYPE http_request_duration_seconds summary',
+        f'http_request_duration_seconds_sum {http_sum:.6f}',
+        f'http_request_duration_seconds_count {http_count}'])
+    lines.append('# TYPE game_business_requests_total counter')
+    for (method,status_class),count in sorted(business_counts.items()):
+        lines.append(f'game_business_requests_total{{method="{method}",status_class="{status_class}"}} {count}')
+    lines.append('# TYPE game_business_request_duration_seconds histogram')
+    for boundary,count in sorted(buckets.items()):
+        lines.append(f'game_business_request_duration_seconds_bucket{{le="{boundary}"}} {count}')
+    lines.extend([f'game_business_request_duration_seconds_bucket{{le="+Inf"}} {business_count}',
+        f'game_business_request_duration_seconds_sum {business_sum:.6f}',f'game_business_request_duration_seconds_count {business_count}'])
+    return Response('\n'.join(lines)+'\n',media_type='text/plain; version=0.0.4')
+
+# Administrator-only, read-only aggregate operations view. No tokens or case data are returned.
+_operations_lock=Lock()
+_operations_cache={}
+@app.get('/api/operations')
+def operations(response: Response, window: Literal['15m','30m','1h']='30m', authorization: Optional[str]=Header(default=None)):
+    expected=os.getenv('OPERATIONS_TOKEN','')
+    supplied=authorization[7:] if authorization and authorization.startswith('Bearer ') else ''
+    if not expected: raise HTTPException(503,'监控访问未配置')
+    if not supplied or not hmac.compare_digest(supplied.encode('utf8'),expected.encode('utf8')): raise HTTPException(401,'监控访问凭证无效')
+    response.headers['Cache-Control']='no-store'
+    with _operations_lock:
+        cached=_operations_cache.get(window)
+        if cached and time.monotonic()<cached['until']: return cached['value']
+        with Session(engine) as db:
+            counts=dict(db.execute(select(AnalysisTask.status,func.count(AnalysisTask.id)).group_by(AnalysisTask.status)).all())
+            avg=db.scalar(select(func.avg(AnalysisTask.duration_seconds)).where(AnalysisTask.status=='succeeded'))
+        mode=os.getenv('DEPLOYMENT_MODE','local')
+        if mode not in ('local','compose','kubernetes'): mode='unknown'
+        result={'mode':mode,'updated_at':now(),'prometheus':'未连接','tasks':{k:counts.get(k,0) for k in ('pending','running','succeeded','failed')},
+            'average_duration_seconds':float(avg) if avg is not None else None,
+            'api_ready':None,'worker_ready':None,'rps':None,'p95':None,'window':window,'series':{}}
+        address=os.getenv('PROMETHEUS_URL','').rstrip('/')
+        if address:
+            import httpx
+            try:
+                end=time.time()
+                expressions={
+                    'rps':'sum(rate(game_business_requests_total{status_class="2xx"}[2m]))',
+                    'p95':'histogram_quantile(0.95, sum(rate(game_business_request_duration_seconds_bucket[2m])) by (le))',
+                    'pending':'max(analysis_pending_tasks)'}
+                with httpx.Client(timeout=2.0,trust_env=False) as client:
+                    for name,query in expressions.items():
+                        response=client.get(address+'/api/v1/query_range',params={'query':query,'start':int(end-{'15m':900,'30m':1800,'1h':3600}[window]),'end':int(end),'step':60})
+                        response.raise_for_status();payload=response.json()
+                        if payload.get('status')!='success': raise ValueError('Prometheus query failed')
+                        rows=payload.get('data',{}).get('result',[])
+                        points=[]
+                        if rows:
+                            for timestamp,value in rows[0].get('values',[]):
+                                try:
+                                    value=float(value)
+                                    if math.isfinite(value): points.append([float(timestamp),value])
+                                except (TypeError,ValueError): pass
+                        result['series'][name]=points
+                        if name in ('rps','p95') and points:result[name]=points[-1][1]
+                result['prometheus']='已连接'
+            except Exception:
+                result['prometheus']='连接失败';result['series']={};result['rps']=None;result['p95']=None
+        _operations_cache[window]={'until':time.monotonic()+10,'value':result}
+        return result
 
 @app.post("/api/rooms")
 def create_room(data: NameInput):
@@ -165,10 +349,10 @@ def join_room(data: JoinInput):
     with Session(engine) as db:
         begin_locked(db)
         room=room_for(db,data.code)
-        if engine.dialect.name != "sqlite": db.execute(select(Room).where(Room.id==room.id).with_for_update())
+        if engine.dialect.name != "sqlite": db.refresh(room,with_for_update=True)
         if room.status=="revealed": raise HTTPException(409,"案件已经揭晓")
-        count=db.scalar(select(func.count(Member.id)).where(Member.room_id==room.id))
-        if count>=3: raise HTTPException(409,"房间已满")
+        members=db.scalars(select(Member.id).where(Member.room_id==room.id).with_for_update()).all()
+        if len(members)>=3: raise HTTPException(409,"房间已满")
         db.add(Member(room_id=room.id,name=name,token_hash=digest(token))); db.commit()
         return {"code":room.code,"token":token}
 
@@ -183,11 +367,13 @@ def choose_role(code: str, data: RoleInput, authorization: Optional[str]=Header(
     with Session(engine) as db:
         begin_locked(db)
         m=membership(db,code,authorization)
-        if engine.dialect.name != "sqlite": db.execute(select(Room).where(Room.id==m.room_id).with_for_update())
+        if engine.dialect.name != "sqlite":
+            db.execute(select(Room).where(Room.id==m.room_id).with_for_update())
+            db.refresh(m,with_for_update=True)
         if m.role:
             if m.role==data.role: return {"role":m.role}
             raise HTTPException(409,"身份已锁定")
-        if db.scalar(select(Member).where(Member.room_id==m.room_id,Member.role==data.role)): raise HTTPException(409,"该身份已被选择")
+        if db.scalar(select(Member).where(Member.room_id==m.room_id,Member.role==data.role).with_for_update()): raise HTTPException(409,"该身份已被选择")
         m.role=data.role; db.commit(); return {"role":data.role}
 
 @app.get("/api/rooms/{code}/clues")
@@ -205,6 +391,7 @@ def get_clue(code: str, clue_id: str, authorization: Optional[str]=Header(defaul
         if not can_read(db,m,clue_id): raise HTTPException(404,"线索不存在")
         return clue_view(CLUES[clue_id])
 
+@lru_cache(maxsize=1)
 def sound():
     # Original synthesized signal: three knocks, a bell and a little radio hiss.
     rate=22050; duration=8
@@ -221,7 +408,18 @@ def sound():
             if 0<=dt<2.4: v+=0.25*math.exp(-dt*2.1)*(math.sin(2*math.pi*1050*dt)+.35*math.sin(2*math.pi*1575*dt))
             frames.append(struct.pack("<h",int(max(-1,min(1,v))*32767)))
         w.writeframes(b"".join(frames))
-    return out.getvalue()
+    # Keep the original knocks and bell; embed a real, localised right-channel tone.
+    import numpy as np
+    with wave.open(io.BytesIO(out.getvalue()), 'rb') as src:
+        mono=np.frombuffer(src.readframes(src.getnframes()),dtype='<i2').astype(np.float64)/32768
+    t=np.arange(len(mono))/rate
+    tone=np.where((t>=4)&(t<6),0.12*np.sin(2*np.pi*2400*t),0)
+    stereo=np.column_stack((mono,mono+tone))
+    result=io.BytesIO()
+    with wave.open(result,'wb') as w:
+        w.setnchannels(2);w.setsampwidth(2);w.setframerate(rate)
+        w.writeframes((np.clip(stereo,-1,1)*32767).astype('<i2').tobytes())
+    return result.getvalue()
 
 @app.get("/api/rooms/{code}/clues/{clue_id}/audio")
 def audio(code: str, clue_id: str, authorization: Optional[str]=Header(default=None)):
@@ -257,7 +455,7 @@ def share(code: str, data: ShareInput, authorization: Optional[str]=Header(defau
         if engine.dialect.name != "sqlite": db.execute(select(Room).where(Room.id==m.room_id).with_for_update())
         c=CLUES.get(data.clue_id)
         if not c or c["role"]!=m.role: raise HTTPException(403,"不能公开其他身份的线索")
-        old=db.scalar(select(Shared).where(Shared.room_id==m.room_id,Shared.clue_id==data.clue_id))
+        old=db.scalar(select(Shared).where(Shared.room_id==m.room_id,Shared.clue_id==data.clue_id).with_for_update())
         if not old:
             n=db.scalar(select(func.count(Shared.id)).where(Shared.room_id==m.room_id))
             db.add(Shared(room_id=m.room_id,clue_id=data.clue_id,member_id=m.id,x=45+(n%3)*225,y=40+(n//3)*210)); db.commit()
@@ -271,7 +469,18 @@ def board(code: str, authorization: Optional[str]=Header(default=None)):
         cards=[]
         for s in shares:
             owner=db.get(Member,s.member_id)
-            cards.append({**clue_view(CLUES[s.clue_id]),"x":s.x,"y":s.y,"shared_by":owner.name,"shared_role":owner.role,"shared_at":s.created_at})
+            if s.clue_id.startswith('F'):
+                t=db.get(AnalysisTask,int(s.clue_id[1:]))
+                if not t or not t.public or t.room_id!=m.room_id: continue
+                res=json.loads(t.result); peaks=', '.join(str(p['hz'])+' Hz' for p in res['peaks'][:4])
+                params=json.loads(t.params)
+                rows=res.get('heatmap',[])
+                bands=[max((max(row,default=0) for row in rows[i:i+4]),default=0) for i in range(0,len(rows),4)]
+                scale=max(bands,default=0) or 1
+                spectrum=[round(v/scale,4) for v in bands]
+                card={'id':s.clue_id,'type':'report','title':'声学分析报告 #'+str(t.id),'summary':'频率峰值：'+peaks,'source':'最后一段节目 / '+params['method'],'time':t.finished_at,'content':f"区间 {params['start']}–{params['end']} 秒；频率峰值：{peaks}。\n调查备注：{t.note}",'spectrum':spectrum}
+            else: card=clue_view(CLUES[s.clue_id])
+            cards.append({**card,"x":s.x,"y":s.y,"shared_by":owner.name,"shared_role":owner.role,"shared_at":s.created_at})
         links=db.scalars(select(Link).where(Link.room_id==m.room_id)).all()
         messages=db.scalars(select(Message).where(Message.room_id==m.room_id).order_by(Message.id)).all()
         return {"cards":cards,"links":[{"id":l.id,"a":l.a,"b":l.b,"relation":l.relation,"reason":l.reason} for l in links],
@@ -295,7 +504,7 @@ def add_link(code: str, data: LinkInput, authorization: Optional[str]=Header(def
         ids=shared_ids(db,m.room_id)
         if data.a not in ids or data.b not in ids: raise HTTPException(403,"只能关联公开证据")
         a,b=sorted([data.a,data.b])
-        old=db.scalar(select(Link).where(Link.room_id==m.room_id,Link.a==a,Link.b==b))
+        old=db.scalar(select(Link).where(Link.room_id==m.room_id,Link.a==a,Link.b==b).with_for_update())
         if old: raise HTTPException(409,"这两条证据已经关联")
         link=Link(room_id=m.room_id,a=a,b=b,relation=data.relation,reason=data.reason.strip()); db.add(link); db.commit(); return {"id":link.id}
 
@@ -316,6 +525,13 @@ def message(code: str, data: TextInput, authorization: Optional[str]=Header(defa
         item=Message(room_id=m.room_id,member_id=m.id,body=body); db.add(item); db.commit()
         return {"id":item.id}
 
+def valid_forensic_report(db, room_id, clue_id):
+    if not clue_id.startswith('F') or not clue_id[1:].isdigit(): return False
+    t=db.get(AnalysisTask,int(clue_id[1:]))
+    if not t or t.room_id!=room_id or not t.public or t.status!='succeeded' or not t.result: return False
+    params=json.loads(t.params); result=json.loads(t.result)
+    return params['method'] in ('right','difference') and any(abs(p['hz']-2400)<20 and p['magnitude']>0.005 for p in result['peaks'])
+
 @app.get("/api/rooms/{code}/questions")
 def questions(code: str, authorization: Optional[str]=Header(default=None)):
     with Session(engine) as db:
@@ -332,7 +548,7 @@ def submit(code: str, data: SubmissionInput, authorization: Optional[str]=Header
         answer_map={a.question_id:a for a in data.answers}; score=0
         for q in CASE["questions"]:
             a=answer_map.get(q["id"])
-            if a and a.option_id==q["answer"] and a.clue_id in q["evidence"] and a.clue_id in ids: score+=1
+            if a and a.option_id==q['answer'] and a.clue_id in ids and (valid_forensic_report(db,m.room_id,a.clue_id) if q['id']=='source' else a.clue_id in q['evidence']): score+=1
         s=Submission(room_id=m.room_id,member_id=m.id,score=score); db.add(s); db.commit()
         return {"id":s.id,"score":score,"can_reveal":score==3}
 
@@ -349,5 +565,78 @@ def result(code: str, authorization: Optional[str]=Header(default=None)):
         m=membership(db,code,authorization); room=db.get(Room,m.room_id)
         if room.status!="revealed": raise HTTPException(403,"真相尚未揭晓")
         shares=db.scalars(select(Shared).where(Shared.room_id==room.id)).all()
-        return {"truth":CASE["truth"],"timeline":CASE["timeline"],"contributions":[{"role":db.get(Member,s.member_id).role,"name":db.get(Member,s.member_id).name,"clue_id":s.clue_id,"title":CLUES[s.clue_id]["title"]} for s in shares]}
+        return {"truth":CASE["truth"],"timeline":CASE["timeline"],"contributions":[{"role":db.get(Member,s.member_id).role,"name":db.get(Member,s.member_id).name,"clue_id":s.clue_id,"title":CLUES[s.clue_id]["title"] if s.clue_id in CLUES else "声学分析报告"} for s in shares]}
 
+
+@app.post('/api/rooms/{code}/analysis')
+def create_analysis(code: str, data: AnalysisInput, authorization: Optional[str]=Header(default=None)):
+    from forensics import VERSION
+    with Session(engine) as db:
+        begin_locked(db);m=membership(db,code,authorization)
+        if engine.dialect.name!='sqlite': db.execute(select(Room).where(Room.id==m.room_id).with_for_update())
+        if not can_read(db,m,'L1'): raise HTTPException(403,'无权分析这段录音')
+        params=json.dumps({**data.model_dump(),'version':VERSION,'content_sha256':hashlib.sha256(sound()).hexdigest()},sort_keys=True)
+        old=db.scalar(select(AnalysisTask).where(AnalysisTask.room_id==m.room_id,AnalysisTask.member_id==m.id,AnalysisTask.clue_id=='L1',AnalysisTask.params==params,AnalysisTask.status.in_(['pending','running','succeeded'])).order_by(AnalysisTask.id.desc()).with_for_update())
+        if old: return task_view(old)
+        active=db.scalars(select(AnalysisTask.id).where(AnalysisTask.member_id==m.id,AnalysisTask.status.in_(['pending','running'])).with_for_update()).all()
+        if len(active)>=3: raise HTTPException(429,'等待中的任务过多')
+        cutoff=(datetime.now(timezone.utc)-timedelta(minutes=1)).isoformat()
+        recent=db.scalars(select(AnalysisTask.id).where(AnalysisTask.member_id==m.id,AnalysisTask.created_at>=cutoff).with_for_update()).all()
+        if len(recent)>=12: raise HTTPException(429,'提交过于频繁，请稍后再试')
+        t=AnalysisTask(room_id=m.room_id,member_id=m.id,clue_id='L1',params=params);db.add(t);db.commit();db.refresh(t);return task_view(t)
+
+@app.get('/api/rooms/{code}/analysis')
+def list_analysis(code: str, authorization: Optional[str]=Header(default=None)):
+    with Session(engine) as db:
+        m=membership(db,code,authorization)
+        return [task_view(t) for t in db.scalars(select(AnalysisTask).where(AnalysisTask.room_id==m.room_id,or_(AnalysisTask.member_id==m.id,AnalysisTask.public==1)).order_by(AnalysisTask.id.desc())).all()]
+
+@app.get('/api/rooms/{code}/analysis-updates')
+def analysis_updates(code: str, authorization: Optional[str]=Header(default=None)):
+    with Session(engine) as db:
+        m=membership(db,code,authorization)
+        rows=db.execute(select(AnalysisTask.id,AnalysisTask.status).where(
+            AnalysisTask.room_id==m.room_id,AnalysisTask.member_id==m.id).order_by(AnalysisTask.id.desc()).limit(100)).all()
+        return [{'id':r.id,'status':r.status} for r in rows]
+
+@app.get('/api/rooms/{code}/analysis/{task_id}')
+def get_analysis(code: str, task_id: int, authorization: Optional[str]=Header(default=None)):
+    with Session(engine) as db:
+        m=membership(db,code,authorization);return task_view(accessible_task(db,m,task_id))
+
+@app.get('/api/rooms/{code}/analysis/{task_id}/audio')
+def analysis_audio(code: str, task_id: int, authorization: Optional[str]=Header(default=None)):
+    with Session(engine) as db:
+        m=membership(db,code,authorization);t=accessible_task(db,m,task_id)
+        if not t.audio: raise HTTPException(404,'音频尚未生成')
+        return Response(t.audio,media_type='audio/wav',headers={'Cache-Control':'no-store'})
+
+@app.put('/api/rooms/{code}/analysis/{task_id}/note')
+def analysis_note(code: str, task_id: int, data: TextInput, authorization: Optional[str]=Header(default=None)):
+    with Session(engine) as db:
+        m=membership(db,code,authorization);t=accessible_task(db,m,task_id,True)
+        if t.status!='succeeded': raise HTTPException(409,'结果尚未完成')
+        if t.public: raise HTTPException(409,'公开后的报告不可修改')
+        t.note=data.body;db.commit();return task_view(t)
+
+@app.post('/api/rooms/{code}/analysis/{task_id}/publish')
+def publish_analysis(code: str, task_id: int, authorization: Optional[str]=Header(default=None)):
+    with Session(engine) as db:
+        begin_locked(db);m=membership(db,code,authorization)
+        if engine.dialect.name!='sqlite': db.execute(select(Room).where(Room.id==m.room_id).with_for_update())
+        t=accessible_task(db,m,task_id,True)
+        if t.status!='succeeded': raise HTTPException(409,'结果尚未完成')
+        t.public=1
+        report_id='F'+str(t.id)
+        existing=db.scalar(select(Shared).where(Shared.room_id==m.room_id,Shared.clue_id==report_id).with_for_update())
+        if not existing:
+            n=db.scalar(select(func.count(Shared.id)).where(Shared.room_id==m.room_id))
+            db.add(Shared(room_id=m.room_id,clue_id=report_id,member_id=m.id,x=45+(n%3)*225,y=40+(n//3)*210))
+        db.commit();return task_view(t)
+
+@app.post('/api/rooms/{code}/analysis/{task_id}/retry')
+def retry_analysis(code: str, task_id: int, authorization: Optional[str]=Header(default=None)):
+    with Session(engine) as db:
+        m=membership(db,code,authorization);t=accessible_task(db,m,task_id,True)
+        if t.status!='failed' or t.attempts>=3: raise HTTPException(409,'不能重试此任务')
+        t.status='pending';t.error=None;db.commit();return task_view(t)
