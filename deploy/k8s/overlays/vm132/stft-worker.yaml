@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: stft-worker}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: stft-worker}}
+  template:
+    metadata: {labels: {app: stft-worker}}
+    spec:
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: worker
+          image: cloudclue-backend:vm132-p1b
+          command: ["python", "forensics.py"]
+          envFrom: [{configMapRef: {name: cloudclue-config}}]
+          env:
+            - name: DATABASE_URL
+              valueFrom: {secretKeyRef: {name: cloudclue-db, key: database-url}}
+          resources:
+            requests: {cpu: 100m, memory: 192Mi}
+            limits: {cpu: 500m, memory: 512Mi}
+          startupProbe:
+            exec: {command: ["python", "-c", "import os,time; assert os.path.exists('/tmp/other-clue-worker.heartbeat') and time.time()-os.path.getmtime('/tmp/other-clue-worker.heartbeat')<60"]}
+            periodSeconds: 5
+            failureThreshold: 24
+          readinessProbe:
+            exec: {command: ["python", "-c", "import os,time; assert os.path.exists('/tmp/other-clue-worker.heartbeat') and time.time()-os.path.getmtime('/tmp/other-clue-worker.heartbeat')<60"]}
+            periodSeconds: 15
+          livenessProbe:
+            exec: {command: ["python", "-c", "import os,time; assert os.path.exists('/tmp/other-clue-worker.heartbeat') and time.time()-os.path.getmtime('/tmp/other-clue-worker.heartbeat')<60"]}
+            periodSeconds: 15

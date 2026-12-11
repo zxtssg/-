@@ -5,8 +5,8 @@ metadata:
   namespace: other-clue
 spec:
   hard:
-    requests.cpu: 200m
-    limits.cpu: 700m
-    requests.memory: 1Gi
-    limits.memory: 1728Mi
-    pods: "8"
+    requests.cpu: 800m
+    limits.cpu: 1800m
+    requests.memory: 2Gi
+    limits.memory: 3Gi
+    pods: "10"

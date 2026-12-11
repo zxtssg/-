@@ -1,0 +1,59 @@
+# CloudClue Phase 3A autoscaling controller configuration.
+# Only replica counts are changed; per-worker CPU tiers stay fixed during 3A.
+mode: tara                 # fixed | queue | history | tara | hybrid | shadow
+active_confirmation: true   # must be true for non-shadow modes to PATCH Kubernetes
+interval_seconds: 5
+namespace: cloudclue
+api_url: http://10.43.36.183:8000
+operations_token_file: /home/ubuntu/cloudclue/.runtime/operations.token
+prometheus_url: http://10.43.214.77:9090
+kubeconfig: /home/ubuntu/cloudclue/.runtime/autoscaler-kubeconfig.json
+decisions_csv: /home/ubuntu/cloudclue/experiments/phase3a/controller_decisions_active.csv
+events_csv: /home/ubuntu/cloudclue/experiments/phase3a/scaling_events.csv
+
+pools:
+  asr:
+    deployment: asr-worker
+    task_type: asr
+    min_replicas: 1
+    max_replicas: 3
+    cpu_millicores: 1000
+    memory_mib: 512
+    drain_target_seconds: 25
+    queue_tasks_per_replica: 2
+    startup_grace_seconds: 15
+  stft:
+    deployment: stft-worker
+    task_type: stft
+    min_replicas: 1
+    max_replicas: 3
+    cpu_millicores: 500
+    memory_mib: 512
+    drain_target_seconds: 20
+    queue_tasks_per_replica: 3
+    startup_grace_seconds: 10
+
+guards:
+  scale_up_consecutive: 2
+  scale_down_stabilization_seconds: 90
+  cooldown_seconds: 45
+  oldest_wait_guard_seconds: 40
+  cpu_throttle_guard_ratio: 0.25
+  work_anomaly_factor: 8
+  pending_work_cap_seconds: 900
+
+resources:
+  quota_name: cloudclue-budget
+  reserve_memory_mib: 96
+  reserve_cpu_millicores: 200
+
+cost_model:
+  directory: /home/ubuntu/cloudclue/controller/models
+  stft_fallback_seconds: 0.09
+  asr_fallback_seconds: 2.2
+
+forecast:
+  model_directory: /home/ubuntu/cloudclue/controller/models
+  horizon_seconds: 60
+  history_mean_cost_seconds: 2.2
+  enabled: true
