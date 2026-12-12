@@ -1,0 +1,13 @@
+# Merge into a chart version selected and verified for the target cluster.
+rules:
+  default: false
+  custom:
+    - seriesQuery: 'game_business_requests_total{namespace!="",pod!="",status_class="2xx"}'
+      resources:
+        overrides:
+          namespace: {resource: namespace}
+          pod: {resource: pod}
+      name:
+        matches: '^game_business_requests_total$'
+        as: 'game_business_requests_per_second'
+      metricsQuery: 'sum(rate(game_business_requests_total{status_class="2xx",<<.LabelMatchers>>}[2m])) by (<<.GroupBy>>)'

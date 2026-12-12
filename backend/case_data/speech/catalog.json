@@ -1,0 +1,9 @@
+{
+  "night-shift-en": {
+    "language": "en",
+    "duration_seconds": 17.2868125,
+    "reference_text": "At eleven seventeen, the studio clock stopped. I heard two knocks from the west corridor, then the night host said the relay was still transmitting. Do not switch to the backup tape until the engineer calls back.",
+    "role": "listener",
+    "case_context": "A night-shift technician recalls an interruption at the radio station."
+  }
+}

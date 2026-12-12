@@ -1,0 +1,272 @@
+[
+ {
+  "index": 0,
+  "offset_seconds": 0.0,
+  "audio_id": "speech-05s-v1"
+ },
+ {
+  "index": 1,
+  "offset_seconds": 1.6667,
+  "audio_id": "speech-05s-v2"
+ },
+ {
+  "index": 2,
+  "offset_seconds": 3.3333,
+  "audio_id": "speech-05s-v3"
+ },
+ {
+  "index": 3,
+  "offset_seconds": 5.0,
+  "audio_id": "speech-05s-v4"
+ },
+ {
+  "index": 4,
+  "offset_seconds": 6.6667,
+  "audio_id": "speech-10s-v1"
+ },
+ {
+  "index": 5,
+  "offset_seconds": 8.3333,
+  "audio_id": "speech-10s-v2"
+ },
+ {
+  "index": 6,
+  "offset_seconds": 10.0,
+  "audio_id": "speech-10s-v3"
+ },
+ {
+  "index": 7,
+  "offset_seconds": 11.6667,
+  "audio_id": "speech-10s-v4"
+ },
+ {
+  "index": 8,
+  "offset_seconds": 13.3333,
+  "audio_id": "speech-20s-v1"
+ },
+ {
+  "index": 9,
+  "offset_seconds": 15.0,
+  "audio_id": "speech-20s-v2"
+ },
+ {
+  "index": 10,
+  "offset_seconds": 16.6667,
+  "audio_id": "speech-20s-v3"
+ },
+ {
+  "index": 11,
+  "offset_seconds": 18.3333,
+  "audio_id": "speech-20s-v4"
+ },
+ {
+  "index": 12,
+  "offset_seconds": 20.0,
+  "audio_id": "speech-30s-v1"
+ },
+ {
+  "index": 13,
+  "offset_seconds": 21.6667,
+  "audio_id": "speech-30s-v2"
+ },
+ {
+  "index": 14,
+  "offset_seconds": 23.3333,
+  "audio_id": "speech-30s-v3"
+ },
+ {
+  "index": 15,
+  "offset_seconds": 25.0,
+  "audio_id": "speech-30s-v4"
+ },
+ {
+  "index": 16,
+  "offset_seconds": 26.6667,
+  "audio_id": "speech-60s-v1"
+ },
+ {
+  "index": 17,
+  "offset_seconds": 28.3333,
+  "audio_id": "speech-60s-v2"
+ },
+ {
+  "index": 18,
+  "offset_seconds": 30.0,
+  "audio_id": "speech-60s-v3"
+ },
+ {
+  "index": 19,
+  "offset_seconds": 31.6667,
+  "audio_id": "speech-60s-v4"
+ },
+ {
+  "index": 20,
+  "offset_seconds": 33.3333,
+  "audio_id": "speech-05s-v1"
+ },
+ {
+  "index": 21,
+  "offset_seconds": 35.0,
+  "audio_id": "speech-05s-v2"
+ },
+ {
+  "index": 22,
+  "offset_seconds": 36.6667,
+  "audio_id": "speech-05s-v3"
+ },
+ {
+  "index": 23,
+  "offset_seconds": 38.3333,
+  "audio_id": "speech-05s-v4"
+ },
+ {
+  "index": 24,
+  "offset_seconds": 40.0,
+  "audio_id": "speech-10s-v1"
+ },
+ {
+  "index": 25,
+  "offset_seconds": 41.6667,
+  "audio_id": "speech-10s-v2"
+ },
+ {
+  "index": 26,
+  "offset_seconds": 43.3333,
+  "audio_id": "speech-10s-v3"
+ },
+ {
+  "index": 27,
+  "offset_seconds": 45.0,
+  "audio_id": "speech-10s-v4"
+ },
+ {
+  "index": 28,
+  "offset_seconds": 46.6667,
+  "audio_id": "speech-20s-v1"
+ },
+ {
+  "index": 29,
+  "offset_seconds": 48.3333,
+  "audio_id": "speech-20s-v2"
+ },
+ {
+  "index": 30,
+  "offset_seconds": 50.0,
+  "audio_id": "speech-20s-v3"
+ },
+ {
+  "index": 31,
+  "offset_seconds": 51.6667,
+  "audio_id": "speech-20s-v4"
+ },
+ {
+  "index": 32,
+  "offset_seconds": 53.3333,
+  "audio_id": "speech-30s-v1"
+ },
+ {
+  "index": 33,
+  "offset_seconds": 55.0,
+  "audio_id": "speech-30s-v2"
+ },
+ {
+  "index": 34,
+  "offset_seconds": 56.6667,
+  "audio_id": "speech-30s-v3"
+ },
+ {
+  "index": 35,
+  "offset_seconds": 58.3333,
+  "audio_id": "speech-30s-v4"
+ },
+ {
+  "index": 36,
+  "offset_seconds": 60.0,
+  "audio_id": "speech-60s-v1"
+ },
+ {
+  "index": 37,
+  "offset_seconds": 61.6667,
+  "audio_id": "speech-60s-v2"
+ },
+ {
+  "index": 38,
+  "offset_seconds": 63.3333,
+  "audio_id": "speech-60s-v3"
+ },
+ {
+  "index": 39,
+  "offset_seconds": 65.0,
+  "audio_id": "speech-60s-v4"
+ },
+ {
+  "index": 40,
+  "offset_seconds": 66.6667,
+  "audio_id": "speech-05s-v1"
+ },
+ {
+  "index": 41,
+  "offset_seconds": 68.3333,
+  "audio_id": "speech-05s-v2"
+ },
+ {
+  "index": 42,
+  "offset_seconds": 70.0,
+  "audio_id": "speech-05s-v3"
+ },
+ {
+  "index": 43,
+  "offset_seconds": 71.6667,
+  "audio_id": "speech-05s-v4"
+ },
+ {
+  "index": 44,
+  "offset_seconds": 73.3333,
+  "audio_id": "speech-10s-v1"
+ },
+ {
+  "index": 45,
+  "offset_seconds": 75.0,
+  "audio_id": "speech-10s-v2"
+ },
+ {
+  "index": 46,
+  "offset_seconds": 76.6667,
+  "audio_id": "speech-10s-v3"
+ },
+ {
+  "index": 47,
+  "offset_seconds": 78.3333,
+  "audio_id": "speech-10s-v4"
+ },
+ {
+  "index": 48,
+  "offset_seconds": 80.0,
+  "audio_id": "speech-20s-v1"
+ },
+ {
+  "index": 49,
+  "offset_seconds": 81.6667,
+  "audio_id": "speech-20s-v2"
+ },
+ {
+  "index": 50,
+  "offset_seconds": 83.3333,
+  "audio_id": "speech-20s-v3"
+ },
+ {
+  "index": 51,
+  "offset_seconds": 85.0,
+  "audio_id": "speech-20s-v4"
+ },
+ {
+  "index": 52,
+  "offset_seconds": 86.6667,
+  "audio_id": "speech-30s-v1"
+ },
+ {
+  "index": 53,
+  "offset_seconds": 88.3333,
+  "audio_id": "speech-30s-v2"
+ }
+]

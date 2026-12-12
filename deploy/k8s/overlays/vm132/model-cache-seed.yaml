@@ -1,0 +1,53 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: model-cache-seed
+  namespace: cloudclue
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels: {app: model-cache-seed}
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: seed
+          image: public.ecr.aws/docker/library/python:3.12-slim
+          imagePullPolicy: IfNotPresent
+          command:
+            - python
+            - -c
+            - |
+              import hashlib
+              import pathlib
+              import shutil
+
+              root = pathlib.Path("/seed/models--Systran--faster-whisper-tiny")
+              revision = "d90ca5fe260221311c53c58e660288d3deb8d356"
+              model = root / "snapshots" / revision / "model.bin"
+              digest = hashlib.sha256()
+              with model.open("rb") as source:
+                  for chunk in iter(lambda: source.read(1024 * 1024), b""):
+                      digest.update(chunk)
+              expected = "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1"
+              assert digest.hexdigest() == expected, (digest.hexdigest(), expected)
+              destination = pathlib.Path("/model-cache") / root.name
+              shutil.copytree(root, destination, dirs_exist_ok=True)
+              tag = pathlib.Path("/seed/CACHEDIR.TAG")
+              if tag.exists():
+                  shutil.copy2(tag, pathlib.Path("/model-cache") / "CACHEDIR.TAG")
+              print("seeded revision", revision, "model_sha256", digest.hexdigest())
+          resources:
+            requests: {cpu: 25m, memory: 64Mi}
+            limits: {cpu: 250m, memory: 256Mi}
+          volumeMounts:
+            - {name: seed, mountPath: /seed, readOnly: true}
+            - {name: model-cache, mountPath: /model-cache}
+      volumes:
+        - name: seed
+          hostPath:
+            path: /home/ubuntu/cloudclue/cache/huggingface
+            type: Directory
+        - name: model-cache
+          persistentVolumeClaim:
+            claimName: asr-model-cache

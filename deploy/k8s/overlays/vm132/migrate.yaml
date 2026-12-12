@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata: {name: cloudclue-migrate}
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: cloudclue-backend:vm132-p1b
+          command: ["python", "migrate.py"]
+          envFrom: [{configMapRef: {name: cloudclue-config}}]
+          env:
+            - name: DATABASE_URL
+              valueFrom: {secretKeyRef: {name: cloudclue-db, key: database-url}}
+          resources:
+            requests: {cpu: 100m, memory: 192Mi}
+            limits: {cpu: 300m, memory: 384Mi}

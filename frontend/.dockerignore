@@ -1,0 +1,11 @@
+.git
+**/node_modules
+**/dist
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/*.sqlite3
+变更记录
+node_modules
+dist
+*.tsbuildinfo

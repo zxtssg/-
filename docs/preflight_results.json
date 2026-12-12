@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-11T08:53:00Z",
+  "controller_sha256_match": true,
+  "unit_tests": "20/20",
+  "service_account": "cloudclue-autoscaler (2h token, refreshed 08:53Z)",
+  "read_deployment": "ok",
+  "server_dry_run_scale": "ok",
+  "read_secret": "denied (RBAC)",
+  "list_nodes": "denied (RBAC)",
+  "hpa": "none",
+  "old_controller_processes": 0,
+  "asr_replicas": 1,
+  "asr_ready": 1,
+  "queue_empty": true,
+  "result": "pass"
+}

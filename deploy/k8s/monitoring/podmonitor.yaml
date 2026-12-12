@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: other-clue-api
+  namespace: other-clue
+  labels: {release: prometheus}
+spec:
+  selector: {matchLabels: {app: other-clue-api}}
+  podMetricsEndpoints:
+    - port: http
+      path: /api/metrics
+      interval: 15s
+      relabelings:
+        - {sourceLabels: [__meta_kubernetes_namespace], targetLabel: namespace}
+        - {sourceLabels: [__meta_kubernetes_pod_name], targetLabel: pod}

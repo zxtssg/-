@@ -1,0 +1,7 @@
+run_id,replicas,rate,submitted,observed_arrival_rate,submit_phase_seconds,drain_phase_seconds,total_window_seconds,throughput_tasks_per_second,queue_max_pending,queue_mean_pending,p50_wait,p95_wait,max_wait,p95_e2e,slo_violations,slo_violation_rate,mean_exec_seconds,total_exec_seconds,retries,failures,tasks,submit_phase_tasks,queue_max_running,monitor_samples,submit_errors,actual_submit_span_seconds,allocated_core_seconds
+1,1,0.2,18,0.2,90.0,6.0,93.0,0.1935,0,0.0,0.641,0.965,0.971,4.246,0,0.0,2.119,38.1,0,0,18,17,1,64,0,85.01,93.0
+2,1,0.4,36,0.4,90.0,4.0,97.0,0.3711,3,0.6,1.035,7.382,8.655,9.736,0,0.0,2.173,78.2,0,0,36,35,1,20,0,87.5,97.0
+3,1,0.6,54,0.6,90.0,39.0,134.0,0.403,15,6.7,17.224,34.336,35.26,36.231,19,0.3519,2.218,119.8,0,0,54,53,1,27,0,88.34,134.0
+4,2,0.2,18,0.2,90.0,5.0,92.0,0.1957,0,0.0,0.297,0.912,0.988,3.726,0,0.0,2.083,37.5,0,0,18,17,1,19,0,85.01,184.0
+5,2,0.4,36,0.4,90.0,4.0,96.0,0.375,0,0.0,0.412,0.87,0.994,4.703,0,0.0,2.167,78.0,0,0,36,35,2,20,0,87.5,192.0
+6,2,0.6,54,0.6,90.0,4.0,99.0,0.5455,1,0.15,0.446,2.383,2.544,5.664,0,0.0,2.296,124.0,0,0,54,53,2,20,0,88.33,198.0

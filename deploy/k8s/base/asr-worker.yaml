@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: asr-model-cache}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 2Gi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: other-clue-asr-worker}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: other-clue-asr-worker}}
+  template:
+    metadata: {labels: {app: other-clue-asr-worker}}
+    spec:
+      terminationGracePeriodSeconds: 180
+      containers:
+        - name: asr-worker
+          image: other-clue-asr-worker:1.0.0
+          imagePullPolicy: IfNotPresent
+          envFrom: [{configMapRef: {name: other-clue-config}}]
+          env:
+            - name: DATABASE_URL
+              valueFrom: {secretKeyRef: {name: other-clue-secrets, key: database-url}}
+            - {name: WHISPER_CACHE_DIR, value: /model-cache}
+            - {name: ASR_WORKER_HEARTBEAT, value: /tmp/asr-worker.heartbeat}
+          volumeMounts:
+            - {name: model-cache, mountPath: /model-cache}
+          resources:
+            requests: {cpu: 250m, memory: 384Mi}
+            limits: {cpu: 500m, memory: 512Mi}
+          startupProbe:
+            exec: {command: ["python", "-c", "import os,time; assert time.time()-os.path.getmtime('/tmp/asr-worker.heartbeat')<60"]}
+            periodSeconds: 5
+            failureThreshold: 120
+          readinessProbe:
+            exec: {command: ["python", "-c", "import os,time; assert time.time()-os.path.getmtime('/tmp/asr-worker.heartbeat')<60"]}
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            exec: {command: ["python", "-c", "import os,time; assert time.time()-os.path.getmtime('/tmp/asr-worker.heartbeat')<60"]}
+            periodSeconds: 15
+            failureThreshold: 3
+      volumes:
+        - name: model-cache
+          persistentVolumeClaim: {claimName: asr-model-cache}

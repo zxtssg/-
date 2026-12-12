@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.asr-venv/
+venv/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Runtime / secrets
+.runtime/
+*.token
+*.kubeconfig
+kubeconfig*
+.env
+.env.*
+!.env.example
+
+# Models / data (regenerate or download)
+model-cache/
+cache/
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.joblib
+*.pkl
+*.sqlite3
+*.flac
+*.wav
+*.mp3
+
+# Experiment raw output (keep only curated CSVs in docs/results)
+experiments/**/results/
+experiments/**/results-*/
+experiments/**/runs/
+experiments/**/logs/
+experiments/**/processed/
+experiments/**/audio/
+experiments/**/*.jsonl
+experiments/**/*.json.gz
+cloudclue_phase*_delivery/
+cloudclue_phase*_delivery_*.tar.gz
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
