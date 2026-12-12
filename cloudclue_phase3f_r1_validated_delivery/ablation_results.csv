@@ -1,0 +1,6 @@
+tag,trace,tasks,missing,p95_wait,p95_e2e,max_wait,slo_violations,slo_violation_rate,high2_p95,high2_violations,allocated_core_seconds,max_replicas,replica_changes,scale_events,down_timer_resets,m2_bypasses,failures,max_attempts,retries,duplicates
+C,two_bursts_240s,96,0,17.253,18.969,18.04,0,0.0,17.52,0.0,402.4,2,3,3,0,0,0,1,0,0
+A,two_bursts_240s,96,0,16.013,17.752,16.658,0,0.0,16.285,0.0,368.0,2,2,2,0,0,0,1,0,0
+D,two_bursts_240s,96,0,17.188,18.955,17.952,0,0.0,17.702,0.0,404.2,2,3,3,0,0,0,1,0,0
+B,two_bursts_240s,96,0,16.26,17.983,16.719,0,0.0,16.452,0.0,371.0,2,2,2,0,0,0,1,0,0
+D_single,dynamic_240s,84,0,7.357,10.394,8.874,0,0.0,,,404.0,2,2,2,0,0,0,1,0,0

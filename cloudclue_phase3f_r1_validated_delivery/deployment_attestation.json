@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-12-11T10:05:00Z",
+  "local_controller_path": "E:\\云服务\\-\\controller\\controller.py",
+  "local_sha256": "fb6e5a51be71512d402d914869e8036ac11fde640e78485da4b8c3093652845f",
+  "server_controller_path": "/home/ubuntu/cloudclue/controller/controller.py",
+  "server_sha256": "fb6e5a51be71512d402d914869e8036ac11fde640e78485da4b8c3093652845f",
+  "hashes_match": true,
+  "server_python": "python3",
+  "entry_point": "/home/ubuntu/cloudclue/controller/controller.py --config <phase3f_r1/config_*.yaml>",
+  "import_paths": ["/home/ubuntu/cloudclue/controller"],
+  "unit_tests_on_deployed_build": "20/20 passed",
+  "config_hashes": {
+    "B": "048f0a0b13e60b46eda081c76d1f5da5fbf8239f4534677ac46fc67988a3058b"
+  },
+  "startup_banner_verified": {"version": "3f-r1", "build_sha256": "fb6e5a51be71512d402d914869e8036ac11fde640e78485da4b8c3093652845f",
+                               "run_id": "r1-B-m1", "m1_enabled": true, "m2_enabled": false,
+                               "replicas": {"asr": [1, 2], "stft": [1, 1]}},
+  "old_controller_processes": 0,
+  "hpa_present": false,
+  "pre_submit_decision_row_checked": true
+}

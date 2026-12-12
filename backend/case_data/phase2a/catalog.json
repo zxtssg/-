@@ -1,0 +1,202 @@
+[
+  {
+    "audio_id": "speech-05s-v1",
+    "requested_duration_seconds": 5,
+    "actual_duration_seconds": 5.243447,
+    "sample_rate": 22050,
+    "input_size_bytes": 231282,
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "reference_text": "The studio clock stopped at eleven seventeen after two knocks from the west corridor."
+  },
+  {
+    "audio_id": "speech-05s-v2",
+    "requested_duration_seconds": 5,
+    "actual_duration_seconds": 4.25873,
+    "sample_rate": 22050,
+    "input_size_bytes": 187856,
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "reference_text": "The night host heard a bell and asked the engineer to check the relay."
+  },
+  {
+    "audio_id": "speech-05s-v3",
+    "requested_duration_seconds": 5,
+    "actual_duration_seconds": 4.393651,
+    "sample_rate": 22050,
+    "input_size_bytes": 193806,
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "reference_text": "A reporter found the backup tape beside the locked transmitter room."
+  },
+  {
+    "audio_id": "speech-05s-v4",
+    "requested_duration_seconds": 5,
+    "actual_duration_seconds": 4.548571,
+    "sample_rate": 22050,
+    "input_size_bytes": 200638,
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "reference_text": "The station kept broadcasting while the control room lights went dark."
+  },
+  {
+    "audio_id": "speech-10s-v1",
+    "requested_duration_seconds": 10,
+    "actual_duration_seconds": 8.153016,
+    "sample_rate": 22050,
+    "input_size_bytes": 359594,
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "reference_text": "The studio clock stopped at eleven seventeen. Two knocks came from the west corridor, and the night host checked the relay."
+  },
+  {
+    "audio_id": "speech-10s-v2",
+    "requested_duration_seconds": 10,
+    "actual_duration_seconds": 7.408163,
+    "sample_rate": 22050,
+    "input_size_bytes": 326746,
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "reference_text": "The engineer called the control room after hearing a bell near the transmitter. The backup tape remained untouched."
+  },
+  {
+    "audio_id": "speech-10s-v3",
+    "requested_duration_seconds": 10,
+    "actual_duration_seconds": 13.241134,
+    "sample_rate": 22050,
+    "input_size_bytes": 583980,
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "reference_text": "A reporter arrived before midnight and interviewed the technician about the interrupted broadcast and the missing logbook.A reporter arrived before midnight and interviewed the technician about the interrupted broadcast and the missing logbook."
+  },
+  {
+    "audio_id": "speech-10s-v4",
+    "requested_duration_seconds": 10,
+    "actual_duration_seconds": 7.018231,
+    "sample_rate": 22050,
+    "input_size_bytes": 309550,
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "reference_text": "The night shift heard static on the monitor. A second signal returned after the engineer changed the relay."
+  },
+  {
+    "audio_id": "speech-20s-v1",
+    "requested_duration_seconds": 20,
+    "actual_duration_seconds": 17.661406,
+    "sample_rate": 22050,
+    "input_size_bytes": 778914,
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "reference_text": "At eleven seventeen, the studio clock stopped. I heard two knocks from the west corridor, then the night host said the relay was still transmitting. Do not switch to the backup tape until the engineer calls back. The red indicator stayed on throughout the announcement."
+  },
+  {
+    "audio_id": "speech-20s-v2",
+    "requested_duration_seconds": 20,
+    "actual_duration_seconds": 17.801406,
+    "sample_rate": 22050,
+    "input_size_bytes": 785088,
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "reference_text": "The engineer entered the control room shortly before midnight. The transmitter was warm, the logbook was open, and a copper bell rested beside the microphone. Nobody admitted moving the backup tape. The reporter wrote down each answer and checked the wall clock twice."
+  },
+  {
+    "audio_id": "speech-20s-v3",
+    "requested_duration_seconds": 20,
+    "actual_duration_seconds": 15.731247,
+    "sample_rate": 22050,
+    "input_size_bytes": 693794,
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "reference_text": "A caller said the broadcast ended with three short knocks and a clear bell. The station manager blamed interference, but the technician found a second cable attached to the relay. The cable led toward the west corridor and disappeared behind a locked door."
+  },
+  {
+    "audio_id": "speech-20s-v4",
+    "requested_duration_seconds": 20,
+    "actual_duration_seconds": 13.981678,
+    "sample_rate": 22050,
+    "input_size_bytes": 616638,
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "reference_text": "The night host kept speaking while the studio lights flickered. The engineer asked everyone to leave the backup recording alone. A reporter heard the instruction through the corridor speaker and noted that the relay light remained green."
+  },
+  {
+    "audio_id": "speech-30s-v1",
+    "requested_duration_seconds": 30,
+    "actual_duration_seconds": 23.745079,
+    "sample_rate": 22050,
+    "input_size_bytes": 1047204,
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "reference_text": "At eleven seventeen, the studio clock stopped. I heard two knocks from the west corridor, then the night host said the relay was still transmitting. Do not switch to the backup tape until the engineer calls back. The red indicator stayed on throughout the announcement. When the signal returned, the technician wrote the time in the logbook and called the station manager."
+  },
+  {
+    "audio_id": "speech-30s-v2",
+    "requested_duration_seconds": 30,
+    "actual_duration_seconds": 23.225442,
+    "sample_rate": 22050,
+    "input_size_bytes": 1024288,
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "reference_text": "The engineer entered the control room shortly before midnight. The transmitter was warm, the logbook was open, and a copper bell rested beside the microphone. Nobody admitted moving the backup tape. The reporter wrote down each answer and checked the wall clock twice. Outside, the corridor was quiet, but a monitor still showed a live signal."
+  },
+  {
+    "audio_id": "speech-30s-v3",
+    "requested_duration_seconds": 30,
+    "actual_duration_seconds": 38.601859,
+    "sample_rate": 22050,
+    "input_size_bytes": 1702388,
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "reference_text": "A caller said the broadcast ended with three short knocks and a clear bell. The station manager blamed interference, but the technician found a second cable attached to the relay. The cable led toward the west corridor and disappeared behind a locked door. The reporter asked who had the key, and nobody answered.A caller said the broadcast ended with three short knocks and a clear bell. The station manager blamed interference, but the technician found a second cable attached to the relay. The cable led toward the west corridor and disappeared behind a locked door. The reporter asked who had the key, and nobody answered."
+  },
+  {
+    "audio_id": "speech-30s-v4",
+    "requested_duration_seconds": 30,
+    "actual_duration_seconds": 36.992336,
+    "sample_rate": 22050,
+    "input_size_bytes": 1631408,
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "reference_text": "The night host kept speaking while the studio lights flickered. The engineer asked everyone to leave the backup recording alone. A reporter heard the instruction through the corridor speaker and noted that the relay light remained green. A few minutes later, the control panel showed a second transmission.The night host kept speaking while the studio lights flickered. The engineer asked everyone to leave the backup recording alone. A reporter heard the instruction through the corridor speaker and noted that the relay light remained green. A few minutes later, the control panel showed a second transmission."
+  },
+  {
+    "audio_id": "speech-60s-v1",
+    "requested_duration_seconds": 60,
+    "actual_duration_seconds": 56.253741,
+    "sample_rate": 22050,
+    "input_size_bytes": 2480836,
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "reference_text": "At eleven seventeen, the studio clock stopped. I heard two knocks from the west corridor, then the night host said the relay was still transmitting. Do not switch to the backup tape until the engineer calls back. The red indicator stayed on throughout the announcement. When the signal returned, the technician wrote the time in the logbook and called the station manager. The reporter waited outside the control room and recorded the next announcement.At eleven seventeen, the studio clock stopped. I heard two knocks from the west corridor, then the night host said the relay was still transmitting. Do not switch to the backup tape until the engineer calls back. The red indicator stayed on throughout the announcement. When the signal returned, the technician wrote the time in the logbook and called the station manager. The reporter waited outside the control room and recorded the next announcement."
+  },
+  {
+    "audio_id": "speech-60s-v2",
+    "requested_duration_seconds": 60,
+    "actual_duration_seconds": 55.709297,
+    "sample_rate": 22050,
+    "input_size_bytes": 2456826,
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "reference_text": "The engineer entered the control room shortly before midnight. The transmitter was warm, the logbook was open, and a copper bell rested beside the microphone. Nobody admitted moving the backup tape. The reporter wrote down each answer and checked the wall clock twice. Outside, the corridor was quiet, but a monitor still showed a live signal. The night host repeated the warning and asked the technician to inspect the west door.The engineer entered the control room shortly before midnight. The transmitter was warm, the logbook was open, and a copper bell rested beside the microphone. Nobody admitted moving the backup tape. The reporter wrote down each answer and checked the wall clock twice. Outside, the corridor was quiet, but a monitor still showed a live signal. The night host repeated the warning and asked the technician to inspect the west door."
+  },
+  {
+    "audio_id": "speech-60s-v3",
+    "requested_duration_seconds": 60,
+    "actual_duration_seconds": 71.490113,
+    "sample_rate": 22050,
+    "input_size_bytes": 3152760,
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "reference_text": "A caller said the broadcast ended with three short knocks and a clear bell. The station manager blamed interference, but the technician found a second cable attached to the relay. The cable led toward the west corridor and disappeared behind a locked door. The reporter asked who had the key, and nobody answered. The engineer checked the switchboard and found a handwritten note beneath the panel.A caller said the broadcast ended with three short knocks and a clear bell. The station manager blamed interference, but the technician found a second cable attached to the relay. The cable led toward the west corridor and disappeared behind a locked door. The reporter asked who had the key, and nobody answered. The engineer checked the switchboard and found a handwritten note beneath the panel.A caller said the broadcast ended with three short knocks and a clear bell. The station manager blamed interference, but the technician found a second cable attached to the relay. The cable led toward the west corridor and disappeared behind a locked door. The reporter asked who had the key, and nobody answered. The engineer checked the switchboard and found a handwritten note beneath the panel."
+  },
+  {
+    "audio_id": "speech-60s-v4",
+    "requested_duration_seconds": 60,
+    "actual_duration_seconds": 69.665533,
+    "sample_rate": 22050,
+    "input_size_bytes": 3072296,
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "reference_text": "The night host kept speaking while the studio lights flickered. The engineer asked everyone to leave the backup recording alone. A reporter heard the instruction through the corridor speaker and noted that the relay light remained green. A few minutes later, the control panel showed a second transmission. The technician copied the event time into a notebook and returned to the studio.The night host kept speaking while the studio lights flickered. The engineer asked everyone to leave the backup recording alone. A reporter heard the instruction through the corridor speaker and noted that the relay light remained green. A few minutes later, the control panel showed a second transmission. The technician copied the event time into a notebook and returned to the studio.The night host kept speaking while the studio lights flickered. The engineer asked everyone to leave the backup recording alone. A reporter heard the instruction through the corridor speaker and noted that the relay light remained green. A few minutes later, the control panel showed a second transmission. The technician copied the event time into a notebook and returned to the studio."
+  }
+]

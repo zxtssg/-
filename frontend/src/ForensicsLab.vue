@@ -7,6 +7,7 @@ type Sample = 'case' | 'demo_signal' | 'demo_background'
 type Mode = 'auto' | 'auto_fusion' | 'auto_snr_model' | 'auto_track_group' | 'auto_track_35' | 'auto_track_pair' | 'auto_weak90'
 const props=defineProps<{code:string}>(), route=useRoute(), token=tokenFor(props.code), base='/rooms/'+props.code
 const tasks=ref<any[]>([]), selected=ref<any>(null), original=ref(''), processed=ref(''), error=ref(''), notice=ref('')
+const speech=ref(''), speechTask=ref<any>(null)
 const sample=ref<Sample>('demo_signal'), caseInfo=ref<any>(null), loadingAudio=ref(false), locating=ref(false)
 const start=ref(0), end=ref(8), method=ref('mix'), note=ref(''), time=ref(0), viewChannel=ref<'left'|'right'>('right')
 const showReference=ref(true), showTracks=ref(true), selectedCandidate=ref(-1)
@@ -50,7 +51,7 @@ async function changeSource(next:Sample){
  if(preferred)await choose(preferred)
 }
 async function refresh(){try{
- tasks.value=await api(base+'/analysis',{token})
+ const all=await api(base+'/analysis',{token});tasks.value=all.filter((t:any)=>t.task_type!=='asr');speechTask.value=all.find((t:any)=>t.task_type==='asr')||null
  if(selected.value){const t=tasks.value.find(t=>t.id===selected.value.id);if(t){const old=selected.value.status;selected.value=t;if(old!=='succeeded'&&t.status==='succeeded'){notice.value='分析完成';await choose(t)}}}
  }catch(e:any){error.value=e.message}}
 async function choose(t:any){
@@ -109,18 +110,23 @@ function inspectCandidate(c:any,i:number){selectedCandidate.value=i;start.value=
 async function save(){try{selected.value=await api(base+'/analysis/'+selected.value.id+'/note',{method:'PUT',token,body:{body:note.value}});notice.value='备注已保存';await refresh()}catch(e:any){error.value=e.message}}
 async function publish(){try{selected.value=await api(base+'/analysis/'+selected.value.id+'/publish',{method:'POST',token});notice.value='报告已公开';await refresh()}catch(e:any){error.value=e.message}}
 async function retry(){try{await api(base+'/analysis/'+selected.value.id+'/retry',{method:'POST',token});await refresh()}catch(e:any){error.value=e.message}}
+async function submitSpeech(){error.value='';try{speechTask.value=await api(base+'/analysis/asr',{method:'POST',token,body:{audio_id:'night-shift-en'}});await refresh()}catch(e:any){error.value=e.message}}
+async function saveSpeech(){try{speechTask.value=await api(base+'/analysis/'+speechTask.value.id+'/note',{method:'PUT',token,body:{body:speechTask.value.result.transcription}});notice.value='语音报告已保存';await refresh()}catch(e:any){error.value=e.message}}
+async function publishSpeech(){try{speechTask.value=await api(base+'/analysis/'+speechTask.value.id+'/publish',{method:'POST',token});notice.value='语音报告已公开';await refresh()}catch(e:any){error.value=e.message}}
 onMounted(async()=>{
  try{caseInfo.value=await api(base+'/analysis-demo',{token});await setSource('demo_signal')}catch(e:any){error.value=e.message||'加载失败'}
+ try{const r=await fetch('/api'+base+'/speech-evidence/night-shift-en',{headers:{Authorization:'Bearer '+token}});if(r.ok)speech.value=URL.createObjectURL(await r.blob())}catch{}
  await refresh();const t=tasks.value.find(x=>x.id===Number(route.query.task))||visibleTasks.value.find(x=>x.params.method==='auto_weak90'&&x.status==='succeeded')||visibleTasks.value[0];if(t)await choose(t)
  timer=window.setInterval(refresh,4000)
 })
-onBeforeUnmount(()=>{loadSequence++;clearInterval(timer);if(objectUrl)URL.revokeObjectURL(objectUrl);if(processed.value)URL.revokeObjectURL(processed.value)})
+onBeforeUnmount(()=>{loadSequence++;clearInterval(timer);if(objectUrl)URL.revokeObjectURL(objectUrl);if(processed.value)URL.revokeObjectURL(processed.value);if(speech.value)URL.revokeObjectURL(speech.value)})
 </script>
 
 <template>
 <main class="lab demo-lab">
  <div class="lab-head"><div><span class="micro gold">CASE 001 / FORENSICS LAB</span><h1>证据分析实验室</h1><p>双声道定位与分析</p></div><nav><router-link :to="`/room/${code}/private`">返回私人调查室</router-link><router-link :to="`/room/${code}/board`">公共调查室 ↗</router-link></nav></div>
  <p v-if="error" class="lab-error">{{error}}</p><p v-if="notice" class="lab-notice">{{notice}}</p>
+ <section class="lab-panel" style="margin:0 0 1.5rem"><span class="micro gold">VOICE EVIDENCE / 语音识别</span><h2>夜班值守录音</h2><audio v-if="speech" :src="speech" controls></audio><button class="btn primary" :disabled="!speech" @click="submitSpeech">提交语音识别 ↗</button><p v-if="speechTask" class="lab-muted">任务 #{{speechTask.id}} · {{({pending:'等待中',running:'识别中',succeeded:'已完成',failed:'失败'} as Record<string,string>)[speechTask.status]}}</p><p v-if="speechTask?.error" class="lab-error">{{speechTask.error}}</p><template v-if="speechTask?.result"><p>{{speechTask.result.transcription}}</p><button class="btn ghost" :disabled="speechTask.public" @click="saveSpeech">保存报告</button><button class="btn primary" :disabled="speechTask.public" @click="publishSpeech">{{speechTask.public?'已公开':'公开报告'}}</button></template></section>
  <div class="lab-grid">
   <aside class="lab-panel"><span class="micro">SOURCE / 录音</span><h2>选择录音</h2>
    <div class="source-list"><button v-for="key in (['demo_signal','demo_background','case'] as Sample[])" :key="key" type="button" :class="['source-item',{active:sample===key}]" :disabled="loadingAudio" @click="changeSource(key)"><span>{{sourceLabels[key]}}</span><small>{{key==='case'?'案件音频':key==='demo_signal'?'环境录音 + 合成扫频':'同一背景 · 无注入'}}</small></button></div>

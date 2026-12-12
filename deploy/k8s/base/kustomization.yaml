@@ -1,7 +1,8 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: other-clue
-resources: [namespace.yaml, configmap.yaml, mysql.yaml, migrate.yaml, api.yaml, worker.yaml, frontend.yaml]
+resources: [namespace.yaml, configmap.yaml, mysql.yaml, migrate.yaml, api.yaml, worker.yaml, asr-worker.yaml, frontend.yaml]
 images:
   - {name: other-clue-backend, newName: other-clue-backend, newTag: "3.0.0"}
+  - {name: other-clue-asr-worker, newName: other-clue-asr-worker, newTag: "1.0.0"}
   - {name: other-clue-frontend, newName: other-clue-frontend, newTag: "3.0.0"}

@@ -11,12 +11,27 @@ from typing import Optional, Literal
 from fastapi import FastAPI, HTTPException, Header, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-from sqlalchemy import create_engine, String, Integer, Float, Text, ForeignKey, UniqueConstraint, select, func, text, or_
+from sqlalchemy import create_engine, String, Integer, Float, Text, ForeignKey, UniqueConstraint, select, func, text, or_, update
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, Session
 
 ROOT = Path(__file__).resolve().parent
 CASE = json.loads((ROOT / "case_data" / "broadcast.json").read_text(encoding="utf-8"))
 CLUES = {c["id"]: c for c in CASE["clues"]}
+def speech_path(audio_id: str) -> Path:
+    if os.getenv('ENABLE_PHASE2B_EVIDENCE') == '1' and audio_id.startswith('speech-p2b-') and audio_id.replace('-', '').isalnum():
+        path = ROOT / 'case_data' / 'phase2b' / f'{audio_id}.flac'
+        if path.is_file(): return path
+    if audio_id == 'night-shift-en':
+        return ROOT / 'case_data' / 'speech' / 'night-shift-en.wav'
+    if os.getenv('ENABLE_PHASE2A_EVIDENCE') == '1' and audio_id.startswith('speech-') and audio_id.replace('-', '').isalnum():
+        path = ROOT / 'case_data' / 'phase2a' / f'{audio_id}.wav'
+        if path.is_file(): return path
+    raise HTTPException(404, '语音证据不存在')
+def stft_source_path(audio_id: str) -> Path:
+    """Independent WAV source for the instrumented STFT cost experiments."""
+    path = ROOT / 'case_data' / 'phase2b_stft' / f'{audio_id}.wav'
+    if not path.is_file(): raise HTTPException(404, 'STFT 音频来源不存在')
+    return path
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///" + (ROOT / "investigation.sqlite3").as_posix())
 engine_options = {'pool_pre_ping': True}
 if DATABASE_URL.startswith('sqlite'):
@@ -46,6 +61,7 @@ class Member(Base):
     name: Mapped[str] = mapped_column(String(32))
     role: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
     token_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    last_active_at: Mapped[Optional[str]] = mapped_column(String(40), default=now, nullable=True)
 
 class Shared(Base):
     __tablename__ = "shared_clues"
@@ -98,6 +114,7 @@ class AnalysisTask(Base):
     room_id: Mapped[int] = mapped_column(ForeignKey('rooms.id'),index=True)
     member_id: Mapped[int] = mapped_column(ForeignKey('members.id'),index=True)
     clue_id: Mapped[str] = mapped_column(String(10))
+    task_type: Mapped[str] = mapped_column(String(20),default='stft',server_default='stft',index=True)
     params: Mapped[str] = mapped_column(Text)
     status: Mapped[str] = mapped_column(String(20),default='pending',index=True)
     created_at: Mapped[str] = mapped_column(String(40),default=now)
@@ -114,18 +131,28 @@ class AnalysisTask(Base):
     public: Mapped[int] = mapped_column(Integer,default=0)
 
 class AnalysisInput(BaseModel):
-    start: float = Field(ge=0,le=7.75,allow_inf_nan=False)
-    end: float = Field(ge=.25,le=8,allow_inf_nan=False)
+    start: float = Field(ge=0,le=31.75,allow_inf_nan=False)
+    end: float = Field(ge=.25,le=32,allow_inf_nan=False)
     method: str
     sample: Literal['case','demo_signal','demo_background'] = 'case'
+    audio_id: Optional[str] = Field(default=None,pattern=r'^[a-z0-9-]{1,48}$')
+    n_fft: Optional[int] = Field(default=None,ge=128,le=4096)
+    hop_length: Optional[int] = Field(default=None,ge=32,le=4096)
     @model_validator(mode='after')
     def valid(self):
         if self.end-self.start<.25 or self.method not in ('mix','left','right','difference','auto','auto_fusion','auto_snr_model','auto_track_group','auto_track_35','auto_track_pair','auto_weak90'): raise ValueError('区间或方法无效')
         if self.method in ('auto','auto_fusion','auto_snr_model','auto_track_group','auto_track_35','auto_track_pair','auto_weak90') and (self.start!=0 or self.end!=8): raise ValueError('自动定位需要扫描完整录音')
+        if self.audio_id is None and self.end>8: raise ValueError('内置录音只支持前 8 秒')
+        if self.audio_id and self.sample!='case': raise ValueError('自定义音频和演示录音不能同时使用')
+        if self.n_fft is not None and self.hop_length is not None and self.hop_length>=self.n_fft: raise ValueError('hop_length 必须小于 n_fft')
         return self
 
+class ASRInput(BaseModel):
+    audio_id: str = Field(pattern=r'^[a-z0-9-]{1,48}$')
+
 def task_view(t):
-    return {'id':t.id,'clue_id':t.clue_id,'params':json.loads(t.params),'status':t.status,'created_at':t.created_at,'started_at':t.started_at,'finished_at':t.finished_at,'duration_seconds':t.duration_seconds,'error':t.error,'note':t.note,'public':bool(t.public),'result':json.loads(t.result) if t.result else None}
+    result=json.loads(t.result) if t.result else None
+    return {'id':t.id,'task_id':t.id,'task_type':t.task_type or 'stft','clue_id':t.clue_id,'params':json.loads(t.params),'status':t.status,'created_at':t.created_at,'started_at':t.started_at,'finished_at':t.finished_at,'duration_seconds':t.duration_seconds,'execution_time':t.duration_seconds,'queue_wait_time':(datetime.fromisoformat(t.started_at)-datetime.fromisoformat(t.created_at)).total_seconds() if t.started_at else None,'error':t.error,'note':t.note,'public':bool(t.public),'result':result,'transcription':result.get('transcription') if result else None,'segments':result.get('segments') if result else None,'timestamps':result.get('segments') if result else None,'model_version':result.get('model_version') if result else None,'audio_duration':result.get('audio_duration') if result else None}
 
 def accessible_task(db,m,task_id,write=False):
     t=db.get(AnalysisTask,task_id)
@@ -137,6 +164,17 @@ if os.getenv('AUTO_CREATE_SCHEMA', '1' if engine.dialect.name == 'sqlite' else '
 app = FastAPI(title="另一份线索 API", docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173","http://127.0.0.1:5173"], allow_methods=["*"], allow_headers=["*"])
 
+@app.on_event('shutdown')
+def dispose_database_pool():
+    engine.dispose()
+
+if os.getenv('ENABLE_TEST_SHUTDOWN') == '1':
+    @app.post('/api/_test/shutdown')
+    def test_shutdown_database_pool():
+        # Test-only endpoint, never registered in normal application processes.
+        engine.dispose()
+        return {'ok': True}
+
 # HTTP counters are process-local; unlike queue gauges, these can be summed across replicas.
 _http_lock=Lock()
 _http_counts={}
@@ -146,10 +184,28 @@ _business_counts={}
 _business_buckets={v:0 for v in (0.005,0.01,0.025,0.05,0.1,0.25,0.5,1.0,2.5,5.0)}
 _business_duration_sum=0.0
 _business_duration_count=0
+_active_requests=0
+_game_events={}
+
+def event_kind(method: str, path: str) -> Optional[str]:
+    parts=path.strip('/').split('/')
+    if len(parts)<4 or parts[:2]!=['api','rooms']: return None
+    tail=parts[3:]
+    if method=='GET' and tail and tail[0]=='clues': return 'evidence_access'
+    if method=='GET' and tail and tail[0]=='speech-evidence': return 'evidence_access'
+    if method=='POST' and tail==['role']: return 'role_selected'
+    if method=='POST' and tail==['share']: return 'clue_shared'
+    if method=='POST' and tail==['analysis']: return 'stft_submitted'
+    if method=='POST' and tail==['analysis','asr']: return 'asr_submitted'
+    if method=='PUT' and len(tail)==3 and tail[0]=='analysis' and tail[2]=='note': return 'report_saved'
+    if method=='POST' and len(tail)==3 and tail[0]=='analysis' and tail[2]=='publish': return 'report_shared'
+    if method=='POST' and tail==['submissions']: return 'conclusion_submitted'
+    return None
 @app.middleware('http')
 async def record_http_metrics(request, call_next):
-    global _http_duration_sum, _http_duration_count, _business_duration_sum, _business_duration_count
+    global _http_duration_sum, _http_duration_count, _business_duration_sum, _business_duration_count, _active_requests
     started=time.perf_counter(); status=500
+    with _http_lock: _active_requests+=1
     try:
         response=await call_next(request);status=response.status_code
         if os.getenv('EXPOSE_POD_NAME')=='1' and os.getenv('POD_NAME'): response.headers['X-Pod-Name']=os.environ['POD_NAME']
@@ -159,6 +215,7 @@ async def record_http_metrics(request, call_next):
         method=request.method if request.method in ('GET','POST','PUT','DELETE','PATCH','OPTIONS','HEAD') else 'OTHER'
         key=(method,str(status//100)+'xx')
         with _http_lock:
+            _active_requests-=1
             _http_counts[key]=_http_counts.get(key,0)+1
             _http_duration_count+=1
             _http_duration_sum+=duration
@@ -167,6 +224,19 @@ async def record_http_metrics(request, call_next):
                 _business_duration_count+=1;_business_duration_sum+=duration
                 for boundary in _business_buckets:
                     if duration<=boundary:_business_buckets[boundary]+=1
+            kind=event_kind(method,request.url.path) if status//100==2 else None
+            if kind: _game_events[kind]=_game_events.get(kind,0)+1
+        if request.url.path.startswith('/api/rooms/'):
+            auth=request.headers.get('authorization','')
+            if auth.startswith('Bearer '):
+                try:
+                    cutoff=(datetime.now(timezone.utc)-timedelta(seconds=10)).isoformat()
+                    with Session(engine) as db:
+                        db.execute(update(Member).where(Member.token_hash==digest(auth[7:]),
+                            or_(Member.last_active_at.is_(None),Member.last_active_at<cutoff)).values(last_active_at=now()))
+                        db.commit()
+                except Exception:
+                    pass  # Activity tracking must not change the game response.
 
 
 class NameInput(BaseModel):
@@ -247,6 +317,8 @@ def metrics():
     with Session(engine) as db:
         counts=dict(db.execute(select(AnalysisTask.status,func.count(AnalysisTask.id)).group_by(AnalysisTask.status)).all())
         completed=db.execute(select(AnalysisTask.created_at,AnalysisTask.started_at,AnalysisTask.duration_seconds).where(AnalysisTask.started_at.is_not(None))).all()
+        from phase2a_metrics import game_metric_lines
+        game_lines=game_metric_lines(db,Room,Member,Shared,Submission,AnalysisTask)
     waits=[]; durations=[]
     for created,started,duration in completed:
         try: waits.append(max(0,(datetime.fromisoformat(started)-datetime.fromisoformat(created)).total_seconds()))
@@ -264,6 +336,7 @@ def metrics():
     with _http_lock:
         counts_snapshot=dict(_http_counts); http_count=_http_duration_count; http_sum=_http_duration_sum
         business_counts=dict(_business_counts); buckets=dict(_business_buckets); business_count=_business_duration_count; business_sum=_business_duration_sum
+        active_requests=_active_requests; events=dict(_game_events)
     lines.extend(['# Process-local HTTP metrics; counters can be summed across replicas.',
         '# TYPE http_requests_total counter'])
     for (method,status_class),count in sorted(counts_snapshot.items()):
@@ -279,6 +352,14 @@ def metrics():
         lines.append(f'game_business_request_duration_seconds_bucket{{le="{boundary}"}} {count}')
     lines.extend([f'game_business_request_duration_seconds_bucket{{le="+Inf"}} {business_count}',
         f'game_business_request_duration_seconds_sum {business_sum:.6f}',f'game_business_request_duration_seconds_count {business_count}'])
+    lines.extend(game_lines)
+    lines.extend(['# TYPE http_active_requests gauge',f'http_active_requests {active_requests}',
+                  '# TYPE game_events_total counter'])
+    for kind in ('evidence_access','role_selected','clue_shared','stft_submitted','asr_submitted',
+                 'report_saved','report_shared','conclusion_submitted'):
+        lines.append(f'game_events_total{{event="{kind}"}} {events.get(kind,0)}')
+    from phase2a_telemetry import cgroup_prometheus
+    lines.append(cgroup_prometheus().rstrip())
     return Response('\n'.join(lines)+'\n',media_type='text/plain; version=0.0.4')
 
 # Administrator-only, read-only aggregate operations view. No tokens or case data are returned.
@@ -331,6 +412,56 @@ def operations(response: Response, window: Literal['15m','30m','1h']='30m', auth
                 result['prometheus']='连接失败';result['series']={};result['rps']=None;result['p95']=None
         _operations_cache[window]={'until':time.monotonic()+10,'value':result}
         return result
+
+# Read-only queue view for the autoscaling controller. Same bearer token as the
+# operations view; never returns room codes, member tokens or case content.
+@lru_cache(maxsize=512)
+def _queue_input_features(task_type: str, params_json: str):
+    params=json.loads(params_json)
+    if task_type=='asr':
+        features={'audio_id':params.get('audio_id')}
+        try:
+            from phase2a_telemetry import wav_features
+            features.update(wav_features(speech_path(params['audio_id'])))
+        except Exception:
+            features.setdefault('audio_duration_seconds',None)
+        return features
+    start=float(params.get('start') or 0); end=float(params.get('end') or 0)
+    return {'audio_id':params.get('audio_id'),'analysis_start_seconds':start,
+            'analysis_end_seconds':end,'analysis_interval_seconds':max(0.0,end-start),
+            'n_fft':params.get('n_fft'),'hop_length':params.get('hop_length'),
+            'analysis_method':params.get('method')}
+
+@app.get('/api/ops/queue')
+def ops_queue(response: Response, limit: int = 500, authorization: Optional[str]=Header(default=None)):
+    expected=os.getenv('OPERATIONS_TOKEN','')
+    supplied=authorization[7:] if authorization and authorization.startswith('Bearer ') else ''
+    if not expected: raise HTTPException(503,'监控访问未配置')
+    if not supplied or not hmac.compare_digest(supplied.encode('utf8'),expected.encode('utf8')): raise HTTPException(401,'监控访问凭证无效')
+    response.headers['Cache-Control']='no-store'
+    moment=datetime.now(timezone.utc)
+    with Session(engine) as db:
+        rows=db.execute(select(AnalysisTask.id,AnalysisTask.task_type,AnalysisTask.status,
+            AnalysisTask.created_at,AnalysisTask.started_at,AnalysisTask.params).where(
+            AnalysisTask.status.in_(['pending','running'])).order_by(AnalysisTask.created_at).limit(limit)).all()
+    tasks=[]
+    for row in rows:
+        created=datetime.fromisoformat(row.created_at)
+        started=datetime.fromisoformat(row.started_at) if row.started_at else None
+        item={'task_id':row.id,'task_type':row.task_type or 'stft','status':row.status,
+              'created_at':row.created_at,'started_at':row.started_at,
+              'wait_seconds':max(0.0,(min(moment,started) if started else moment).timestamp()-created.timestamp()),
+              'elapsed_seconds':max(0.0,(moment-started).total_seconds()) if started else 0.0,
+              'input':_queue_input_features(row.task_type or 'stft',row.params)}
+        tasks.append(item)
+    queues={}
+    for kind in ('stft','asr'):
+        subset=[t for t in tasks if t['task_type']==kind]
+        pending=[t for t in subset if t['status']=='pending']
+        queues[kind]={'pending':len(pending),'running':sum(1 for t in subset if t['status']=='running'),
+                      'oldest_pending_wait_seconds':max((t['wait_seconds'] for t in pending),default=0.0)}
+    return {'updated_at':moment.isoformat(),'tasks':tasks,'queues':queues,
+            'truncated':len(tasks)>=limit,'limit':limit}
 
 @app.post("/api/rooms")
 def create_room(data: NameInput):
@@ -484,11 +615,17 @@ def board(code: str, authorization: Optional[str]=Header(default=None)):
         cards=[]
         for s in shares:
             owner=db.get(Member,s.member_id)
-            if s.clue_id.startswith('F'):
+            if s.clue_id.startswith(('F','A')):
                 t=db.get(AnalysisTask,int(s.clue_id[1:]))
                 if not t or not t.public or t.room_id!=m.room_id: continue
-                res=json.loads(t.result); peaks=', '.join(str(p['hz'])+' Hz' for p in res['peaks'][:4])
+                res=json.loads(t.result)
                 params=json.loads(t.params)
+                if t.task_type=='asr':
+                    transcription=res.get('transcription','')
+                    card={'id':s.clue_id,'type':'report','title':'语音识别报告 #'+str(t.id),'summary':transcription[:180],'source':'值班录音 / Whisper '+str(res.get('model_version','')),'time':t.finished_at,'content':transcription+'\n调查备注：'+t.note,'spectrum':[]}
+                    cards.append({**card,"x":s.x,"y":s.y,"shared_by":owner.name,"shared_role":owner.role,"shared_at":s.created_at})
+                    continue
+                peaks=', '.join(str(p['hz'])+' Hz' for p in res['peaks'][:4])
                 rows=res.get('heatmap',[])
                 bands=[max((max(row,default=0) for row in rows[i:i+4]),default=0) for i in range(0,len(rows),4)]
                 scale=max(bands,default=0) or 1
@@ -591,7 +728,8 @@ def create_analysis(code: str, data: AnalysisInput, authorization: Optional[str]
         begin_locked(db);m=membership(db,code,authorization)
         if engine.dialect.name!='sqlite': db.execute(select(Room).where(Room.id==m.room_id).with_for_update())
         if not can_read(db,m,'L1'): raise HTTPException(403,'无权分析这段录音')
-        values={**data.model_dump(exclude={'sample'}),'version':VERSION,'content_sha256':hashlib.sha256(sample_sound(data.sample)).hexdigest()}
+        raw=stft_source_path(data.audio_id).read_bytes() if data.audio_id else sample_sound(data.sample)
+        values={**data.model_dump(exclude={'sample'}),'version':VERSION,'content_sha256':hashlib.sha256(raw).hexdigest()}
         if data.sample!='case': values['sample']=data.sample
         if data.method=='auto': values['locator_version']=LOCATOR_VERSION
         elif data.method=='auto_fusion':
@@ -617,7 +755,32 @@ def create_analysis(code: str, data: AnalysisInput, authorization: Optional[str]
         cutoff=(datetime.now(timezone.utc)-timedelta(minutes=1)).isoformat()
         recent=db.scalars(select(AnalysisTask.id).where(AnalysisTask.member_id==m.id,AnalysisTask.created_at>=cutoff).with_for_update()).all()
         if len(recent)>=12: raise HTTPException(429,'提交过于频繁，请稍后再试')
-        t=AnalysisTask(room_id=m.room_id,member_id=m.id,clue_id='L1',params=params);db.add(t);db.commit();db.refresh(t);return task_view(t)
+        t=AnalysisTask(room_id=m.room_id,member_id=m.id,clue_id='L1',task_type='stft',params=params);db.add(t);db.commit();db.refresh(t);return task_view(t)
+
+@app.get('/api/rooms/{code}/speech-evidence/{audio_id}')
+def speech_evidence(code: str, audio_id: str, authorization: Optional[str]=Header(default=None)):
+    from pathlib import Path
+    from fastapi.responses import FileResponse
+    with Session(engine) as db:
+        m=membership(db,code,authorization)
+        if m.role!='listener': raise HTTPException(404,'语音证据不存在')
+    path=speech_path(audio_id)
+    if not path.is_file(): raise HTTPException(404,'语音证据不存在')
+    media_type = 'audio/flac' if path.suffix.lower() == '.flac' else 'audio/wav'
+    return FileResponse(path,media_type=media_type,filename=path.name,headers={'Cache-Control':'no-store'})
+
+@app.post('/api/rooms/{code}/analysis/asr')
+def create_asr_analysis(code: str, data: ASRInput, authorization: Optional[str]=Header(default=None)):
+    speech_path(data.audio_id)
+    params=json.dumps({'audio_id':data.audio_id,'model':'tiny','compute_type':'int8'},sort_keys=True)
+    with Session(engine) as db:
+        begin_locked(db);m=membership(db,code,authorization)
+        if m.role!='listener': raise HTTPException(403,'无权分析这段语音证据')
+        old=db.scalar(select(AnalysisTask).where(AnalysisTask.room_id==m.room_id,AnalysisTask.member_id==m.id,AnalysisTask.task_type=='asr',AnalysisTask.params==params,AnalysisTask.status.in_(['pending','running','succeeded'])).order_by(AnalysisTask.id.desc()).with_for_update())
+        if old:return task_view(old)
+        active=db.scalars(select(AnalysisTask.id).where(AnalysisTask.member_id==m.id,AnalysisTask.status.in_(['pending','running'])).with_for_update()).all()
+        if len(active)>=3:raise HTTPException(429,'等待中的任务过多')
+        t=AnalysisTask(room_id=m.room_id,member_id=m.id,clue_id='S1',task_type='asr',params=params);db.add(t);db.commit();db.refresh(t);return task_view(t)
 
 @app.get('/api/rooms/{code}/analysis')
 def list_analysis(code: str, authorization: Optional[str]=Header(default=None)):
@@ -662,7 +825,7 @@ def publish_analysis(code: str, task_id: int, authorization: Optional[str]=Heade
         if t.status!='succeeded': raise HTTPException(409,'结果尚未完成')
         if json.loads(t.params).get('sample','case')!='case': raise HTTPException(409,'演示样本不能公开为案件证据')
         t.public=1
-        report_id='F'+str(t.id)
+        report_id=('A' if t.task_type=='asr' else 'F')+str(t.id)
         existing=db.scalar(select(Shared).where(Shared.room_id==m.room_id,Shared.clue_id==report_id).with_for_update())
         if not existing:
             n=db.scalar(select(func.count(Shared.id)).where(Shared.room_id==m.room_id))

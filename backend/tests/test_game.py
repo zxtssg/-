@@ -14,11 +14,20 @@ import main
 
 client=TestClient(main.app)
 @pytest.fixture(scope='session', autouse=True)
-def close_database():
+def remove_database_files():
     yield
     client.close()
     main.engine.dispose()
     TEST_DIR.cleanup()
+
+@pytest.fixture(autouse=True)
+def close_database():
+    yield
+    main.engine.dispose()
+    # Tests share one temporary database path, but each case starts with a clean
+    # schema/data set so pending rows cannot leak into a later Worker test.
+    main.Base.metadata.drop_all(main.engine)
+    main.Base.metadata.create_all(main.engine)
 
 def post(path,data,token=None):
     return client.post("/api"+path,json=data,headers={"Authorization":"Bearer "+token} if token else {})

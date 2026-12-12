@@ -26,6 +26,14 @@ patches:
       - op: replace
         path: /spec/template/spec/containers/0/image
         value: localhost/other-clue-backend:3.0.0
+  - target: {kind: Deployment, name: other-clue-asr-worker}
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/resources
+        value: {requests: {cpu: 250m, memory: 384Mi}, limits: {cpu: 500m, memory: 512Mi}}
+      - op: replace
+        path: /spec/template/spec/containers/0/image
+        value: localhost/other-clue-asr-worker:1.0.0
   - target: {kind: Deployment, name: other-clue-frontend}
     patch: |-
       - op: replace

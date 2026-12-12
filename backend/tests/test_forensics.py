@@ -2,7 +2,7 @@ import io, wave
 import numpy as np
 from sqlalchemy.orm import Session
 from sqlalchemy import select
-from test_game import client, create, join, role, post, get, share, close_database
+from test_game import client, create, join, role, post, get, share, close_database, remove_database_files
 import main
 import forensics
 

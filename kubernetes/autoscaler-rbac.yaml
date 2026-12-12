@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: cloudclue-autoscaler
+  namespace: cloudclue
+  labels:
+    app.kubernetes.io/part-of: cloudclue
+    app.kubernetes.io/component: autoscaler
+---
+# Namespace-scoped, read-only for state and write only for the two scale
+# subresources. Deliberately no cluster-admin, no secrets, no pod exec.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: cloudclue-autoscaler
+  namespace: cloudclue
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+  - apiGroups: [""]
+    resources: ["resourcequotas"]
+    verbs: ["get", "list"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list"]
+  - apiGroups: ["apps"]
+    resources: ["deployments/scale"]
+    resourceNames: ["asr-worker", "stft-worker"]
+    verbs: ["get", "patch", "update"]
+  - apiGroups: ["metrics.k8s.io"]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: cloudclue-autoscaler
+  namespace: cloudclue
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: cloudclue-autoscaler
+subjects:
+  - kind: ServiceAccount
+    name: cloudclue-autoscaler
+    namespace: cloudclue

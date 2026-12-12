@@ -1,0 +1,94 @@
+{
+  "asr_arrivals:B1": {
+    "file": "asr_arrivals_B1.json",
+    "features": [
+      "prom_api_requests_10s",
+      "prom_api_requests_30s",
+      "prom_api_requests_60s",
+      "prom_stft_arrivals_10s",
+      "prom_stft_arrivals_30s",
+      "prom_stft_arrivals_60s",
+      "prom_asr_arrivals_10s",
+      "prom_asr_arrivals_30s",
+      "prom_asr_arrivals_60s",
+      "stft_pending",
+      "asr_pending"
+    ]
+  },
+  "asr_arrivals:B3": {
+    "file": "asr_arrivals_B3.json",
+    "features": [
+      "prom_api_requests_10s",
+      "prom_api_requests_30s",
+      "prom_api_requests_60s",
+      "prom_stft_arrivals_10s",
+      "prom_stft_arrivals_30s",
+      "prom_stft_arrivals_60s",
+      "prom_asr_arrivals_10s",
+      "prom_asr_arrivals_30s",
+      "prom_asr_arrivals_60s",
+      "stft_pending",
+      "asr_pending",
+      "game_active_rooms_60s",
+      "game_active_players_60s",
+      "game_rooms_without_analysis_60s",
+      "stage_created_rises_10s",
+      "stage_joined_rises_10s",
+      "stage_evidence_rises_10s",
+      "stage_analysis_rises_10s",
+      "stage_conclusion_rises_10s",
+      "stage_revealed_rises_10s",
+      "metric_evidence_access_10s",
+      "metric_clue_share_10s",
+      "metric_role_select_10s",
+      "metric_report_share_10s",
+      "metric_conclusion_10s"
+    ]
+  },
+  "stft_arrivals:B1": {
+    "file": "stft_arrivals_B1.json",
+    "features": [
+      "prom_api_requests_10s",
+      "prom_api_requests_30s",
+      "prom_api_requests_60s",
+      "prom_stft_arrivals_10s",
+      "prom_stft_arrivals_30s",
+      "prom_stft_arrivals_60s",
+      "prom_asr_arrivals_10s",
+      "prom_asr_arrivals_30s",
+      "prom_asr_arrivals_60s",
+      "stft_pending",
+      "asr_pending"
+    ]
+  },
+  "stft_arrivals:B3": {
+    "file": "stft_arrivals_B3.json",
+    "features": [
+      "prom_api_requests_10s",
+      "prom_api_requests_30s",
+      "prom_api_requests_60s",
+      "prom_stft_arrivals_10s",
+      "prom_stft_arrivals_30s",
+      "prom_stft_arrivals_60s",
+      "prom_asr_arrivals_10s",
+      "prom_asr_arrivals_30s",
+      "prom_asr_arrivals_60s",
+      "stft_pending",
+      "asr_pending",
+      "game_active_rooms_60s",
+      "game_active_players_60s",
+      "game_rooms_without_analysis_60s",
+      "stage_created_rises_10s",
+      "stage_joined_rises_10s",
+      "stage_evidence_rises_10s",
+      "stage_analysis_rises_10s",
+      "stage_conclusion_rises_10s",
+      "stage_revealed_rises_10s",
+      "metric_evidence_access_10s",
+      "metric_clue_share_10s",
+      "metric_role_select_10s",
+      "metric_report_share_10s",
+      "metric_conclusion_10s"
+    ]
+  }
+}

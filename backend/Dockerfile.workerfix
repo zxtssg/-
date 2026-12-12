@@ -7,6 +7,7 @@ COPY stereo_locator_adaptive.py stereo_adaptive_ranker.py stereo_track_*.py ster
 COPY forensics_workerfix.py ./forensics.py
 COPY weak90_runtime ./weak90_runtime
 COPY demo_case.py ./demo_case.py
+COPY phase2a_telemetry.py phase2a_metrics.py phase2a_kube_exporter.py phase2a_export.py ./
 COPY case_data ./case_data
 ENV PYTHONUNBUFFERED=1 AUTO_CREATE_SCHEMA=0 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 CMD ["python", "forensics.py"]

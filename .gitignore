@@ -8,6 +8,9 @@ backend/tests/__pycache__/
 backend/*.sqlite3
 
 .env
+model-cache/
+backend/.asr-venv/
+experiments/phase1a_audio/
 .env.*
 !.env.example
 *.pem
