@@ -1,0 +1,26 @@
+{
+  "title": "弱扫频对照",
+  "source": "International Soundscape Database v1.0.1-alpha, RS101.wav, Russell Square, London",
+  "source_url": "https://zenodo.org/records/10639661",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "modification": "First 8 seconds converted to 22050 Hz stereo; one synthetic linear down-sweep overlaid in one channel, approximately -25 dB SNR. Paired background uses the same PCM scaling.",
+  "source_sha256": "e3ce05b048adc144256d4c37e0ff4353cb2b6ab9489edebaddcffc41e6c92f2a",
+  "signal_sha256": "c49d40f134ab7399c9736879d32e44b1960284938134c0ce78c9cdeb72b8d91a",
+  "background_sha256": "a90139fb8617503ce4b0cd72fc140edb282e84afebfbeeb0907199d1b7aff643",
+  "truth": {
+    "start": 4.824529145720829,
+    "end": 5.72452914572083,
+    "frequency_start_hz": 1171.5,
+    "frequency_end_hz": 928.5,
+    "channel": "right",
+    "snr_db": -25.000052065966806
+  },
+  "prior_focus_events": 0,
+  "prior_focus_hit": false,
+  "enhanced_events": 1,
+  "enhanced_hit": true,
+  "paired_background_events": 0,
+  "page_baseline_candidates": [],
+  "authors": "Andrew Mitchell, Tin Oberman, Francesco Aletta, Mercede Erfanian, Magdalena Kachlicka, Matteo Lionello, Xiang Fang, Jian Kang"
+}

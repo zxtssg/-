@@ -1,0 +1,6242 @@
+{
+  "dataset": "synthetic stereo, 8s/22050 Hz; dev seeds 1000-1079, held-out 15000-15079",
+  "decision": "strict score > 90th percentile of development negative recordings",
+  "match": "same channel, frequency within 45 Hz, overlapping labelled time interval",
+  "limitations": "synthetic only; correlated backgrounds; not a real-world accuracy claim",
+  "development": {
+    "baseline": {
+      "positives": 40,
+      "negatives": 40,
+      "threshold": 0.0471534866016434,
+      "top3_hits": 0,
+      "top3_recall": 0.0,
+      "false_positive_recordings": 4,
+      "false_positive_rate": 0.1,
+      "median_start_error_s": null,
+      "median_wall_seconds": 0.010591650003334507,
+      "median_cpu_seconds": 0.015625
+    },
+    "proposed": {
+      "positives": 40,
+      "negatives": 40,
+      "threshold": 0,
+      "top3_hits": 40,
+      "top3_recall": 1.0,
+      "false_positive_recordings": 0,
+      "false_positive_rate": 0.0,
+      "median_start_error_s": 0.017497401251225897,
+      "median_wall_seconds": 0.06583485000010114,
+      "median_cpu_seconds": 0.0625
+    },
+    "ablation": {
+      "positives": 40,
+      "negatives": 40,
+      "threshold": 0.73,
+      "top3_hits": 0,
+      "top3_recall": 0.0,
+      "false_positive_recordings": 4,
+      "false_positive_rate": 0.1,
+      "median_start_error_s": null,
+      "median_wall_seconds": 0.06617994999396615,
+      "median_cpu_seconds": 0.0625
+    }
+  },
+  "held_out": {
+    "baseline": {
+      "positives": 40,
+      "negatives": 40,
+      "threshold": 0.0471534866016434,
+      "top3_hits": 0,
+      "top3_recall": 0.0,
+      "false_positive_recordings": 2,
+      "false_positive_rate": 0.05,
+      "median_start_error_s": null,
+      "median_wall_seconds": 0.010702400002628565,
+      "median_cpu_seconds": 0.015625
+    },
+    "proposed": {
+      "positives": 40,
+      "negatives": 40,
+      "threshold": 0,
+      "top3_hits": 40,
+      "top3_recall": 1.0,
+      "false_positive_recordings": 0,
+      "false_positive_rate": 0.0,
+      "median_start_error_s": 0.021643685695746262,
+      "median_wall_seconds": 0.06447535000916105,
+      "median_cpu_seconds": 0.0625
+    },
+    "ablation": {
+      "positives": 40,
+      "negatives": 40,
+      "threshold": 0.73,
+      "top3_hits": 0,
+      "top3_recall": 0.0,
+      "false_positive_recordings": 6,
+      "false_positive_rate": 0.15,
+      "median_start_error_s": null,
+      "median_wall_seconds": 0.0653250999894226,
+      "median_cpu_seconds": 0.0625
+    }
+  },
+  "test_cases": [
+    {
+      "seed": 15000,
+      "truth": {
+        "start": 1.3034119445476555,
+        "end": 2.0308313827408377,
+        "frequency_hz": 3216.7176348799594,
+        "channel": "right"
+      },
+      "proposed": [
+        {
+          "start": 1.3,
+          "end": 1.997,
+          "frequency_hz": 3219.2,
+          "channel": "right",
+          "score": 0.757,
+          "prominence_db": 30.2,
+          "channel_difference": 0.947,
+          "support_frames": 14
+        }
+      ],
+      "baseline": [
+        {
+          "start": 1.0216780045351472,
+          "end": 1.1145578231292517,
+          "midpoint": 1.0681179138321995,
+          "frequency_hz": 1754.9560546875,
+          "channel": "left",
+          "score": 0.04985701449437019
+        },
+        {
+          "start": 1.7182766439909296,
+          "end": 1.811156462585034,
+          "midpoint": 1.7647165532879818,
+          "frequency_hz": 4037.4755859375,
+          "channel": "left",
+          "score": 0.023806410578386835
+        },
+        {
+          "start": 0.9752380952380953,
+          "end": 1.0681179138321997,
+          "midpoint": 1.0216780045351475,
+          "frequency_hz": 4037.4755859375,
+          "channel": "right",
+          "score": 0.023798315594731057
+        }
+      ],
+      "ablation": [
+        {
+          "start": 0.464,
+          "end": 1.44,
+          "frequency_hz": 1755.0,
+          "channel": "left",
+          "score": 0.737,
+          "prominence_db": 48.9,
+          "channel_difference": 0.0,
+          "support_frames": 20
+        },
+        {
+          "start": 0.789,
+          "end": 2.043,
+          "frequency_hz": 4037.5,
+          "channel": "right",
+          "score": 0.713,
+          "prominence_db": 42.4,
+          "channel_difference": 0.002,
+          "support_frames": 26
+        },
+        {
+          "start": 1.3,
+          "end": 1.997,
+          "frequency_hz": 3219.2,
+          "channel": "right",
+          "score": 0.655,
+          "prominence_db": 30.2,
+          "channel_difference": 0.947,
+          "support_frames": 14
+        }
+      ],
+      "proposed_seconds": 0.06285300001036376,
+      "baseline_seconds": 0.010175100003834814,
+      "ablation_seconds": 0.0668281999824103,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15001,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 1.253877551020408,
+          "end": 1.3467573696145125,
+          "midpoint": 1.3003174603174603,
+          "frequency_hz": 1464.2578125,
+          "channel": "right",
+          "score": 0.038394881575205604
+        },
+        {
+          "start": 1.857596371882086,
+          "end": 1.9504761904761905,
+          "midpoint": 1.9040362811791383,
+          "frequency_hz": 1464.2578125,
+          "channel": "right",
+          "score": 0.038308961138105634
+        },
+        {
+          "start": 6.2693877551020405,
+          "end": 6.362267573696145,
+          "midpoint": 6.315827664399093,
+          "frequency_hz": 4102.0751953125,
+          "channel": "right",
+          "score": 0.016108182783737008
+        }
+      ],
+      "ablation": [
+        {
+          "start": 0.836,
+          "end": 2.09,
+          "frequency_hz": 1464.3,
+          "channel": "left",
+          "score": 0.701,
+          "prominence_db": 39.5,
+          "channel_difference": 0.002,
+          "support_frames": 26
+        },
+        {
+          "start": 5.248,
+          "end": 6.455,
+          "frequency_hz": 4102.1,
+          "channel": "left",
+          "score": 0.662,
+          "prominence_db": 31.4,
+          "channel_difference": 0.005,
+          "support_frames": 25
+        }
+      ],
+      "proposed_seconds": 0.06636940001044422,
+      "baseline_seconds": 0.01235070000984706,
+      "ablation_seconds": 0.06723209997289814,
+      "proposed_cpu_seconds": 0.078125,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.078125
+    },
+    {
+      "seed": 15002,
+      "truth": {
+        "start": 2.6951478374007047,
+        "end": 3.4122468326302022,
+        "frequency_hz": 1470.821008975814,
+        "channel": "right"
+      },
+      "proposed": [
+        {
+          "start": 2.694,
+          "end": 3.39,
+          "frequency_hz": 1475.0,
+          "channel": "right",
+          "score": 0.768,
+          "prominence_db": 32.3,
+          "channel_difference": 0.957,
+          "support_frames": 14
+        }
+      ],
+      "baseline": [
+        {
+          "start": 3.9938321995464854,
+          "end": 4.08671201814059,
+          "midpoint": 4.040272108843538,
+          "frequency_hz": 645.99609375,
+          "channel": "left",
+          "score": 0.026910979177766033
+        },
+        {
+          "start": 3.436553287981859,
+          "end": 3.5294331065759637,
+          "midpoint": 3.4829931972789114,
+          "frequency_hz": 645.99609375,
+          "channel": "left",
+          "score": 0.02690532740071498
+        },
+        {
+          "start": 6.176507936507936,
+          "end": 6.2693877551020405,
+          "midpoint": 6.222947845804988,
+          "frequency_hz": 2164.0869140625,
+          "channel": "right",
+          "score": 0.02354030984480575
+        }
+      ],
+      "ablation": [
+        {
+          "start": 5.248,
+          "end": 6.455,
+          "frequency_hz": 2164.1,
+          "channel": "left",
+          "score": 0.711,
+          "prominence_db": 41.9,
+          "channel_difference": 0.001,
+          "support_frames": 25
+        },
+        {
+          "start": 3.204,
+          "end": 4.319,
+          "frequency_hz": 646.0,
+          "channel": "left",
+          "score": 0.71,
+          "prominence_db": 41.7,
+          "channel_difference": 0.002,
+          "support_frames": 23
+        },
+        {
+          "start": 2.694,
+          "end": 3.39,
+          "frequency_hz": 1475.0,
+          "channel": "right",
+          "score": 0.666,
+          "prominence_db": 32.3,
+          "channel_difference": 0.957,
+          "support_frames": 14
+        }
+      ],
+      "proposed_seconds": 0.06508830000529997,
+      "baseline_seconds": 0.010097499995026737,
+      "ablation_seconds": 0.06561160000273958,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15003,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 5.6656689342403626,
+          "end": 5.758548752834467,
+          "midpoint": 5.712108843537415,
+          "frequency_hz": 1830.322265625,
+          "channel": "left",
+          "score": 0.026841660855677622
+        },
+        {
+          "start": 2.972154195011338,
+          "end": 3.0650340136054424,
+          "midpoint": 3.01859410430839,
+          "frequency_hz": 990.52734375,
+          "channel": "left",
+          "score": 0.011756782996854084
+        },
+        {
+          "start": 2.507755102040816,
+          "end": 2.6006349206349206,
+          "midpoint": 2.5541950113378684,
+          "frequency_hz": 1238.1591796875,
+          "channel": "right",
+          "score": 0.0003878283336169029
+        }
+      ],
+      "ablation": [
+        {
+          "start": 5.526,
+          "end": 6.269,
+          "frequency_hz": 1830.3,
+          "channel": "left",
+          "score": 0.71,
+          "prominence_db": 41.6,
+          "channel_difference": 0.002,
+          "support_frames": 15
+        },
+        {
+          "start": 2.415,
+          "end": 3.669,
+          "frequency_hz": 990.5,
+          "channel": "right",
+          "score": 0.685,
+          "prominence_db": 36.0,
+          "channel_difference": 0.003,
+          "support_frames": 26
+        }
+      ],
+      "proposed_seconds": 0.06487940001534298,
+      "baseline_seconds": 0.010504699981538579,
+      "ablation_seconds": 0.06412240001372993,
+      "proposed_cpu_seconds": 0.078125,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15004,
+      "truth": {
+        "start": 1.5583089827169467,
+        "end": 3.0238703421058326,
+        "frequency_hz": 4063.3299879448605,
+        "channel": "right"
+      },
+      "proposed": [
+        {
+          "start": 1.579,
+          "end": 3.019,
+          "frequency_hz": 4059.0,
+          "channel": "right",
+          "score": 0.787,
+          "prominence_db": 37.0,
+          "channel_difference": 0.969,
+          "support_frames": 30
+        }
+      ],
+      "baseline": [
+        {
+          "start": 1.3931972789115645,
+          "end": 1.486077097505669,
+          "midpoint": 1.4396371882086167,
+          "frequency_hz": 3122.314453125,
+          "channel": "left",
+          "score": 0.04642039700556341
+        },
+        {
+          "start": 1.1609977324263039,
+          "end": 1.2538775510204083,
+          "midpoint": 1.207437641723356,
+          "frequency_hz": 344.53125,
+          "channel": "right",
+          "score": 0.04291927988449828
+        },
+        {
+          "start": 2.461315192743764,
+          "end": 2.5541950113378684,
+          "midpoint": 2.507755102040816,
+          "frequency_hz": 4059.0087890625,
+          "channel": "right",
+          "score": 0.007527170073733889
+        }
+      ],
+      "ablation": [
+        {
+          "start": 0.464,
+          "end": 1.486,
+          "frequency_hz": 344.5,
+          "channel": "right",
+          "score": 0.741,
+          "prominence_db": 50.0,
+          "channel_difference": 0.001,
+          "support_frames": 21
+        },
+        {
+          "start": 0.929,
+          "end": 1.904,
+          "frequency_hz": 3122.3,
+          "channel": "right",
+          "score": 0.74,
+          "prominence_db": 49.9,
+          "channel_difference": 0.001,
+          "support_frames": 20
+        },
+        {
+          "start": 1.579,
+          "end": 3.019,
+          "frequency_hz": 4059.0,
+          "channel": "right",
+          "score": 0.69,
+          "prominence_db": 37.0,
+          "channel_difference": 0.969,
+          "support_frames": 30
+        }
+      ],
+      "proposed_seconds": 0.06436439999379218,
+      "baseline_seconds": 0.010605599993141368,
+      "ablation_seconds": 0.06451980001293123,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15005,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 2.507755102040816,
+          "end": 2.6006349206349206,
+          "midpoint": 2.5541950113378684,
+          "frequency_hz": 2444.0185546875,
+          "channel": "left",
+          "score": 0.045007481426737106
+        },
+        {
+          "start": 3.065034013605442,
+          "end": 3.1579138321995464,
+          "midpoint": 3.111473922902494,
+          "frequency_hz": 2444.0185546875,
+          "channel": "right",
+          "score": 0.04489514122376187
+        },
+        {
+          "start": 0.7894784580498867,
+          "end": 0.8823582766439909,
+          "midpoint": 0.8359183673469388,
+          "frequency_hz": 441.4306640625,
+          "channel": "right",
+          "score": 0.033440119709230505
+        }
+      ],
+      "ablation": [
+        {
+          "start": 1.765,
+          "end": 3.437,
+          "frequency_hz": 2444.0,
+          "channel": "left",
+          "score": 0.721,
+          "prominence_db": 44.5,
+          "channel_difference": 0.001,
+          "support_frames": 35
+        },
+        {
+          "start": 0.743,
+          "end": 1.44,
+          "frequency_hz": 441.4,
+          "channel": "right",
+          "score": 0.714,
+          "prominence_db": 42.5,
+          "channel_difference": 0.002,
+          "support_frames": 14
+        }
+      ],
+      "proposed_seconds": 0.06575849998625927,
+      "baseline_seconds": 0.010702900006435812,
+      "ablation_seconds": 0.06474279999383725,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15006,
+      "truth": {
+        "start": 1.5589525564632765,
+        "end": 2.962663155939744,
+        "frequency_hz": 1483.0576464156554,
+        "channel": "left"
+      },
+      "proposed": [
+        {
+          "start": 1.579,
+          "end": 2.926,
+          "frequency_hz": 1485.8,
+          "channel": "left",
+          "score": 0.691,
+          "prominence_db": 21.7,
+          "channel_difference": 0.864,
+          "support_frames": 28
+        }
+      ],
+      "baseline": [
+        {
+          "start": 3.8545124716553287,
+          "end": 3.947392290249433,
+          "midpoint": 3.900952380952381,
+          "frequency_hz": 785.9619140625,
+          "channel": "right",
+          "score": 0.03289621615237951
+        },
+        {
+          "start": 1.7182766439909296,
+          "end": 1.811156462585034,
+          "midpoint": 1.7647165532879818,
+          "frequency_hz": 2540.91796875,
+          "channel": "left",
+          "score": 0.030320644788792758
+        },
+        {
+          "start": 2.2291156462585033,
+          "end": 2.3219954648526078,
+          "midpoint": 2.2755555555555556,
+          "frequency_hz": 2540.91796875,
+          "channel": "left",
+          "score": 0.030267992975227122
+        }
+      ],
+      "ablation": [
+        {
+          "start": 1.625,
+          "end": 2.879,
+          "frequency_hz": 2540.9,
+          "channel": "left",
+          "score": 0.71,
+          "prominence_db": 41.6,
+          "channel_difference": 0.001,
+          "support_frames": 26
+        },
+        {
+          "start": 3.622,
+          "end": 4.087,
+          "frequency_hz": 786.0,
+          "channel": "right",
+          "score": 0.63,
+          "prominence_db": 40.8,
+          "channel_difference": 0.002,
+          "support_frames": 9
+        },
+        {
+          "start": 1.579,
+          "end": 2.926,
+          "frequency_hz": 1485.8,
+          "channel": "left",
+          "score": 0.598,
+          "prominence_db": 21.6,
+          "channel_difference": 0.861,
+          "support_frames": 28
+        }
+      ],
+      "proposed_seconds": 0.06349250001949258,
+      "baseline_seconds": 0.010213299974566326,
+      "ablation_seconds": 0.0673133000091184,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15007,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 4.504671201814059,
+          "end": 4.597551020408163,
+          "midpoint": 4.551111111111111,
+          "frequency_hz": 430.6640625,
+          "channel": "right",
+          "score": 0.016989100154001385
+        },
+        {
+          "start": 3.7616326530612243,
+          "end": 3.8545124716553287,
+          "midpoint": 3.8080725623582765,
+          "frequency_hz": 430.6640625,
+          "channel": "right",
+          "score": 0.01696162598580701
+        },
+        {
+          "start": 7.337505668934241,
+          "end": 7.430385487528345,
+          "midpoint": 7.383945578231293,
+          "frequency_hz": 538.330078125,
+          "channel": "right",
+          "score": 0.00031671374437254786
+        }
+      ],
+      "ablation": [
+        {
+          "start": 3.158,
+          "end": 4.69,
+          "frequency_hz": 430.7,
+          "channel": "left",
+          "score": 0.7,
+          "prominence_db": 39.3,
+          "channel_difference": 0.002,
+          "support_frames": 32
+        }
+      ],
+      "proposed_seconds": 0.06284459997550584,
+      "baseline_seconds": 0.010653100005583838,
+      "ablation_seconds": 0.06744760001311079,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15008,
+      "truth": {
+        "start": 4.898173509015203,
+        "end": 6.250486259132225,
+        "frequency_hz": 4000.5059793727096,
+        "channel": "right"
+      },
+      "proposed": [
+        {
+          "start": 4.923,
+          "end": 6.223,
+          "frequency_hz": 4005.2,
+          "channel": "right",
+          "score": 0.72,
+          "prominence_db": 25.1,
+          "channel_difference": 0.901,
+          "support_frames": 27
+        }
+      ],
+      "baseline": [
+        {
+          "start": 1.9969160997732427,
+          "end": 2.089795918367347,
+          "midpoint": 2.043356009070295,
+          "frequency_hz": 624.462890625,
+          "channel": "left",
+          "score": 0.04674537944367746
+        },
+        {
+          "start": 2.507755102040816,
+          "end": 2.6006349206349206,
+          "midpoint": 2.5541950113378684,
+          "frequency_hz": 624.462890625,
+          "channel": "left",
+          "score": 0.04670982867512076
+        },
+        {
+          "start": 4.783310657596372,
+          "end": 4.876190476190477,
+          "midpoint": 4.829750566893424,
+          "frequency_hz": 301.46484375,
+          "channel": "right",
+          "score": 0.0342331187651347
+        }
+      ],
+      "ablation": [
+        {
+          "start": 1.625,
+          "end": 3.065,
+          "frequency_hz": 624.5,
+          "channel": "left",
+          "score": 0.713,
+          "prominence_db": 42.3,
+          "channel_difference": 0.002,
+          "support_frames": 30
+        },
+        {
+          "start": 4.365,
+          "end": 4.969,
+          "frequency_hz": 301.5,
+          "channel": "left",
+          "score": 0.701,
+          "prominence_db": 39.4,
+          "channel_difference": 0.002,
+          "support_frames": 12
+        },
+        {
+          "start": 4.923,
+          "end": 6.223,
+          "frequency_hz": 4005.2,
+          "channel": "right",
+          "score": 0.623,
+          "prominence_db": 25.1,
+          "channel_difference": 0.901,
+          "support_frames": 27
+        }
+      ],
+      "proposed_seconds": 0.06333669999730773,
+      "baseline_seconds": 0.010484700003871694,
+      "ablation_seconds": 0.06480659998487681,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.078125
+    },
+    {
+      "seed": 15009,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 5.201269841269841,
+          "end": 5.294149659863946,
+          "midpoint": 5.2477097505668935,
+          "frequency_hz": 2487.0849609375,
+          "channel": "right",
+          "score": 0.04016260381775879
+        },
+        {
+          "start": 2.3219954648526078,
+          "end": 2.414875283446712,
+          "midpoint": 2.36843537414966,
+          "frequency_hz": 4565.0390625,
+          "channel": "left",
+          "score": 0.01915029796203799
+        },
+        {
+          "start": 1.253877551020408,
+          "end": 1.3467573696145125,
+          "midpoint": 1.3003174603174603,
+          "frequency_hz": 1518.0908203125,
+          "channel": "left",
+          "score": 0.0007035179589635166
+        }
+      ],
+      "ablation": [
+        {
+          "start": 4.83,
+          "end": 6.13,
+          "frequency_hz": 2487.1,
+          "channel": "right",
+          "score": 0.705,
+          "prominence_db": 40.4,
+          "channel_difference": 0.002,
+          "support_frames": 27
+        },
+        {
+          "start": 2.229,
+          "end": 2.601,
+          "frequency_hz": 4565.0,
+          "channel": "left",
+          "score": 0.55,
+          "prominence_db": 34.6,
+          "channel_difference": 0.004,
+          "support_frames": 7
+        }
+      ],
+      "proposed_seconds": 0.07106889999704435,
+      "baseline_seconds": 0.011169599980348721,
+      "ablation_seconds": 0.06650410001748241,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15010,
+      "truth": {
+        "start": 2.6130473426042893,
+        "end": 4.107468738644311,
+        "frequency_hz": 2593.9749913220467,
+        "channel": "right"
+      },
+      "proposed": [
+        {
+          "start": 2.647,
+          "end": 4.087,
+          "frequency_hz": 2594.8,
+          "channel": "right",
+          "score": 0.747,
+          "prominence_db": 28.6,
+          "channel_difference": 0.934,
+          "support_frames": 30
+        }
+      ],
+      "baseline": [
+        {
+          "start": 4.504671201814059,
+          "end": 4.597551020408163,
+          "midpoint": 4.551111111111111,
+          "frequency_hz": 613.6962890625,
+          "channel": "right",
+          "score": 0.04172973853429313
+        },
+        {
+          "start": 5.061950113378685,
+          "end": 5.154829931972789,
+          "midpoint": 5.108390022675737,
+          "frequency_hz": 613.6962890625,
+          "channel": "right",
+          "score": 0.04154399256066869
+        },
+        {
+          "start": 1.3003174603174603,
+          "end": 1.3931972789115648,
+          "midpoint": 1.3467573696145125,
+          "frequency_hz": 4565.0390625,
+          "channel": "right",
+          "score": 0.029023593007924633
+        }
+      ],
+      "ablation": [
+        {
+          "start": 4.365,
+          "end": 5.526,
+          "frequency_hz": 613.7,
+          "channel": "right",
+          "score": 0.711,
+          "prominence_db": 41.8,
+          "channel_difference": 0.002,
+          "support_frames": 24
+        },
+        {
+          "start": 0.975,
+          "end": 2.508,
+          "frequency_hz": 4565.0,
+          "channel": "right",
+          "score": 0.706,
+          "prominence_db": 40.6,
+          "channel_difference": 0.001,
+          "support_frames": 32
+        },
+        {
+          "start": 2.647,
+          "end": 4.087,
+          "frequency_hz": 2594.8,
+          "channel": "right",
+          "score": 0.646,
+          "prominence_db": 28.6,
+          "channel_difference": 0.934,
+          "support_frames": 30
+        }
+      ],
+      "proposed_seconds": 0.06493980000959709,
+      "baseline_seconds": 0.012453500006813556,
+      "ablation_seconds": 0.06601139999111183,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15011,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 5.6656689342403626,
+          "end": 5.758548752834467,
+          "midpoint": 5.712108843537415,
+          "frequency_hz": 925.927734375,
+          "channel": "left",
+          "score": 0.047300386739265315
+        },
+        {
+          "start": 6.2693877551020405,
+          "end": 6.362267573696145,
+          "midpoint": 6.315827664399093,
+          "frequency_hz": 925.927734375,
+          "channel": "left",
+          "score": 0.047289783674421514
+        },
+        {
+          "start": 2.9257142857142857,
+          "end": 3.01859410430839,
+          "midpoint": 2.972154195011338,
+          "frequency_hz": 1119.7265625,
+          "channel": "left",
+          "score": 0.04379079116759895
+        }
+      ],
+      "ablation": [
+        {
+          "start": 2.554,
+          "end": 3.251,
+          "frequency_hz": 1119.7,
+          "channel": "right",
+          "score": 0.745,
+          "prominence_db": 51.5,
+          "channel_difference": 0.0,
+          "support_frames": 14
+        },
+        {
+          "start": 5.526,
+          "end": 6.594,
+          "frequency_hz": 925.9,
+          "channel": "left",
+          "score": 0.742,
+          "prominence_db": 50.6,
+          "channel_difference": 0.001,
+          "support_frames": 22
+        }
+      ],
+      "proposed_seconds": 0.06375200001639314,
+      "baseline_seconds": 0.010246199992252514,
+      "ablation_seconds": 0.06791280000470579,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15012,
+      "truth": {
+        "start": 0.6901860619568542,
+        "end": 1.7503285766102525,
+        "frequency_hz": 1942.0545449304045,
+        "channel": "left"
+      },
+      "proposed": [
+        {
+          "start": 0.697,
+          "end": 1.718,
+          "frequency_hz": 1938.0,
+          "channel": "left",
+          "score": 0.707,
+          "prominence_db": 24.0,
+          "channel_difference": 0.877,
+          "support_frames": 21
+        }
+      ],
+      "baseline": [
+        {
+          "start": 4.040272108843538,
+          "end": 4.133151927437642,
+          "midpoint": 4.08671201814059,
+          "frequency_hz": 3789.84375,
+          "channel": "right",
+          "score": 0.030507011334515437
+        },
+        {
+          "start": 4.690430839002268,
+          "end": 4.783310657596372,
+          "midpoint": 4.73687074829932,
+          "frequency_hz": 3789.84375,
+          "channel": "right",
+          "score": 0.03003293226871989
+        },
+        {
+          "start": 5.990748299319728,
+          "end": 6.0836281179138325,
+          "midpoint": 6.03718820861678,
+          "frequency_hz": 807.4951171875,
+          "channel": "right",
+          "score": 0.02069689061962843
+        }
+      ],
+      "ablation": [
+        {
+          "start": 3.901,
+          "end": 5.016,
+          "frequency_hz": 3789.8,
+          "channel": "right",
+          "score": 0.692,
+          "prominence_db": 37.4,
+          "channel_difference": 0.003,
+          "support_frames": 23
+        },
+        {
+          "start": 4.737,
+          "end": 6.269,
+          "frequency_hz": 807.5,
+          "channel": "right",
+          "score": 0.678,
+          "prominence_db": 34.4,
+          "channel_difference": 0.003,
+          "support_frames": 32
+        },
+        {
+          "start": 0.697,
+          "end": 1.718,
+          "frequency_hz": 1938.0,
+          "channel": "left",
+          "score": 0.615,
+          "prominence_db": 24.0,
+          "channel_difference": 0.877,
+          "support_frames": 21
+        }
+      ],
+      "proposed_seconds": 0.0646087999921292,
+      "baseline_seconds": 0.01076529998681508,
+      "ablation_seconds": 0.06485710002016276,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.078125
+    },
+    {
+      "seed": 15013,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 5.061950113378685,
+          "end": 5.154829931972789,
+          "midpoint": 5.108390022675737,
+          "frequency_hz": 4457.373046875,
+          "channel": "right",
+          "score": 0.04336598076809168
+        },
+        {
+          "start": 4.226031746031746,
+          "end": 4.31891156462585,
+          "midpoint": 4.272471655328798,
+          "frequency_hz": 3014.6484375,
+          "channel": "left",
+          "score": 0.014363410076139506
+        },
+        {
+          "start": 5.015510204081632,
+          "end": 5.108390022675737,
+          "midpoint": 5.061950113378685,
+          "frequency_hz": 3014.6484375,
+          "channel": "left",
+          "score": 0.014132245299419196
+        }
+      ],
+      "ablation": [
+        {
+          "start": 3.901,
+          "end": 5.248,
+          "frequency_hz": 3014.6,
+          "channel": "right",
+          "score": 0.674,
+          "prominence_db": 33.7,
+          "channel_difference": 0.003,
+          "support_frames": 28
+        },
+        {
+          "start": 4.83,
+          "end": 5.294,
+          "frequency_hz": 4457.4,
+          "channel": "left",
+          "score": 0.635,
+          "prominence_db": 42.0,
+          "channel_difference": 0.001,
+          "support_frames": 9
+        }
+      ],
+      "proposed_seconds": 0.06317909999052063,
+      "baseline_seconds": 0.011078400013502687,
+      "ablation_seconds": 0.06381269998382777,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15014,
+      "truth": {
+        "start": 5.484328279831284,
+        "end": 6.199281089425721,
+        "frequency_hz": 3859.0201290879795,
+        "channel": "left"
+      },
+      "proposed": [
+        {
+          "start": 5.48,
+          "end": 6.177,
+          "frequency_hz": 3854.4,
+          "channel": "left",
+          "score": 0.744,
+          "prominence_db": 28.4,
+          "channel_difference": 0.928,
+          "support_frames": 14
+        }
+      ],
+      "baseline": [
+        {
+          "start": 5.572789115646258,
+          "end": 5.6656689342403626,
+          "midpoint": 5.61922902494331,
+          "frequency_hz": 4274.3408203125,
+          "channel": "left",
+          "score": 0.043085403956497646
+        },
+        {
+          "start": 1.9969160997732427,
+          "end": 2.089795918367347,
+          "midpoint": 2.043356009070295,
+          "frequency_hz": 1927.2216796875,
+          "channel": "right",
+          "score": 0.025957860284933503
+        },
+        {
+          "start": 6.03718820861678,
+          "end": 6.130068027210885,
+          "midpoint": 6.0836281179138325,
+          "frequency_hz": 3854.443359375,
+          "channel": "left",
+          "score": 0.004894988873148703
+        }
+      ],
+      "ablation": [
+        {
+          "start": 4.923,
+          "end": 6.316,
+          "frequency_hz": 4274.3,
+          "channel": "left",
+          "score": 0.725,
+          "prominence_db": 45.6,
+          "channel_difference": 0.001,
+          "support_frames": 29
+        },
+        {
+          "start": 1.579,
+          "end": 2.183,
+          "frequency_hz": 1927.2,
+          "channel": "right",
+          "score": 0.714,
+          "prominence_db": 42.6,
+          "channel_difference": 0.002,
+          "support_frames": 12
+        },
+        {
+          "start": 5.48,
+          "end": 6.177,
+          "frequency_hz": 3854.4,
+          "channel": "left",
+          "score": 0.645,
+          "prominence_db": 28.4,
+          "channel_difference": 0.928,
+          "support_frames": 14
+        }
+      ],
+      "proposed_seconds": 0.06426559999817982,
+      "baseline_seconds": 0.010756200004834682,
+      "ablation_seconds": 0.06433290001587011,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15015,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 0.603718820861678,
+          "end": 0.6965986394557823,
+          "midpoint": 0.6501587301587302,
+          "frequency_hz": 1733.4228515625,
+          "channel": "left",
+          "score": 0.019074723571958878
+        },
+        {
+          "start": 3.1579138321995464,
+          "end": 3.250793650793651,
+          "midpoint": 3.2043537414965986,
+          "frequency_hz": 1496.5576171875,
+          "channel": "right",
+          "score": 0.011927839258068628
+        },
+        {
+          "start": 1.9040362811791383,
+          "end": 1.9969160997732427,
+          "midpoint": 1.9504761904761905,
+          "frequency_hz": 2702.4169921875,
+          "channel": "right",
+          "score": 0.000785365033738116
+        }
+      ],
+      "ablation": [
+        {
+          "start": 3.111,
+          "end": 3.622,
+          "frequency_hz": 1496.6,
+          "channel": "left",
+          "score": 0.602,
+          "prominence_db": 29.9,
+          "channel_difference": 0.005,
+          "support_frames": 10
+        },
+        {
+          "start": 0.418,
+          "end": 0.836,
+          "frequency_hz": 1733.4,
+          "channel": "left",
+          "score": 0.569,
+          "prominence_db": 33.3,
+          "channel_difference": 0.003,
+          "support_frames": 8
+        }
+      ],
+      "proposed_seconds": 0.06402570000500418,
+      "baseline_seconds": 0.010373500001151115,
+      "ablation_seconds": 0.0670578999852296,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15016,
+      "truth": {
+        "start": 3.767447176549924,
+        "end": 5.160084141576965,
+        "frequency_hz": 1690.8987995982998,
+        "channel": "left"
+      },
+      "proposed": [
+        {
+          "start": 3.808,
+          "end": 5.108,
+          "frequency_hz": 1690.4,
+          "channel": "left",
+          "score": 0.743,
+          "prominence_db": 27.3,
+          "channel_difference": 0.938,
+          "support_frames": 27
+        }
+      ],
+      "baseline": [
+        {
+          "start": 0.7894784580498867,
+          "end": 0.8823582766439909,
+          "midpoint": 0.8359183673469388,
+          "frequency_hz": 968.994140625,
+          "channel": "left",
+          "score": 0.03475038035224635
+        },
+        {
+          "start": 3.1579138321995464,
+          "end": 3.250793650793651,
+          "midpoint": 3.2043537414965986,
+          "frequency_hz": 1604.2236328125,
+          "channel": "left",
+          "score": 0.018145211087448376
+        },
+        {
+          "start": 3.900952380952381,
+          "end": 3.9938321995464854,
+          "midpoint": 3.947392290249433,
+          "frequency_hz": 1604.2236328125,
+          "channel": "right",
+          "score": 0.018099040721344238
+        }
+      ],
+      "ablation": [
+        {
+          "start": 0.464,
+          "end": 1.486,
+          "frequency_hz": 969.0,
+          "channel": "right",
+          "score": 0.692,
+          "prominence_db": 37.4,
+          "channel_difference": 0.003,
+          "support_frames": 21
+        },
+        {
+          "start": 2.879,
+          "end": 4.133,
+          "frequency_hz": 1604.2,
+          "channel": "right",
+          "score": 0.671,
+          "prominence_db": 33.1,
+          "channel_difference": 0.004,
+          "support_frames": 26
+        },
+        {
+          "start": 3.808,
+          "end": 5.108,
+          "frequency_hz": 1690.4,
+          "channel": "left",
+          "score": 0.637,
+          "prominence_db": 27.3,
+          "channel_difference": 0.938,
+          "support_frames": 27
+        }
+      ],
+      "proposed_seconds": 0.06405590000213124,
+      "baseline_seconds": 0.010737900011008605,
+      "ablation_seconds": 0.06468710000626743,
+      "proposed_cpu_seconds": 0.078125,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15017,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 2.786394557823129,
+          "end": 2.8792743764172335,
+          "midpoint": 2.8328344671201813,
+          "frequency_hz": 2077.9541015625,
+          "channel": "left",
+          "score": 0.030435808319401084
+        },
+        {
+          "start": 2.36843537414966,
+          "end": 2.4613151927437644,
+          "midpoint": 2.414875283446712,
+          "frequency_hz": 3671.4111328125,
+          "channel": "left",
+          "score": 0.010797223405176531
+        },
+        {
+          "start": 2.8792743764172335,
+          "end": 2.972154195011338,
+          "midpoint": 2.9257142857142857,
+          "frequency_hz": 3671.4111328125,
+          "channel": "left",
+          "score": 0.010697112483756965
+        }
+      ],
+      "ablation": [
+        {
+          "start": 2.276,
+          "end": 3.158,
+          "frequency_hz": 2078.0,
+          "channel": "right",
+          "score": 0.734,
+          "prominence_db": 48.2,
+          "channel_difference": 0.001,
+          "support_frames": 18
+        },
+        {
+          "start": 2.09,
+          "end": 3.111,
+          "frequency_hz": 3671.4,
+          "channel": "left",
+          "score": 0.704,
+          "prominence_db": 40.1,
+          "channel_difference": 0.002,
+          "support_frames": 21
+        }
+      ],
+      "proposed_seconds": 0.06382069998653606,
+      "baseline_seconds": 0.011591500020585954,
+      "ablation_seconds": 0.06574989997898228,
+      "proposed_cpu_seconds": 0.078125,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.078125
+    },
+    {
+      "seed": 15018,
+      "truth": {
+        "start": 2.546506615552246,
+        "end": 3.941091915934831,
+        "frequency_hz": 4224.908393179205,
+        "channel": "right"
+      },
+      "proposed": [
+        {
+          "start": 2.554,
+          "end": 3.901,
+          "frequency_hz": 4220.5,
+          "channel": "right",
+          "score": 0.734,
+          "prominence_db": 27.3,
+          "channel_difference": 0.914,
+          "support_frames": 28
+        }
+      ],
+      "baseline": [
+        {
+          "start": 2.2755555555555556,
+          "end": 2.36843537414966,
+          "midpoint": 2.3219954648526078,
+          "frequency_hz": 2863.916015625,
+          "channel": "left",
+          "score": 0.03613658352984468
+        },
+        {
+          "start": 2.8328344671201813,
+          "end": 2.9257142857142857,
+          "midpoint": 2.8792743764172335,
+          "frequency_hz": 2863.916015625,
+          "channel": "left",
+          "score": 0.03580733193109958
+        },
+        {
+          "start": 3.6687528344671203,
+          "end": 3.7616326530612247,
+          "midpoint": 3.7151927437641725,
+          "frequency_hz": 279.931640625,
+          "channel": "left",
+          "score": 0.01112837927779176
+        }
+      ],
+      "ablation": [
+        {
+          "start": 1.997,
+          "end": 3.39,
+          "frequency_hz": 2863.9,
+          "channel": "right",
+          "score": 0.699,
+          "prominence_db": 39.0,
+          "channel_difference": 0.002,
+          "support_frames": 29
+        },
+        {
+          "start": 3.437,
+          "end": 4.783,
+          "frequency_hz": 279.9,
+          "channel": "left",
+          "score": 0.651,
+          "prominence_db": 29.6,
+          "channel_difference": 0.006,
+          "support_frames": 28
+        },
+        {
+          "start": 2.554,
+          "end": 3.901,
+          "frequency_hz": 4220.5,
+          "channel": "right",
+          "score": 0.638,
+          "prominence_db": 27.3,
+          "channel_difference": 0.914,
+          "support_frames": 28
+        }
+      ],
+      "proposed_seconds": 0.06449369998881593,
+      "baseline_seconds": 0.010159500001464039,
+      "ablation_seconds": 0.06382459998712875,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15019,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 2.8792743764172335,
+          "end": 2.972154195011338,
+          "midpoint": 2.9257142857142857,
+          "frequency_hz": 4091.30859375,
+          "channel": "left",
+          "score": 0.039459722504035906
+        },
+        {
+          "start": 3.390113378684807,
+          "end": 3.4829931972789114,
+          "midpoint": 3.436553287981859,
+          "frequency_hz": 4091.30859375,
+          "channel": "right",
+          "score": 0.03942601325760106
+        },
+        {
+          "start": 5.061950113378685,
+          "end": 5.154829931972789,
+          "midpoint": 5.108390022675737,
+          "frequency_hz": 958.2275390625,
+          "channel": "right",
+          "score": 0.01933053876035441
+        }
+      ],
+      "ablation": [
+        {
+          "start": 2.74,
+          "end": 3.576,
+          "frequency_hz": 4091.3,
+          "channel": "left",
+          "score": 0.724,
+          "prominence_db": 45.2,
+          "channel_difference": 0.001,
+          "support_frames": 17
+        },
+        {
+          "start": 4.83,
+          "end": 5.944,
+          "frequency_hz": 958.2,
+          "channel": "right",
+          "score": 0.703,
+          "prominence_db": 39.8,
+          "channel_difference": 0.002,
+          "support_frames": 23
+        }
+      ],
+      "proposed_seconds": 0.06631730002118275,
+      "baseline_seconds": 0.011161799979163334,
+      "ablation_seconds": 0.0653699999966193,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15020,
+      "truth": {
+        "start": 1.173343045282999,
+        "end": 1.6872671640776828,
+        "frequency_hz": 1044.441727810853,
+        "channel": "right"
+      },
+      "proposed": [
+        {
+          "start": 1.207,
+          "end": 1.672,
+          "frequency_hz": 1044.4,
+          "channel": "right",
+          "score": 0.735,
+          "prominence_db": 35.5,
+          "channel_difference": 0.975,
+          "support_frames": 9
+        }
+      ],
+      "baseline": [
+        {
+          "start": 4.08671201814059,
+          "end": 4.179591836734694,
+          "midpoint": 4.133151927437642,
+          "frequency_hz": 301.46484375,
+          "channel": "left",
+          "score": 0.02192716456646511
+        },
+        {
+          "start": 3.390113378684807,
+          "end": 3.4829931972789114,
+          "midpoint": 3.436553287981859,
+          "frequency_hz": 301.46484375,
+          "channel": "left",
+          "score": 0.021870965962277313
+        },
+        {
+          "start": 5.804988662131519,
+          "end": 5.897868480725624,
+          "midpoint": 5.851428571428571,
+          "frequency_hz": 721.3623046875,
+          "channel": "left",
+          "score": 0.010926955268207661
+        }
+      ],
+      "ablation": [
+        {
+          "start": 3.065,
+          "end": 4.365,
+          "frequency_hz": 301.5,
+          "channel": "left",
+          "score": 0.711,
+          "prominence_db": 42.0,
+          "channel_difference": 0.002,
+          "support_frames": 27
+        },
+        {
+          "start": 5.573,
+          "end": 6.362,
+          "frequency_hz": 721.4,
+          "channel": "left",
+          "score": 0.69,
+          "prominence_db": 37.0,
+          "channel_difference": 0.002,
+          "support_frames": 16
+        },
+        {
+          "start": 1.207,
+          "end": 1.672,
+          "frequency_hz": 1044.4,
+          "channel": "right",
+          "score": 0.606,
+          "prominence_db": 35.5,
+          "channel_difference": 0.975,
+          "support_frames": 9
+        }
+      ],
+      "proposed_seconds": 0.06432659999700263,
+      "baseline_seconds": 0.0104128000093624,
+      "ablation_seconds": 0.06415229997946881,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15021,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 0.9287981859410431,
+          "end": 1.0216780045351475,
+          "midpoint": 0.9752380952380952,
+          "frequency_hz": 1130.4931640625,
+          "channel": "left",
+          "score": 0.030621706952102944
+        },
+        {
+          "start": 4.551111111111111,
+          "end": 4.6439909297052155,
+          "midpoint": 4.597551020408163,
+          "frequency_hz": 872.0947265625,
+          "channel": "left",
+          "score": 0.011223819048450271
+        },
+        {
+          "start": 5.154829931972789,
+          "end": 5.2477097505668935,
+          "midpoint": 5.201269841269841,
+          "frequency_hz": 872.0947265625,
+          "channel": "right",
+          "score": 0.011166398139457611
+        }
+      ],
+      "ablation": [
+        {
+          "start": 0.325,
+          "end": 1.115,
+          "frequency_hz": 1130.5,
+          "channel": "left",
+          "score": 0.705,
+          "prominence_db": 40.4,
+          "channel_difference": 0.001,
+          "support_frames": 16
+        },
+        {
+          "start": 4.319,
+          "end": 5.526,
+          "frequency_hz": 872.1,
+          "channel": "right",
+          "score": 0.666,
+          "prominence_db": 32.1,
+          "channel_difference": 0.004,
+          "support_frames": 25
+        }
+      ],
+      "proposed_seconds": 0.06377290000091307,
+      "baseline_seconds": 0.01082900000619702,
+      "ablation_seconds": 0.0648514999775216,
+      "proposed_cpu_seconds": 0.078125,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15022,
+      "truth": {
+        "start": 2.975416580144094,
+        "end": 3.6285791759819146,
+        "frequency_hz": 3122.901366525213,
+        "channel": "right"
+      },
+      "proposed": [
+        {
+          "start": 2.972,
+          "end": 3.622,
+          "frequency_hz": 3122.3,
+          "channel": "right",
+          "score": 0.753,
+          "prominence_db": 28.6,
+          "channel_difference": 0.952,
+          "support_frames": 13
+        }
+      ],
+      "baseline": [
+        {
+          "start": 3.111473922902494,
+          "end": 3.2043537414965986,
+          "midpoint": 3.1579138321995464,
+          "frequency_hz": 1668.8232421875,
+          "channel": "left",
+          "score": 0.012615468836677022
+        },
+        {
+          "start": 5.294149659863946,
+          "end": 5.38702947845805,
+          "midpoint": 5.340589569160998,
+          "frequency_hz": 2067.1875,
+          "channel": "left",
+          "score": 0.011929363884969674
+        },
+        {
+          "start": 6.130068027210885,
+          "end": 6.222947845804989,
+          "midpoint": 6.176507936507937,
+          "frequency_hz": 2067.1875,
+          "channel": "right",
+          "score": 0.011881942169700907
+        }
+      ],
+      "ablation": [
+        {
+          "start": 4.83,
+          "end": 6.455,
+          "frequency_hz": 2067.2,
+          "channel": "right",
+          "score": 0.697,
+          "prominence_db": 38.6,
+          "channel_difference": 0.002,
+          "support_frames": 34
+        },
+        {
+          "start": 2.972,
+          "end": 3.576,
+          "frequency_hz": 1668.8,
+          "channel": "right",
+          "score": 0.696,
+          "prominence_db": 38.4,
+          "channel_difference": 0.003,
+          "support_frames": 12
+        },
+        {
+          "start": 2.972,
+          "end": 3.622,
+          "frequency_hz": 3122.3,
+          "channel": "right",
+          "score": 0.646,
+          "prominence_db": 28.6,
+          "channel_difference": 0.952,
+          "support_frames": 13
+        }
+      ],
+      "proposed_seconds": 0.06476330000441521,
+      "baseline_seconds": 0.010438500001328066,
+      "ablation_seconds": 0.06446920000598766,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15023,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 2.4148752834467118,
+          "end": 2.507755102040816,
+          "midpoint": 2.461315192743764,
+          "frequency_hz": 506.0302734375,
+          "channel": "right",
+          "score": 0.03142596837217192
+        },
+        {
+          "start": 3.01859410430839,
+          "end": 3.1114739229024946,
+          "midpoint": 3.0650340136054424,
+          "frequency_hz": 506.0302734375,
+          "channel": "left",
+          "score": 0.03137824191445041
+        },
+        {
+          "start": 2.9257142857142857,
+          "end": 3.01859410430839,
+          "midpoint": 2.972154195011338,
+          "frequency_hz": 1658.056640625,
+          "channel": "right",
+          "score": 0.024884944421790834
+        }
+      ],
+      "ablation": [
+        {
+          "start": 2.183,
+          "end": 3.529,
+          "frequency_hz": 506.0,
+          "channel": "left",
+          "score": 0.692,
+          "prominence_db": 37.5,
+          "channel_difference": 0.003,
+          "support_frames": 28
+        },
+        {
+          "start": 1.858,
+          "end": 3.065,
+          "frequency_hz": 1658.1,
+          "channel": "right",
+          "score": 0.684,
+          "prominence_db": 35.7,
+          "channel_difference": 0.003,
+          "support_frames": 25
+        }
+      ],
+      "proposed_seconds": 0.06363930000225082,
+      "baseline_seconds": 0.010516199981793761,
+      "ablation_seconds": 0.06422329999622889,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15024,
+      "truth": {
+        "start": 3.713153046675803,
+        "end": 5.005637659478231,
+        "frequency_hz": 1645.3536175660558,
+        "channel": "right"
+      },
+      "proposed": [
+        {
+          "start": 3.715,
+          "end": 4.969,
+          "frequency_hz": 1647.3,
+          "channel": "right",
+          "score": 0.75,
+          "prominence_db": 29.3,
+          "channel_difference": 0.937,
+          "support_frames": 26
+        }
+      ],
+      "baseline": [
+        {
+          "start": 5.015510204081632,
+          "end": 5.108390022675737,
+          "midpoint": 5.061950113378685,
+          "frequency_hz": 624.462890625,
+          "channel": "left",
+          "score": 0.024541372468689916
+        },
+        {
+          "start": 6.03718820861678,
+          "end": 6.130068027210885,
+          "midpoint": 6.0836281179138325,
+          "frequency_hz": 1787.255859375,
+          "channel": "right",
+          "score": 0.01971971050397218
+        },
+        {
+          "start": 4.597551020408163,
+          "end": 4.690430839002268,
+          "midpoint": 4.6439909297052155,
+          "frequency_hz": 1647.2900390625,
+          "channel": "right",
+          "score": 0.0034738409967001857
+        }
+      ],
+      "ablation": [
+        {
+          "start": 4.505,
+          "end": 5.48,
+          "frequency_hz": 624.5,
+          "channel": "left",
+          "score": 0.72,
+          "prominence_db": 44.2,
+          "channel_difference": 0.001,
+          "support_frames": 20
+        },
+        {
+          "start": 5.573,
+          "end": 6.502,
+          "frequency_hz": 1787.3,
+          "channel": "left",
+          "score": 0.715,
+          "prominence_db": 42.9,
+          "channel_difference": 0.001,
+          "support_frames": 19
+        },
+        {
+          "start": 3.715,
+          "end": 4.969,
+          "frequency_hz": 1647.3,
+          "channel": "right",
+          "score": 0.65,
+          "prominence_db": 29.3,
+          "channel_difference": 0.937,
+          "support_frames": 26
+        }
+      ],
+      "proposed_seconds": 0.06264980000560172,
+      "baseline_seconds": 0.010647999995853752,
+      "ablation_seconds": 0.06584200001088902,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15025,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 2.0897959183673467,
+          "end": 2.182675736961451,
+          "midpoint": 2.136235827664399,
+          "frequency_hz": 2293.2861328125,
+          "channel": "right",
+          "score": 0.014201016813749008
+        },
+        {
+          "start": 3.01859410430839,
+          "end": 3.1114739229024946,
+          "midpoint": 3.0650340136054424,
+          "frequency_hz": 2293.2861328125,
+          "channel": "left",
+          "score": 0.014197415349931877
+        },
+        {
+          "start": 5.479909297052155,
+          "end": 5.572789115646259,
+          "midpoint": 5.526349206349207,
+          "frequency_hz": 1076.66015625,
+          "channel": "right",
+          "score": 0.01331543794088726
+        }
+      ],
+      "ablation": [
+        {
+          "start": 1.765,
+          "end": 3.297,
+          "frequency_hz": 2293.3,
+          "channel": "right",
+          "score": 0.674,
+          "prominence_db": 33.7,
+          "channel_difference": 0.003,
+          "support_frames": 32
+        },
+        {
+          "start": 4.737,
+          "end": 5.666,
+          "frequency_hz": 1076.7,
+          "channel": "right",
+          "score": 0.67,
+          "prominence_db": 32.9,
+          "channel_difference": 0.003,
+          "support_frames": 19
+        }
+      ],
+      "proposed_seconds": 0.06489650000003166,
+      "baseline_seconds": 0.010984500026097521,
+      "ablation_seconds": 0.06538449999061413,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15026,
+      "truth": {
+        "start": 3.4535193290865616,
+        "end": 4.196284015173423,
+        "frequency_hz": 1855.474905621569,
+        "channel": "right"
+      },
+      "proposed": [
+        {
+          "start": 3.483,
+          "end": 4.18,
+          "frequency_hz": 1851.9,
+          "channel": "right",
+          "score": 0.701,
+          "prominence_db": 22.3,
+          "channel_difference": 0.884,
+          "support_frames": 14
+        }
+      ],
+      "baseline": [
+        {
+          "start": 2.3219954648526078,
+          "end": 2.414875283446712,
+          "midpoint": 2.36843537414966,
+          "frequency_hz": 1507.32421875,
+          "channel": "left",
+          "score": 0.03784704168118678
+        },
+        {
+          "start": 1.7647165532879818,
+          "end": 1.8575963718820863,
+          "midpoint": 1.811156462585034,
+          "frequency_hz": 1507.32421875,
+          "channel": "right",
+          "score": 0.037769643684496416
+        },
+        {
+          "start": 1.3003174603174603,
+          "end": 1.3931972789115648,
+          "midpoint": 1.3467573696145125,
+          "frequency_hz": 2939.2822265625,
+          "channel": "left",
+          "score": 0.02055464611562879
+        }
+      ],
+      "ablation": [
+        {
+          "start": 1.161,
+          "end": 2.601,
+          "frequency_hz": 1507.3,
+          "channel": "left",
+          "score": 0.715,
+          "prominence_db": 43.0,
+          "channel_difference": 0.001,
+          "support_frames": 30
+        },
+        {
+          "start": 0.789,
+          "end": 1.765,
+          "frequency_hz": 2939.3,
+          "channel": "right",
+          "score": 0.695,
+          "prominence_db": 38.1,
+          "channel_difference": 0.002,
+          "support_frames": 20
+        },
+        {
+          "start": 3.483,
+          "end": 4.18,
+          "frequency_hz": 1851.9,
+          "channel": "right",
+          "score": 0.603,
+          "prominence_db": 22.3,
+          "channel_difference": 0.884,
+          "support_frames": 14
+        }
+      ],
+      "proposed_seconds": 0.0654227000195533,
+      "baseline_seconds": 0.010502099990844727,
+      "ablation_seconds": 0.06511510000564158,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15027,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 0.9287981859410431,
+          "end": 1.0216780045351475,
+          "midpoint": 0.9752380952380952,
+          "frequency_hz": 1539.6240234375,
+          "channel": "right",
+          "score": 0.04379175421823509
+        },
+        {
+          "start": 0.3250793650793651,
+          "end": 0.4179591836734694,
+          "midpoint": 0.37151927437641724,
+          "frequency_hz": 1539.6240234375,
+          "channel": "right",
+          "score": 0.043704643693764686
+        },
+        {
+          "start": 4.31891156462585,
+          "end": 4.4117913832199545,
+          "midpoint": 4.365351473922902,
+          "frequency_hz": 1658.056640625,
+          "channel": "left",
+          "score": 0.014551415098445597
+        }
+      ],
+      "ablation": [
+        {
+          "start": 0.232,
+          "end": 1.486,
+          "frequency_hz": 1539.6,
+          "channel": "right",
+          "score": 0.733,
+          "prominence_db": 47.8,
+          "channel_difference": 0.001,
+          "support_frames": 26
+        },
+        {
+          "start": 3.576,
+          "end": 4.505,
+          "frequency_hz": 1658.1,
+          "channel": "left",
+          "score": 0.704,
+          "prominence_db": 40.2,
+          "channel_difference": 0.001,
+          "support_frames": 19
+        }
+      ],
+      "proposed_seconds": 0.06370129997958429,
+      "baseline_seconds": 0.011174500017659739,
+      "ablation_seconds": 0.06477169998106547,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15028,
+      "truth": {
+        "start": 1.2314203704444426,
+        "end": 2.2404373568297715,
+        "frequency_hz": 2245.3665044556474,
+        "channel": "right"
+      },
+      "proposed": [
+        {
+          "start": 1.254,
+          "end": 2.229,
+          "frequency_hz": 2250.2,
+          "channel": "right",
+          "score": 0.714,
+          "prominence_db": 24.6,
+          "channel_difference": 0.889,
+          "support_frames": 20
+        }
+      ],
+      "baseline": [
+        {
+          "start": 1.5789569160997732,
+          "end": 1.6718367346938776,
+          "midpoint": 1.6253968253968254,
+          "frequency_hz": 3929.8095703125,
+          "channel": "right",
+          "score": 0.03098126010341058
+        },
+        {
+          "start": 0.5108390022675737,
+          "end": 0.6037188208616779,
+          "midpoint": 0.5572789115646258,
+          "frequency_hz": 3929.8095703125,
+          "channel": "right",
+          "score": 0.030927332368020994
+        },
+        {
+          "start": 1.7182766439909296,
+          "end": 1.811156462585034,
+          "midpoint": 1.7647165532879818,
+          "frequency_hz": 538.330078125,
+          "channel": "left",
+          "score": 0.027723943115533667
+        }
+      ],
+      "ablation": [
+        {
+          "start": 1.115,
+          "end": 2.508,
+          "frequency_hz": 538.3,
+          "channel": "right",
+          "score": 0.721,
+          "prominence_db": 44.4,
+          "channel_difference": 0.001,
+          "support_frames": 29
+        },
+        {
+          "start": 0.325,
+          "end": 1.765,
+          "frequency_hz": 3929.8,
+          "channel": "right",
+          "score": 0.72,
+          "prominence_db": 44.2,
+          "channel_difference": 0.001,
+          "support_frames": 30
+        },
+        {
+          "start": 1.254,
+          "end": 2.229,
+          "frequency_hz": 2250.2,
+          "channel": "right",
+          "score": 0.619,
+          "prominence_db": 24.6,
+          "channel_difference": 0.889,
+          "support_frames": 20
+        }
+      ],
+      "proposed_seconds": 0.06694669998250902,
+      "baseline_seconds": 0.010743599996203557,
+      "ablation_seconds": 0.06750850001117215,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15029,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 0.6965986394557824,
+          "end": 0.7894784580498866,
+          "midpoint": 0.7430385487528345,
+          "frequency_hz": 1119.7265625,
+          "channel": "left",
+          "score": 0.042158094175580696
+        },
+        {
+          "start": 2.3219954648526078,
+          "end": 2.414875283446712,
+          "midpoint": 2.36843537414966,
+          "frequency_hz": 269.1650390625,
+          "channel": "left",
+          "score": 0.012340088718154544
+        },
+        {
+          "start": 2.8328344671201813,
+          "end": 2.9257142857142857,
+          "midpoint": 2.8792743764172335,
+          "frequency_hz": 269.1650390625,
+          "channel": "left",
+          "score": 0.012310374003432656
+        }
+      ],
+      "ablation": [
+        {
+          "start": 0.418,
+          "end": 0.975,
+          "frequency_hz": 1119.7,
+          "channel": "right",
+          "score": 0.691,
+          "prominence_db": 43.2,
+          "channel_difference": 0.002,
+          "support_frames": 11
+        },
+        {
+          "start": 1.95,
+          "end": 3.483,
+          "frequency_hz": 269.2,
+          "channel": "right",
+          "score": 0.678,
+          "prominence_db": 34.5,
+          "channel_difference": 0.003,
+          "support_frames": 32
+        }
+      ],
+      "proposed_seconds": 0.06620629999088123,
+      "baseline_seconds": 0.010916100000031292,
+      "ablation_seconds": 0.0655403999844566,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15030,
+      "truth": {
+        "start": 1.7879362174384048,
+        "end": 3.0119238730061024,
+        "frequency_hz": 4177.66594535559,
+        "channel": "left"
+      },
+      "proposed": [
+        {
+          "start": 1.811,
+          "end": 3.019,
+          "frequency_hz": 4177.4,
+          "channel": "left",
+          "score": 0.779,
+          "prominence_db": 34.6,
+          "channel_difference": 0.965,
+          "support_frames": 25
+        }
+      ],
+      "baseline": [
+        {
+          "start": 5.897868480725624,
+          "end": 5.990748299319728,
+          "midpoint": 5.944308390022676,
+          "frequency_hz": 2583.984375,
+          "channel": "left",
+          "score": 0.029146175647485156
+        },
+        {
+          "start": 6.501587301587302,
+          "end": 6.594467120181406,
+          "midpoint": 6.548027210884354,
+          "frequency_hz": 2583.984375,
+          "channel": "right",
+          "score": 0.029122436559455893
+        },
+        {
+          "start": 2.786394557823129,
+          "end": 2.8792743764172335,
+          "midpoint": 2.8328344671201813,
+          "frequency_hz": 516.796875,
+          "channel": "right",
+          "score": 0.018453604307553842
+        }
+      ],
+      "ablation": [
+        {
+          "start": 5.712,
+          "end": 6.734,
+          "frequency_hz": 2584.0,
+          "channel": "left",
+          "score": 0.732,
+          "prominence_db": 47.6,
+          "channel_difference": 0.001,
+          "support_frames": 21
+        },
+        {
+          "start": 2.508,
+          "end": 3.297,
+          "frequency_hz": 516.8,
+          "channel": "left",
+          "score": 0.711,
+          "prominence_db": 41.8,
+          "channel_difference": 0.002,
+          "support_frames": 16
+        },
+        {
+          "start": 1.811,
+          "end": 3.019,
+          "frequency_hz": 4177.4,
+          "channel": "left",
+          "score": 0.678,
+          "prominence_db": 34.6,
+          "channel_difference": 0.965,
+          "support_frames": 25
+        }
+      ],
+      "proposed_seconds": 0.06348809998598881,
+      "baseline_seconds": 0.010859000001801178,
+      "ablation_seconds": 0.06401169998571277,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15031,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 4.179591836734694,
+          "end": 4.272471655328799,
+          "midpoint": 4.2260317460317465,
+          "frequency_hz": 4543.505859375,
+          "channel": "left",
+          "score": 0.04513103439816974
+        },
+        {
+          "start": 3.297233560090703,
+          "end": 3.3901133786848074,
+          "midpoint": 3.3436734693877552,
+          "frequency_hz": 4543.505859375,
+          "channel": "left",
+          "score": 0.04501556725577226
+        },
+        {
+          "start": 5.108390022675737,
+          "end": 5.201269841269841,
+          "midpoint": 5.154829931972789,
+          "frequency_hz": 4586.572265625,
+          "channel": "right",
+          "score": 0.02781547940462957
+        }
+      ],
+      "ablation": [
+        {
+          "start": 2.926,
+          "end": 5.387,
+          "frequency_hz": 4543.5,
+          "channel": "right",
+          "score": 0.732,
+          "prominence_db": 47.6,
+          "channel_difference": 0.001,
+          "support_frames": 52
+        }
+      ],
+      "proposed_seconds": 0.06307709999964572,
+      "baseline_seconds": 0.010109900002134964,
+      "ablation_seconds": 0.06397570000262931,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15032,
+      "truth": {
+        "start": 3.2316807455920666,
+        "end": 4.630353783965129,
+        "frequency_hz": 3222.462357951524,
+        "channel": "right"
+      },
+      "proposed": [
+        {
+          "start": 3.251,
+          "end": 4.598,
+          "frequency_hz": 3219.2,
+          "channel": "right",
+          "score": 0.733,
+          "prominence_db": 26.6,
+          "channel_difference": 0.919,
+          "support_frames": 28
+        }
+      ],
+      "baseline": [
+        {
+          "start": 2.647074829931973,
+          "end": 2.7399546485260773,
+          "midpoint": 2.693514739229025,
+          "frequency_hz": 990.52734375,
+          "channel": "left",
+          "score": 0.03377238740464987
+        },
+        {
+          "start": 1.9040362811791383,
+          "end": 1.9969160997732427,
+          "midpoint": 1.9504761904761905,
+          "frequency_hz": 3875.9765625,
+          "channel": "left",
+          "score": 0.01518129594341007
+        },
+        {
+          "start": 2.4148752834467118,
+          "end": 2.507755102040816,
+          "midpoint": 2.461315192743764,
+          "frequency_hz": 3875.9765625,
+          "channel": "right",
+          "score": 0.015093387993339402
+        }
+      ],
+      "ablation": [
+        {
+          "start": 2.368,
+          "end": 3.019,
+          "frequency_hz": 990.5,
+          "channel": "right",
+          "score": 0.692,
+          "prominence_db": 37.5,
+          "channel_difference": 0.002,
+          "support_frames": 13
+        },
+        {
+          "start": 1.44,
+          "end": 2.694,
+          "frequency_hz": 3876.0,
+          "channel": "right",
+          "score": 0.665,
+          "prominence_db": 31.9,
+          "channel_difference": 0.004,
+          "support_frames": 26
+        },
+        {
+          "start": 3.251,
+          "end": 4.598,
+          "frequency_hz": 3219.2,
+          "channel": "right",
+          "score": 0.633,
+          "prominence_db": 26.6,
+          "channel_difference": 0.919,
+          "support_frames": 28
+        }
+      ],
+      "proposed_seconds": 0.06741230000625364,
+      "baseline_seconds": 0.011040399986086413,
+      "ablation_seconds": 0.06781579999369569,
+      "proposed_cpu_seconds": 0.078125,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.078125
+    },
+    {
+      "seed": 15033,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 3.7616326530612243,
+          "end": 3.8545124716553287,
+          "midpoint": 3.8080725623582765,
+          "frequency_hz": 1162.79296875,
+          "channel": "right",
+          "score": 0.027465628275086987
+        },
+        {
+          "start": 1.811156462585034,
+          "end": 1.9040362811791385,
+          "midpoint": 1.8575963718820863,
+          "frequency_hz": 958.2275390625,
+          "channel": "right",
+          "score": 0.02256741533634932
+        },
+        {
+          "start": 2.3219954648526078,
+          "end": 2.414875283446712,
+          "midpoint": 2.36843537414966,
+          "frequency_hz": 2411.71875,
+          "channel": "right",
+          "score": 0.000738824160511863
+        }
+      ],
+      "ablation": [
+        {
+          "start": 3.622,
+          "end": 4.737,
+          "frequency_hz": 1162.8,
+          "channel": "right",
+          "score": 0.694,
+          "prominence_db": 37.8,
+          "channel_difference": 0.003,
+          "support_frames": 23
+        },
+        {
+          "start": 1.161,
+          "end": 2.415,
+          "frequency_hz": 958.2,
+          "channel": "right",
+          "score": 0.686,
+          "prominence_db": 36.1,
+          "channel_difference": 0.003,
+          "support_frames": 26
+        }
+      ],
+      "proposed_seconds": 0.06446900000446476,
+      "baseline_seconds": 0.010990400012815371,
+      "ablation_seconds": 0.06552169998758473,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15034,
+      "truth": {
+        "start": 4.94515732338448,
+        "end": 5.638083046956456,
+        "frequency_hz": 440.6497759822204,
+        "channel": "left"
+      },
+      "proposed": [
+        {
+          "start": 4.969,
+          "end": 5.619,
+          "frequency_hz": 441.4,
+          "channel": "left",
+          "score": 0.751,
+          "prominence_db": 28.8,
+          "channel_difference": 0.945,
+          "support_frames": 13
+        }
+      ],
+      "baseline": [
+        {
+          "start": 4.4117913832199545,
+          "end": 4.504671201814059,
+          "midpoint": 4.458231292517007,
+          "frequency_hz": 1313.525390625,
+          "channel": "right",
+          "score": 0.045077587380473315
+        },
+        {
+          "start": 4.365351473922902,
+          "end": 4.458231292517007,
+          "midpoint": 4.4117913832199545,
+          "frequency_hz": 3972.8759765625,
+          "channel": "right",
+          "score": 0.010857566951531372
+        },
+        {
+          "start": 3.8545124716553287,
+          "end": 3.947392290249433,
+          "midpoint": 3.900952380952381,
+          "frequency_hz": 3972.8759765625,
+          "channel": "left",
+          "score": 0.010829940431439507
+        }
+      ],
+      "ablation": [
+        {
+          "start": 4.087,
+          "end": 5.108,
+          "frequency_hz": 1313.5,
+          "channel": "right",
+          "score": 0.725,
+          "prominence_db": 45.6,
+          "channel_difference": 0.001,
+          "support_frames": 21
+        },
+        {
+          "start": 3.111,
+          "end": 4.551,
+          "frequency_hz": 3972.9,
+          "channel": "right",
+          "score": 0.681,
+          "prominence_db": 35.2,
+          "channel_difference": 0.003,
+          "support_frames": 30
+        },
+        {
+          "start": 4.969,
+          "end": 5.619,
+          "frequency_hz": 441.4,
+          "channel": "left",
+          "score": 0.647,
+          "prominence_db": 28.8,
+          "channel_difference": 0.945,
+          "support_frames": 13
+        }
+      ],
+      "proposed_seconds": 0.06891760000144131,
+      "baseline_seconds": 0.010418799996841699,
+      "ablation_seconds": 0.06732740000006743,
+      "proposed_cpu_seconds": 0.078125,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.078125
+    },
+    {
+      "seed": 15035,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 1.9504761904761905,
+          "end": 2.043356009070295,
+          "midpoint": 1.9969160997732427,
+          "frequency_hz": 2465.5517578125,
+          "channel": "left",
+          "score": 0.03908789053421934
+        },
+        {
+          "start": 5.433469387755102,
+          "end": 5.526349206349207,
+          "midpoint": 5.479909297052155,
+          "frequency_hz": 1614.990234375,
+          "channel": "right",
+          "score": 0.017490757312439105
+        },
+        {
+          "start": 4.272471655328798,
+          "end": 4.365351473922902,
+          "midpoint": 4.31891156462585,
+          "frequency_hz": 2734.716796875,
+          "channel": "right",
+          "score": 0.00028247841671406827
+        }
+      ],
+      "ablation": [
+        {
+          "start": 5.341,
+          "end": 5.898,
+          "frequency_hz": 1615.0,
+          "channel": "right",
+          "score": 0.683,
+          "prominence_db": 41.2,
+          "channel_difference": 0.002,
+          "support_frames": 11
+        },
+        {
+          "start": 1.672,
+          "end": 2.136,
+          "frequency_hz": 2465.6,
+          "channel": "right",
+          "score": 0.65,
+          "prominence_db": 46.1,
+          "channel_difference": 0.001,
+          "support_frames": 9
+        }
+      ],
+      "proposed_seconds": 0.0665898000006564,
+      "baseline_seconds": 0.011293300020042807,
+      "ablation_seconds": 0.06392570000025444,
+      "proposed_cpu_seconds": 0.046875,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15036,
+      "truth": {
+        "start": 5.640838648837239,
+        "end": 6.361412867233331,
+        "frequency_hz": 3085.8665895581958,
+        "channel": "left"
+      },
+      "proposed": [
+        {
+          "start": 5.666,
+          "end": 6.316,
+          "frequency_hz": 3090.0,
+          "channel": "left",
+          "score": 0.724,
+          "prominence_db": 25.3,
+          "channel_difference": 0.91,
+          "support_frames": 13
+        }
+      ],
+      "baseline": [
+        {
+          "start": 2.6006349206349206,
+          "end": 2.693514739229025,
+          "midpoint": 2.647074829931973,
+          "frequency_hz": 785.9619140625,
+          "channel": "right",
+          "score": 0.03146356530678961
+        },
+        {
+          "start": 4.876190476190476,
+          "end": 4.96907029478458,
+          "midpoint": 4.922630385487528,
+          "frequency_hz": 2314.8193359375,
+          "channel": "left",
+          "score": 0.012957155495875068
+        },
+        {
+          "start": 5.897868480725624,
+          "end": 5.990748299319728,
+          "midpoint": 5.944308390022676,
+          "frequency_hz": 3090.0146484375,
+          "channel": "left",
+          "score": 0.0052081769851415865
+        }
+      ],
+      "ablation": [
+        {
+          "start": 5.666,
+          "end": 6.316,
+          "frequency_hz": 3090.0,
+          "channel": "left",
+          "score": 0.624,
+          "prominence_db": 25.3,
+          "channel_difference": 0.91,
+          "support_frames": 13
+        },
+        {
+          "start": 4.69,
+          "end": 5.155,
+          "frequency_hz": 2314.8,
+          "channel": "right",
+          "score": 0.591,
+          "prominence_db": 32.5,
+          "channel_difference": 0.003,
+          "support_frames": 9
+        },
+        {
+          "start": 2.368,
+          "end": 2.74,
+          "frequency_hz": 786.0,
+          "channel": "right",
+          "score": 0.576,
+          "prominence_db": 40.2,
+          "channel_difference": 0.002,
+          "support_frames": 7
+        }
+      ],
+      "proposed_seconds": 0.0684608000156004,
+      "baseline_seconds": 0.010342099994886667,
+      "ablation_seconds": 0.06482369999866933,
+      "proposed_cpu_seconds": 0.078125,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15037,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 5.61922902494331,
+          "end": 5.712108843537415,
+          "midpoint": 5.6656689342403626,
+          "frequency_hz": 3143.84765625,
+          "channel": "left",
+          "score": 0.03241898454037732
+        },
+        {
+          "start": 1.811156462585034,
+          "end": 1.9040362811791385,
+          "midpoint": 1.8575963718820863,
+          "frequency_hz": 3014.6484375,
+          "channel": "right",
+          "score": 0.015492464912588232
+        },
+        {
+          "start": 0.9752380952380953,
+          "end": 1.0681179138321997,
+          "midpoint": 1.0216780045351475,
+          "frequency_hz": 3359.1796875,
+          "channel": "left",
+          "score": 0.000777891273819692
+        }
+      ],
+      "ablation": [
+        {
+          "start": 1.393,
+          "end": 2.043,
+          "frequency_hz": 3014.6,
+          "channel": "right",
+          "score": 0.666,
+          "prominence_db": 32.2,
+          "channel_difference": 0.004,
+          "support_frames": 13
+        },
+        {
+          "start": 5.526,
+          "end": 5.944,
+          "frequency_hz": 3143.8,
+          "channel": "right",
+          "score": 0.595,
+          "prominence_db": 38.7,
+          "channel_difference": 0.002,
+          "support_frames": 8
+        }
+      ],
+      "proposed_seconds": 0.06405970000196248,
+      "baseline_seconds": 0.010612499987473711,
+      "ablation_seconds": 0.06391359999543056,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15038,
+      "truth": {
+        "start": 5.130172763177269,
+        "end": 5.993610519351357,
+        "frequency_hz": 4132.998157023134,
+        "channel": "right"
+      },
+      "proposed": [
+        {
+          "start": 5.155,
+          "end": 5.991,
+          "frequency_hz": 4134.4,
+          "channel": "right",
+          "score": 0.714,
+          "prominence_db": 23.8,
+          "channel_difference": 0.899,
+          "support_frames": 17
+        }
+      ],
+      "baseline": [
+        {
+          "start": 0.7430385487528345,
+          "end": 0.8359183673469387,
+          "midpoint": 0.7894784580498866,
+          "frequency_hz": 2357.8857421875,
+          "channel": "left",
+          "score": 0.04298789186753354
+        },
+        {
+          "start": 5.758548752834467,
+          "end": 5.851428571428571,
+          "midpoint": 5.804988662131519,
+          "frequency_hz": 3639.111328125,
+          "channel": "left",
+          "score": 0.01457204745045204
+        },
+        {
+          "start": 5.758548752834467,
+          "end": 5.851428571428571,
+          "midpoint": 5.804988662131519,
+          "frequency_hz": 4134.375,
+          "channel": "right",
+          "score": 0.0032478000791404224
+        }
+      ],
+      "ablation": [
+        {
+          "start": 0.372,
+          "end": 0.975,
+          "frequency_hz": 2357.9,
+          "channel": "right",
+          "score": 0.721,
+          "prominence_db": 44.6,
+          "channel_difference": 0.001,
+          "support_frames": 12
+        },
+        {
+          "start": 5.201,
+          "end": 6.455,
+          "frequency_hz": 3639.1,
+          "channel": "right",
+          "score": 0.683,
+          "prominence_db": 35.6,
+          "channel_difference": 0.003,
+          "support_frames": 26
+        },
+        {
+          "start": 5.155,
+          "end": 5.991,
+          "frequency_hz": 4134.4,
+          "channel": "right",
+          "score": 0.614,
+          "prominence_db": 23.8,
+          "channel_difference": 0.899,
+          "support_frames": 17
+        }
+      ],
+      "proposed_seconds": 0.06446130000404082,
+      "baseline_seconds": 0.011638700001640245,
+      "ablation_seconds": 0.0678483999799937,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15039,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 3.7616326530612243,
+          "end": 3.8545124716553287,
+          "midpoint": 3.8080725623582765,
+          "frequency_hz": 1001.2939453125,
+          "channel": "right",
+          "score": 0.03453824808502976
+        },
+        {
+          "start": 2.9257142857142857,
+          "end": 3.01859410430839,
+          "midpoint": 2.972154195011338,
+          "frequency_hz": 1001.2939453125,
+          "channel": "left",
+          "score": 0.03446146667843144
+        },
+        {
+          "start": 5.990748299319728,
+          "end": 6.0836281179138325,
+          "midpoint": 6.03718820861678,
+          "frequency_hz": 1162.79296875,
+          "channel": "right",
+          "score": 0.019844817161933728
+        }
+      ],
+      "ablation": [
+        {
+          "start": 2.554,
+          "end": 3.947,
+          "frequency_hz": 1001.3,
+          "channel": "left",
+          "score": 0.728,
+          "prominence_db": 46.3,
+          "channel_difference": 0.001,
+          "support_frames": 29
+        },
+        {
+          "start": 4.783,
+          "end": 6.409,
+          "frequency_hz": 1162.8,
+          "channel": "left",
+          "score": 0.71,
+          "prominence_db": 41.6,
+          "channel_difference": 0.001,
+          "support_frames": 34
+        }
+      ],
+      "proposed_seconds": 0.06291390000842512,
+      "baseline_seconds": 0.010252899985061958,
+      "ablation_seconds": 0.06717789999675006,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.078125
+    },
+    {
+      "seed": 15040,
+      "truth": {
+        "start": 3.8396040464852583,
+        "end": 5.1906653241831435,
+        "frequency_hz": 3077.524454582354,
+        "channel": "left"
+      },
+      "proposed": [
+        {
+          "start": 3.855,
+          "end": 5.155,
+          "frequency_hz": 3079.2,
+          "channel": "left",
+          "score": 0.74,
+          "prominence_db": 27.7,
+          "channel_difference": 0.927,
+          "support_frames": 27
+        }
+      ],
+      "baseline": [
+        {
+          "start": 4.690430839002268,
+          "end": 4.783310657596372,
+          "midpoint": 4.73687074829932,
+          "frequency_hz": 3606.8115234375,
+          "channel": "right",
+          "score": 0.03997806420753526
+        },
+        {
+          "start": 4.08671201814059,
+          "end": 4.179591836734694,
+          "midpoint": 4.133151927437642,
+          "frequency_hz": 3606.8115234375,
+          "channel": "right",
+          "score": 0.039779601272727075
+        },
+        {
+          "start": 4.504671201814059,
+          "end": 4.597551020408163,
+          "midpoint": 4.551111111111111,
+          "frequency_hz": 4177.44140625,
+          "channel": "right",
+          "score": 0.023552891891450278
+        }
+      ],
+      "ablation": [
+        {
+          "start": 3.808,
+          "end": 4.876,
+          "frequency_hz": 3606.8,
+          "channel": "right",
+          "score": 0.711,
+          "prominence_db": 41.8,
+          "channel_difference": 0.002,
+          "support_frames": 22
+        },
+        {
+          "start": 4.04,
+          "end": 4.737,
+          "frequency_hz": 4177.4,
+          "channel": "left",
+          "score": 0.697,
+          "prominence_db": 38.6,
+          "channel_difference": 0.002,
+          "support_frames": 14
+        },
+        {
+          "start": 3.855,
+          "end": 5.155,
+          "frequency_hz": 3079.2,
+          "channel": "left",
+          "score": 0.64,
+          "prominence_db": 27.7,
+          "channel_difference": 0.927,
+          "support_frames": 27
+        }
+      ],
+      "proposed_seconds": 0.06506429999717511,
+      "baseline_seconds": 0.012023400020552799,
+      "ablation_seconds": 0.06601650000084192,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15041,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 1.3931972789115645,
+          "end": 1.486077097505669,
+          "midpoint": 1.4396371882086167,
+          "frequency_hz": 2810.0830078125,
+          "channel": "right",
+          "score": 0.03834851453409123
+        },
+        {
+          "start": 5.61922902494331,
+          "end": 5.712108843537415,
+          "midpoint": 5.6656689342403626,
+          "frequency_hz": 1152.0263671875,
+          "channel": "right",
+          "score": 0.013628485291772128
+        },
+        {
+          "start": 1.2074376417233559,
+          "end": 1.3003174603174603,
+          "midpoint": 1.253877551020408,
+          "frequency_hz": 4005.17578125,
+          "channel": "left",
+          "score": 0.00043930429009348803
+        }
+      ],
+      "ablation": [
+        {
+          "start": 1.161,
+          "end": 2.136,
+          "frequency_hz": 2810.1,
+          "channel": "right",
+          "score": 0.719,
+          "prominence_db": 43.9,
+          "channel_difference": 0.001,
+          "support_frames": 20
+        },
+        {
+          "start": 5.294,
+          "end": 5.805,
+          "frequency_hz": 1152.0,
+          "channel": "right",
+          "score": 0.632,
+          "prominence_db": 35.6,
+          "channel_difference": 0.003,
+          "support_frames": 10
+        }
+      ],
+      "proposed_seconds": 0.06385199999203905,
+      "baseline_seconds": 0.010468399996170774,
+      "ablation_seconds": 0.06365980001282878,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15042,
+      "truth": {
+        "start": 3.065867576937634,
+        "end": 4.500514223348313,
+        "frequency_hz": 626.2312458269607,
+        "channel": "left"
+      },
+      "proposed": [
+        {
+          "start": 3.111,
+          "end": 4.458,
+          "frequency_hz": 624.5,
+          "channel": "left",
+          "score": 0.73,
+          "prominence_db": 26.2,
+          "channel_difference": 0.916,
+          "support_frames": 28
+        }
+      ],
+      "baseline": [
+        {
+          "start": 2.972154195011338,
+          "end": 3.0650340136054424,
+          "midpoint": 3.01859410430839,
+          "frequency_hz": 2067.1875,
+          "channel": "right",
+          "score": 0.03853640027209655
+        },
+        {
+          "start": 1.3931972789115645,
+          "end": 1.486077097505669,
+          "midpoint": 1.4396371882086167,
+          "frequency_hz": 1528.857421875,
+          "channel": "right",
+          "score": 0.025448589416848594
+        },
+        {
+          "start": 4.133151927437642,
+          "end": 4.2260317460317465,
+          "midpoint": 4.179591836734694,
+          "frequency_hz": 624.462890625,
+          "channel": "left",
+          "score": 0.007313490512253997
+        }
+      ],
+      "ablation": [
+        {
+          "start": 1.068,
+          "end": 1.858,
+          "frequency_hz": 1528.9,
+          "channel": "right",
+          "score": 0.687,
+          "prominence_db": 36.5,
+          "channel_difference": 0.003,
+          "support_frames": 16
+        },
+        {
+          "start": 2.554,
+          "end": 3.111,
+          "frequency_hz": 2067.2,
+          "channel": "right",
+          "score": 0.678,
+          "prominence_db": 40.0,
+          "channel_difference": 0.001,
+          "support_frames": 11
+        },
+        {
+          "start": 3.111,
+          "end": 4.458,
+          "frequency_hz": 624.5,
+          "channel": "left",
+          "score": 0.63,
+          "prominence_db": 26.2,
+          "channel_difference": 0.916,
+          "support_frames": 28
+        }
+      ],
+      "proposed_seconds": 0.06490899997879751,
+      "baseline_seconds": 0.010700000013457611,
+      "ablation_seconds": 0.06441210000775754,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.078125
+    },
+    {
+      "seed": 15043,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 4.96907029478458,
+          "end": 5.061950113378685,
+          "midpoint": 5.015510204081632,
+          "frequency_hz": 4091.30859375,
+          "channel": "left",
+          "score": 0.03266868743984572
+        },
+        {
+          "start": 6.130068027210885,
+          "end": 6.222947845804989,
+          "midpoint": 6.176507936507937,
+          "frequency_hz": 4091.30859375,
+          "channel": "left",
+          "score": 0.03263428247601145
+        },
+        {
+          "start": 5.526349206349206,
+          "end": 5.61922902494331,
+          "midpoint": 5.572789115646258,
+          "frequency_hz": 4091.30859375,
+          "channel": "left",
+          "score": 0.032618953150684867
+        }
+      ],
+      "ablation": [
+        {
+          "start": 4.876,
+          "end": 6.362,
+          "frequency_hz": 4091.3,
+          "channel": "left",
+          "score": 0.729,
+          "prominence_db": 46.8,
+          "channel_difference": 0.001,
+          "support_frames": 31
+        },
+        {
+          "start": 0.557,
+          "end": 1.393,
+          "frequency_hz": 1884.2,
+          "channel": "left",
+          "score": 0.697,
+          "prominence_db": 38.6,
+          "channel_difference": 0.002,
+          "support_frames": 17
+        }
+      ],
+      "proposed_seconds": 0.06377269999939017,
+      "baseline_seconds": 0.010774700000183657,
+      "ablation_seconds": 0.06767750001745299,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15044,
+      "truth": {
+        "start": 3.5540622165214577,
+        "end": 4.6316131185407485,
+        "frequency_hz": 3971.560385767445,
+        "channel": "left"
+      },
+      "proposed": [
+        {
+          "start": 3.576,
+          "end": 4.598,
+          "frequency_hz": 3972.9,
+          "channel": "left",
+          "score": 0.74,
+          "prominence_db": 27.8,
+          "channel_difference": 0.924,
+          "support_frames": 21
+        }
+      ],
+      "baseline": [
+        {
+          "start": 1.6253968253968254,
+          "end": 1.7182766439909298,
+          "midpoint": 1.6718367346938776,
+          "frequency_hz": 3359.1796875,
+          "channel": "left",
+          "score": 0.036221092150710156
+        },
+        {
+          "start": 2.182675736961451,
+          "end": 2.2755555555555556,
+          "midpoint": 2.2291156462585033,
+          "frequency_hz": 3359.1796875,
+          "channel": "left",
+          "score": 0.03618323285946351
+        },
+        {
+          "start": 1.0216780045351472,
+          "end": 1.1145578231292517,
+          "midpoint": 1.0681179138321995,
+          "frequency_hz": 3359.1796875,
+          "channel": "right",
+          "score": 0.03617916353678429
+        }
+      ],
+      "ablation": [
+        {
+          "start": 0.743,
+          "end": 2.415,
+          "frequency_hz": 3359.2,
+          "channel": "left",
+          "score": 0.704,
+          "prominence_db": 40.1,
+          "channel_difference": 0.002,
+          "support_frames": 35
+        },
+        {
+          "start": 4.365,
+          "end": 5.48,
+          "frequency_hz": 2336.4,
+          "channel": "left",
+          "score": 0.696,
+          "prominence_db": 38.2,
+          "channel_difference": 0.002,
+          "support_frames": 23
+        },
+        {
+          "start": 3.576,
+          "end": 4.598,
+          "frequency_hz": 3972.9,
+          "channel": "left",
+          "score": 0.641,
+          "prominence_db": 27.8,
+          "channel_difference": 0.924,
+          "support_frames": 21
+        }
+      ],
+      "proposed_seconds": 0.06433449999894947,
+      "baseline_seconds": 0.010489300009794533,
+      "ablation_seconds": 0.06558920000679791,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.078125
+    },
+    {
+      "seed": 15045,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 4.690430839002268,
+          "end": 4.783310657596372,
+          "midpoint": 4.73687074829932,
+          "frequency_hz": 3542.2119140625,
+          "channel": "left",
+          "score": 0.019372539086031766
+        },
+        {
+          "start": 3.8080725623582765,
+          "end": 3.900952380952381,
+          "midpoint": 3.8545124716553287,
+          "frequency_hz": 3542.2119140625,
+          "channel": "left",
+          "score": 0.01927336498441727
+        },
+        {
+          "start": 1.532517006802721,
+          "end": 1.6253968253968254,
+          "midpoint": 1.5789569160997732,
+          "frequency_hz": 1464.2578125,
+          "channel": "left",
+          "score": 0.013604250833214473
+        }
+      ],
+      "ablation": [
+        {
+          "start": 3.762,
+          "end": 4.923,
+          "frequency_hz": 3542.2,
+          "channel": "left",
+          "score": 0.68,
+          "prominence_db": 34.9,
+          "channel_difference": 0.003,
+          "support_frames": 24
+        },
+        {
+          "start": 1.3,
+          "end": 1.904,
+          "frequency_hz": 1464.3,
+          "channel": "right",
+          "score": 0.661,
+          "prominence_db": 31.3,
+          "channel_difference": 0.005,
+          "support_frames": 12
+        }
+      ],
+      "proposed_seconds": 0.06420210000942461,
+      "baseline_seconds": 0.01206330000422895,
+      "ablation_seconds": 0.06401179998647422,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15046,
+      "truth": {
+        "start": 5.5104842464725845,
+        "end": 6.125975764060912,
+        "frequency_hz": 3512.3957274089607,
+        "channel": "left"
+      },
+      "proposed": [
+        {
+          "start": 5.526,
+          "end": 6.084,
+          "frequency_hz": 3509.9,
+          "channel": "left",
+          "score": 0.719,
+          "prominence_db": 27.6,
+          "channel_difference": 0.915,
+          "support_frames": 11
+        }
+      ],
+      "baseline": [
+        {
+          "start": 2.739954648526077,
+          "end": 2.8328344671201813,
+          "midpoint": 2.786394557823129,
+          "frequency_hz": 2185.6201171875,
+          "channel": "left",
+          "score": 0.02918806765838788
+        },
+        {
+          "start": 0.557278911564626,
+          "end": 0.6501587301587302,
+          "midpoint": 0.603718820861678,
+          "frequency_hz": 4532.7392578125,
+          "channel": "right",
+          "score": 0.02718385665301687
+        },
+        {
+          "start": 5.61922902494331,
+          "end": 5.712108843537415,
+          "midpoint": 5.6656689342403626,
+          "frequency_hz": 3509.912109375,
+          "channel": "left",
+          "score": 0.00839847910213562
+        }
+      ],
+      "ablation": [
+        {
+          "start": 2.322,
+          "end": 2.926,
+          "frequency_hz": 2185.6,
+          "channel": "right",
+          "score": 0.696,
+          "prominence_db": 38.4,
+          "channel_difference": 0.002,
+          "support_frames": 12
+        },
+        {
+          "start": 0.418,
+          "end": 1.161,
+          "frequency_hz": 4532.7,
+          "channel": "right",
+          "score": 0.688,
+          "prominence_db": 36.6,
+          "channel_difference": 0.002,
+          "support_frames": 15
+        },
+        {
+          "start": 5.526,
+          "end": 6.084,
+          "frequency_hz": 3509.9,
+          "channel": "left",
+          "score": 0.614,
+          "prominence_db": 27.6,
+          "channel_difference": 0.915,
+          "support_frames": 11
+        }
+      ],
+      "proposed_seconds": 0.06333150001592003,
+      "baseline_seconds": 0.010727600019890815,
+      "ablation_seconds": 0.06539459998020902,
+      "proposed_cpu_seconds": 0.046875,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.046875
+    },
+    {
+      "seed": 15047,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 5.61922902494331,
+          "end": 5.712108843537415,
+          "midpoint": 5.6656689342403626,
+          "frequency_hz": 4478.90625,
+          "channel": "right",
+          "score": 0.030456234544255917
+        },
+        {
+          "start": 5.479909297052155,
+          "end": 5.572789115646259,
+          "midpoint": 5.526349206349207,
+          "frequency_hz": 3509.912109375,
+          "channel": "left",
+          "score": 0.021341143558955396
+        },
+        {
+          "start": 3.01859410430839,
+          "end": 3.1114739229024946,
+          "midpoint": 3.0650340136054424,
+          "frequency_hz": 2304.052734375,
+          "channel": "right",
+          "score": 0.0008488584487634693
+        }
+      ],
+      "ablation": [
+        {
+          "start": 5.201,
+          "end": 6.037,
+          "frequency_hz": 4478.9,
+          "channel": "left",
+          "score": 0.692,
+          "prominence_db": 37.5,
+          "channel_difference": 0.003,
+          "support_frames": 17
+        },
+        {
+          "start": 5.248,
+          "end": 5.712,
+          "frequency_hz": 3509.9,
+          "channel": "left",
+          "score": 0.599,
+          "prominence_db": 34.1,
+          "channel_difference": 0.003,
+          "support_frames": 9
+        }
+      ],
+      "proposed_seconds": 0.06322359998011962,
+      "baseline_seconds": 0.010901800007559359,
+      "ablation_seconds": 0.06424870001501404,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.03125
+    },
+    {
+      "seed": 15048,
+      "truth": {
+        "start": 1.1884495485513868,
+        "end": 2.7770120380296444,
+        "frequency_hz": 1080.3256654168654,
+        "channel": "right"
+      },
+      "proposed": [
+        {
+          "start": 1.207,
+          "end": 2.74,
+          "frequency_hz": 1076.7,
+          "channel": "right",
+          "score": 0.746,
+          "prominence_db": 28.5,
+          "channel_difference": 0.932,
+          "support_frames": 32
+        }
+      ],
+      "baseline": [
+        {
+          "start": 6.455147392290249,
+          "end": 6.548027210884354,
+          "midpoint": 6.501587301587302,
+          "frequency_hz": 2400.9521484375,
+          "channel": "right",
+          "score": 0.019716600478802197
+        },
+        {
+          "start": 5.758548752834467,
+          "end": 5.851428571428571,
+          "midpoint": 5.804988662131519,
+          "frequency_hz": 2400.9521484375,
+          "channel": "right",
+          "score": 0.019656069025107817
+        },
+        {
+          "start": 0.9752380952380953,
+          "end": 1.0681179138321997,
+          "midpoint": 1.0216780045351475,
+          "frequency_hz": 3649.8779296875,
+          "channel": "right",
+          "score": 0.010307417817054673
+        }
+      ],
+      "ablation": [
+        {
+          "start": 5.619,
+          "end": 6.966,
+          "frequency_hz": 2401.0,
+          "channel": "right",
+          "score": 0.688,
+          "prominence_db": 36.5,
+          "channel_difference": 0.002,
+          "support_frames": 28
+        },
+        {
+          "start": 0.882,
+          "end": 2.554,
+          "frequency_hz": 3649.9,
+          "channel": "right",
+          "score": 0.656,
+          "prominence_db": 30.4,
+          "channel_difference": 0.006,
+          "support_frames": 35
+        },
+        {
+          "start": 1.207,
+          "end": 2.74,
+          "frequency_hz": 1076.7,
+          "channel": "right",
+          "score": 0.645,
+          "prominence_db": 28.5,
+          "channel_difference": 0.932,
+          "support_frames": 32
+        }
+      ],
+      "proposed_seconds": 0.0650428999797441,
+      "baseline_seconds": 0.010165700019570068,
+      "ablation_seconds": 0.06840819999342784,
+      "proposed_cpu_seconds": 0.046875,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15049,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 6.640907029478458,
+          "end": 6.733786848072563,
+          "midpoint": 6.6873469387755105,
+          "frequency_hz": 2573.2177734375,
+          "channel": "left",
+          "score": 0.030430758112460467
+        },
+        {
+          "start": 5.804988662131519,
+          "end": 5.897868480725624,
+          "midpoint": 5.851428571428571,
+          "frequency_hz": 2573.2177734375,
+          "channel": "right",
+          "score": 0.030370918492499968
+        },
+        {
+          "start": 0.6965986394557824,
+          "end": 0.7894784580498866,
+          "midpoint": 0.7430385487528345,
+          "frequency_hz": 3509.912109375,
+          "channel": "left",
+          "score": 0.029282582461694177
+        }
+      ],
+      "ablation": [
+        {
+          "start": 5.433,
+          "end": 7.059,
+          "frequency_hz": 2573.2,
+          "channel": "right",
+          "score": 0.705,
+          "prominence_db": 40.5,
+          "channel_difference": 0.002,
+          "support_frames": 34
+        },
+        {
+          "start": 0.464,
+          "end": 1.625,
+          "frequency_hz": 3509.9,
+          "channel": "right",
+          "score": 0.7,
+          "prominence_db": 39.1,
+          "channel_difference": 0.003,
+          "support_frames": 24
+        }
+      ],
+      "proposed_seconds": 0.07030540000414476,
+      "baseline_seconds": 0.011159999994561076,
+      "ablation_seconds": 0.06409979998716153,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15050,
+      "truth": {
+        "start": 1.2237275910338492,
+        "end": 1.7462736163096726,
+        "frequency_hz": 4030.5190314205097,
+        "channel": "right"
+      },
+      "proposed": [
+        {
+          "start": 1.254,
+          "end": 1.718,
+          "frequency_hz": 4026.7,
+          "channel": "right",
+          "score": 0.629,
+          "prominence_db": 20.6,
+          "channel_difference": 0.844,
+          "support_frames": 9
+        }
+      ],
+      "baseline": [
+        {
+          "start": 6.130068027210885,
+          "end": 6.222947845804989,
+          "midpoint": 6.176507936507937,
+          "frequency_hz": 3832.91015625,
+          "channel": "right",
+          "score": 0.03976087921461737
+        },
+        {
+          "start": 5.61922902494331,
+          "end": 5.712108843537415,
+          "midpoint": 5.6656689342403626,
+          "frequency_hz": 3832.91015625,
+          "channel": "left",
+          "score": 0.03966695397651348
+        },
+        {
+          "start": 1.1609977324263039,
+          "end": 1.2538775510204083,
+          "midpoint": 1.207437641723356,
+          "frequency_hz": 3100.78125,
+          "channel": "left",
+          "score": 0.016237236041149145
+        }
+      ],
+      "ablation": [
+        {
+          "start": 5.341,
+          "end": 6.409,
+          "frequency_hz": 3832.9,
+          "channel": "left",
+          "score": 0.71,
+          "prominence_db": 41.6,
+          "channel_difference": 0.001,
+          "support_frames": 22
+        },
+        {
+          "start": 0.836,
+          "end": 1.718,
+          "frequency_hz": 3100.8,
+          "channel": "left",
+          "score": 0.673,
+          "prominence_db": 33.5,
+          "channel_difference": 0.003,
+          "support_frames": 18
+        },
+        {
+          "start": 1.254,
+          "end": 1.718,
+          "frequency_hz": 4026.7,
+          "channel": "right",
+          "score": 0.513,
+          "prominence_db": 20.6,
+          "channel_difference": 0.844,
+          "support_frames": 9
+        }
+      ],
+      "proposed_seconds": 0.06565289999707602,
+      "baseline_seconds": 0.010832200001459569,
+      "ablation_seconds": 0.06637849999242462,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15051,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 4.876190476190476,
+          "end": 4.96907029478458,
+          "midpoint": 4.922630385487528,
+          "frequency_hz": 3111.5478515625,
+          "channel": "left",
+          "score": 0.04391388333289854
+        },
+        {
+          "start": 5.6656689342403626,
+          "end": 5.758548752834467,
+          "midpoint": 5.712108843537415,
+          "frequency_hz": 3111.5478515625,
+          "channel": "right",
+          "score": 0.04376739683141101
+        },
+        {
+          "start": 1.1609977324263039,
+          "end": 1.2538775510204083,
+          "midpoint": 1.207437641723356,
+          "frequency_hz": 2174.853515625,
+          "channel": "left",
+          "score": 0.03588959101421662
+        }
+      ],
+      "ablation": [
+        {
+          "start": 4.272,
+          "end": 5.851,
+          "frequency_hz": 3111.5,
+          "channel": "right",
+          "score": 0.719,
+          "prominence_db": 44.0,
+          "channel_difference": 0.001,
+          "support_frames": 33
+        },
+        {
+          "start": 0.975,
+          "end": 1.95,
+          "frequency_hz": 2174.9,
+          "channel": "left",
+          "score": 0.71,
+          "prominence_db": 41.7,
+          "channel_difference": 0.001,
+          "support_frames": 20
+        }
+      ],
+      "proposed_seconds": 0.06538630000432022,
+      "baseline_seconds": 0.010229899984551594,
+      "ablation_seconds": 0.06564670000807382,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.078125
+    },
+    {
+      "seed": 15052,
+      "truth": {
+        "start": 3.8724577158561355,
+        "end": 4.405687034828215,
+        "frequency_hz": 504.30419918776124,
+        "channel": "left"
+      },
+      "proposed": [
+        {
+          "start": 3.901,
+          "end": 4.365,
+          "frequency_hz": 506.0,
+          "channel": "left",
+          "score": 0.634,
+          "prominence_db": 21.0,
+          "channel_difference": 0.854,
+          "support_frames": 9
+        }
+      ],
+      "baseline": [
+        {
+          "start": 4.365351473922902,
+          "end": 4.458231292517007,
+          "midpoint": 4.4117913832199545,
+          "frequency_hz": 1679.58984375,
+          "channel": "right",
+          "score": 0.031086342912649327
+        },
+        {
+          "start": 5.758548752834467,
+          "end": 5.851428571428571,
+          "midpoint": 5.804988662131519,
+          "frequency_hz": 3283.8134765625,
+          "channel": "left",
+          "score": 0.01863305457918156
+        },
+        {
+          "start": 6.408707482993197,
+          "end": 6.501587301587302,
+          "midpoint": 6.455147392290249,
+          "frequency_hz": 3283.8134765625,
+          "channel": "right",
+          "score": 0.01851244807309621
+        }
+      ],
+      "ablation": [
+        {
+          "start": 4.226,
+          "end": 4.969,
+          "frequency_hz": 1679.6,
+          "channel": "right",
+          "score": 0.692,
+          "prominence_db": 37.4,
+          "channel_difference": 0.002,
+          "support_frames": 15
+        },
+        {
+          "start": 5.48,
+          "end": 6.687,
+          "frequency_hz": 3283.8,
+          "channel": "left",
+          "score": 0.679,
+          "prominence_db": 34.7,
+          "channel_difference": 0.003,
+          "support_frames": 25
+        },
+        {
+          "start": 3.901,
+          "end": 4.365,
+          "frequency_hz": 506.0,
+          "channel": "left",
+          "score": 0.516,
+          "prominence_db": 21.0,
+          "channel_difference": 0.854,
+          "support_frames": 9
+        }
+      ],
+      "proposed_seconds": 0.06590499999583699,
+      "baseline_seconds": 0.010764300008304417,
+      "ablation_seconds": 0.06620179998571984,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15053,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 3.575873015873016,
+          "end": 3.6687528344671203,
+          "midpoint": 3.622312925170068,
+          "frequency_hz": 2702.4169921875,
+          "channel": "right",
+          "score": 0.04525370687431074
+        },
+        {
+          "start": 2.972154195011338,
+          "end": 3.0650340136054424,
+          "midpoint": 3.01859410430839,
+          "frequency_hz": 2702.4169921875,
+          "channel": "left",
+          "score": 0.04505927460687016
+        },
+        {
+          "start": 2.693514739229025,
+          "end": 2.7863945578231295,
+          "midpoint": 2.7399546485260773,
+          "frequency_hz": 1464.2578125,
+          "channel": "right",
+          "score": 0.043384966884091554
+        }
+      ],
+      "ablation": [
+        {
+          "start": 2.461,
+          "end": 4.087,
+          "frequency_hz": 2702.4,
+          "channel": "right",
+          "score": 0.705,
+          "prominence_db": 40.3,
+          "channel_difference": 0.002,
+          "support_frames": 34
+        },
+        {
+          "start": 2.461,
+          "end": 3.901,
+          "frequency_hz": 1464.3,
+          "channel": "left",
+          "score": 0.703,
+          "prominence_db": 40.0,
+          "channel_difference": 0.002,
+          "support_frames": 30
+        }
+      ],
+      "proposed_seconds": 0.06448170001385733,
+      "baseline_seconds": 0.011358999996446073,
+      "ablation_seconds": 0.06486199999926612,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15054,
+      "truth": {
+        "start": 3.873504404759082,
+        "end": 5.0764471675233604,
+        "frequency_hz": 4098.305588593013,
+        "channel": "left"
+      },
+      "proposed": [
+        {
+          "start": 3.901,
+          "end": 5.062,
+          "frequency_hz": 4102.1,
+          "channel": "left",
+          "score": 0.772,
+          "prominence_db": 33.5,
+          "channel_difference": 0.955,
+          "support_frames": 24
+        }
+      ],
+      "baseline": [
+        {
+          "start": 3.7616326530612243,
+          "end": 3.8545124716553287,
+          "midpoint": 3.8080725623582765,
+          "frequency_hz": 2185.6201171875,
+          "channel": "left",
+          "score": 0.017157876119101457
+        },
+        {
+          "start": 1.4396371882086167,
+          "end": 1.5325170068027212,
+          "midpoint": 1.486077097505669,
+          "frequency_hz": 2487.0849609375,
+          "channel": "right",
+          "score": 0.009004397518664832
+        },
+        {
+          "start": 2.0897959183673467,
+          "end": 2.182675736961451,
+          "midpoint": 2.136235827664399,
+          "frequency_hz": 2487.0849609375,
+          "channel": "right",
+          "score": 0.008939821193919863
+        }
+      ],
+      "ablation": [
+        {
+          "start": 3.576,
+          "end": 4.272,
+          "frequency_hz": 2185.6,
+          "channel": "left",
+          "score": 0.708,
+          "prominence_db": 41.0,
+          "channel_difference": 0.002,
+          "support_frames": 14
+        },
+        {
+          "start": 1.254,
+          "end": 2.879,
+          "frequency_hz": 2487.1,
+          "channel": "left",
+          "score": 0.687,
+          "prominence_db": 36.4,
+          "channel_difference": 0.002,
+          "support_frames": 34
+        },
+        {
+          "start": 3.901,
+          "end": 5.062,
+          "frequency_hz": 4102.1,
+          "channel": "left",
+          "score": 0.673,
+          "prominence_db": 33.5,
+          "channel_difference": 0.955,
+          "support_frames": 24
+        }
+      ],
+      "proposed_seconds": 0.06396659999154508,
+      "baseline_seconds": 0.010216499998932704,
+      "ablation_seconds": 0.06644980001146905,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15055,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 0.7894784580498867,
+          "end": 0.8823582766439909,
+          "midpoint": 0.8359183673469388,
+          "frequency_hz": 409.130859375,
+          "channel": "right",
+          "score": 0.04825304382554845
+        },
+        {
+          "start": 3.390113378684807,
+          "end": 3.4829931972789114,
+          "midpoint": 3.436553287981859,
+          "frequency_hz": 2745.4833984375,
+          "channel": "right",
+          "score": 0.0437957517308722
+        },
+        {
+          "start": 7.430385487528345,
+          "end": 7.5232653061224495,
+          "midpoint": 7.476825396825397,
+          "frequency_hz": 4877.2705078125,
+          "channel": "left",
+          "score": 0.000439696175535598
+        }
+      ],
+      "ablation": [
+        {
+          "start": 2.926,
+          "end": 3.901,
+          "frequency_hz": 2745.5,
+          "channel": "left",
+          "score": 0.724,
+          "prominence_db": 45.2,
+          "channel_difference": 0.001,
+          "support_frames": 20
+        },
+        {
+          "start": 0.604,
+          "end": 1.3,
+          "frequency_hz": 409.1,
+          "channel": "right",
+          "score": 0.723,
+          "prominence_db": 45.0,
+          "channel_difference": 0.001,
+          "support_frames": 14
+        }
+      ],
+      "proposed_seconds": 0.0648401000071317,
+      "baseline_seconds": 0.01063189998967573,
+      "ablation_seconds": 0.06349310002406128,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15056,
+      "truth": {
+        "start": 3.7124919200482154,
+        "end": 4.273698954078075,
+        "frequency_hz": 965.035799855905,
+        "channel": "left"
+      },
+      "proposed": [
+        {
+          "start": 3.715,
+          "end": 4.272,
+          "frequency_hz": 969.0,
+          "channel": "left",
+          "score": 0.741,
+          "prominence_db": 30.3,
+          "channel_difference": 0.947,
+          "support_frames": 11
+        }
+      ],
+      "baseline": [
+        {
+          "start": 0.9752380952380953,
+          "end": 1.0681179138321997,
+          "midpoint": 1.0216780045351475,
+          "frequency_hz": 2745.4833984375,
+          "channel": "right",
+          "score": 0.04814284249718017
+        },
+        {
+          "start": 1.532517006802721,
+          "end": 1.6253968253968254,
+          "midpoint": 1.5789569160997732,
+          "frequency_hz": 2745.4833984375,
+          "channel": "right",
+          "score": 0.0480878293871426
+        },
+        {
+          "start": 3.8080725623582765,
+          "end": 3.900952380952381,
+          "midpoint": 3.8545124716553287,
+          "frequency_hz": 3359.1796875,
+          "channel": "left",
+          "score": 0.04054320697397018
+        }
+      ],
+      "ablation": [
+        {
+          "start": 0.882,
+          "end": 2.136,
+          "frequency_hz": 2745.5,
+          "channel": "right",
+          "score": 0.749,
+          "prominence_db": 52.8,
+          "channel_difference": 0.0,
+          "support_frames": 26
+        },
+        {
+          "start": 3.297,
+          "end": 4.319,
+          "frequency_hz": 3359.2,
+          "channel": "left",
+          "score": 0.744,
+          "prominence_db": 51.3,
+          "channel_difference": 0.001,
+          "support_frames": 21
+        },
+        {
+          "start": 3.715,
+          "end": 4.272,
+          "frequency_hz": 969.0,
+          "channel": "left",
+          "score": 0.63,
+          "prominence_db": 30.3,
+          "channel_difference": 0.947,
+          "support_frames": 11
+        }
+      ],
+      "proposed_seconds": 0.06405260000610724,
+      "baseline_seconds": 0.010772500012535602,
+      "ablation_seconds": 0.06944500000099652,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15057,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 0.9287981859410431,
+          "end": 1.0216780045351475,
+          "midpoint": 0.9752380952380952,
+          "frequency_hz": 4155.908203125,
+          "channel": "right",
+          "score": 0.046907257668600315
+        },
+        {
+          "start": 3.7616326530612243,
+          "end": 3.8545124716553287,
+          "midpoint": 3.8080725623582765,
+          "frequency_hz": 4188.2080078125,
+          "channel": "left",
+          "score": 0.032725576508615566
+        },
+        {
+          "start": 3.250793650793651,
+          "end": 3.3436734693877552,
+          "midpoint": 3.297233560090703,
+          "frequency_hz": 4188.2080078125,
+          "channel": "left",
+          "score": 0.03268718952772163
+        }
+      ],
+      "ablation": [
+        {
+          "start": 0.836,
+          "end": 1.625,
+          "frequency_hz": 4155.9,
+          "channel": "left",
+          "score": 0.744,
+          "prominence_db": 51.1,
+          "channel_difference": 0.001,
+          "support_frames": 16
+        },
+        {
+          "start": 3.158,
+          "end": 4.087,
+          "frequency_hz": 4188.2,
+          "channel": "left",
+          "score": 0.73,
+          "prominence_db": 47.0,
+          "channel_difference": 0.001,
+          "support_frames": 19
+        }
+      ],
+      "proposed_seconds": 0.06812239999999292,
+      "baseline_seconds": 0.01129130000481382,
+      "ablation_seconds": 0.06801810002070852,
+      "proposed_cpu_seconds": 0.078125,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15058,
+      "truth": {
+        "start": 1.3870779380861564,
+        "end": 2.6276916963474166,
+        "frequency_hz": 4474.9527253727765,
+        "channel": "right"
+      },
+      "proposed": [
+        {
+          "start": 1.393,
+          "end": 2.601,
+          "frequency_hz": 4478.9,
+          "channel": "right",
+          "score": 0.779,
+          "prominence_db": 34.7,
+          "channel_difference": 0.963,
+          "support_frames": 25
+        }
+      ],
+      "baseline": [
+        {
+          "start": 3.9938321995464854,
+          "end": 4.08671201814059,
+          "midpoint": 4.040272108843538,
+          "frequency_hz": 1496.5576171875,
+          "channel": "left",
+          "score": 0.023625346325773417
+        },
+        {
+          "start": 4.504671201814059,
+          "end": 4.597551020408163,
+          "midpoint": 4.551111111111111,
+          "frequency_hz": 1496.5576171875,
+          "channel": "left",
+          "score": 0.023555914085414974
+        },
+        {
+          "start": 2.9257142857142857,
+          "end": 3.01859410430839,
+          "midpoint": 2.972154195011338,
+          "frequency_hz": 2347.119140625,
+          "channel": "right",
+          "score": 0.010566618936894982
+        }
+      ],
+      "ablation": [
+        {
+          "start": 3.855,
+          "end": 4.69,
+          "frequency_hz": 1496.6,
+          "channel": "left",
+          "score": 0.722,
+          "prominence_db": 44.6,
+          "channel_difference": 0.001,
+          "support_frames": 17
+        },
+        {
+          "start": 1.672,
+          "end": 3.158,
+          "frequency_hz": 2347.1,
+          "channel": "right",
+          "score": 0.698,
+          "prominence_db": 38.7,
+          "channel_difference": 0.002,
+          "support_frames": 31
+        },
+        {
+          "start": 1.393,
+          "end": 2.601,
+          "frequency_hz": 4478.9,
+          "channel": "right",
+          "score": 0.679,
+          "prominence_db": 34.7,
+          "channel_difference": 0.963,
+          "support_frames": 25
+        }
+      ],
+      "proposed_seconds": 0.06729210002231412,
+      "baseline_seconds": 0.011182399990502745,
+      "ablation_seconds": 0.06838300000526942,
+      "proposed_cpu_seconds": 0.078125,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.078125
+    },
+    {
+      "seed": 15059,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 3.5294331065759637,
+          "end": 3.622312925170068,
+          "midpoint": 3.575873015873016,
+          "frequency_hz": 3736.0107421875,
+          "channel": "right",
+          "score": 0.025025469554404045
+        },
+        {
+          "start": 2.647074829931973,
+          "end": 2.7399546485260773,
+          "midpoint": 2.693514739229025,
+          "frequency_hz": 4586.572265625,
+          "channel": "right",
+          "score": 0.021160516307700165
+        },
+        {
+          "start": 2.0897959183673467,
+          "end": 2.182675736961451,
+          "midpoint": 2.136235827664399,
+          "frequency_hz": 4586.572265625,
+          "channel": "right",
+          "score": 0.02113388592408585
+        }
+      ],
+      "ablation": [
+        {
+          "start": 2.972,
+          "end": 4.04,
+          "frequency_hz": 3736.0,
+          "channel": "right",
+          "score": 0.69,
+          "prominence_db": 37.0,
+          "channel_difference": 0.002,
+          "support_frames": 22
+        },
+        {
+          "start": 1.672,
+          "end": 2.833,
+          "frequency_hz": 4586.6,
+          "channel": "left",
+          "score": 0.678,
+          "prominence_db": 34.6,
+          "channel_difference": 0.003,
+          "support_frames": 24
+        }
+      ],
+      "proposed_seconds": 0.06560060000629164,
+      "baseline_seconds": 0.010696500015910715,
+      "ablation_seconds": 0.06637559999944642,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15060,
+      "truth": {
+        "start": 4.01865041208705,
+        "end": 5.302093651455657,
+        "frequency_hz": 2036.607092147984,
+        "channel": "left"
+      },
+      "proposed": [
+        {
+          "start": 4.04,
+          "end": 5.294,
+          "frequency_hz": 2034.9,
+          "channel": "left",
+          "score": 0.757,
+          "prominence_db": 30.6,
+          "channel_difference": 0.943,
+          "support_frames": 26
+        }
+      ],
+      "baseline": [
+        {
+          "start": 2.8328344671201813,
+          "end": 2.9257142857142857,
+          "midpoint": 2.8792743764172335,
+          "frequency_hz": 1216.6259765625,
+          "channel": "right",
+          "score": 0.03597812390745145
+        },
+        {
+          "start": 3.3436734693877552,
+          "end": 3.4365532879818597,
+          "midpoint": 3.3901133786848074,
+          "frequency_hz": 1216.6259765625,
+          "channel": "left",
+          "score": 0.03579918256638556
+        },
+        {
+          "start": 4.08671201814059,
+          "end": 4.179591836734694,
+          "midpoint": 4.133151927437642,
+          "frequency_hz": 699.8291015625,
+          "channel": "left",
+          "score": 0.0342778651326787
+        }
+      ],
+      "ablation": [
+        {
+          "start": 3.901,
+          "end": 4.737,
+          "frequency_hz": 699.8,
+          "channel": "right",
+          "score": 0.716,
+          "prominence_db": 43.2,
+          "channel_difference": 0.002,
+          "support_frames": 17
+        },
+        {
+          "start": 2.461,
+          "end": 3.622,
+          "frequency_hz": 1216.6,
+          "channel": "right",
+          "score": 0.715,
+          "prominence_db": 42.9,
+          "channel_difference": 0.002,
+          "support_frames": 24
+        },
+        {
+          "start": 4.04,
+          "end": 5.294,
+          "frequency_hz": 2034.9,
+          "channel": "left",
+          "score": 0.657,
+          "prominence_db": 30.6,
+          "channel_difference": 0.943,
+          "support_frames": 26
+        }
+      ],
+      "proposed_seconds": 0.06413040001643822,
+      "baseline_seconds": 0.010171000001719221,
+      "ablation_seconds": 0.0647898999741301,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15061,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 1.253877551020408,
+          "end": 1.3467573696145125,
+          "midpoint": 1.3003174603174603,
+          "frequency_hz": 484.4970703125,
+          "channel": "right",
+          "score": 0.03367778583774866
+        },
+        {
+          "start": 0.6501587301587302,
+          "end": 0.7430385487528344,
+          "midpoint": 0.6965986394557823,
+          "frequency_hz": 484.4970703125,
+          "channel": "right",
+          "score": 0.033449442993913
+        },
+        {
+          "start": 1.857596371882086,
+          "end": 1.9504761904761905,
+          "midpoint": 1.9040362811791383,
+          "frequency_hz": 484.4970703125,
+          "channel": "right",
+          "score": 0.033358220173127
+        }
+      ],
+      "ablation": [
+        {
+          "start": 0.325,
+          "end": 2.043,
+          "frequency_hz": 484.5,
+          "channel": "left",
+          "score": 0.694,
+          "prominence_db": 37.9,
+          "channel_difference": 0.003,
+          "support_frames": 36
+        },
+        {
+          "start": 3.437,
+          "end": 4.69,
+          "frequency_hz": 721.4,
+          "channel": "right",
+          "score": 0.686,
+          "prominence_db": 36.2,
+          "channel_difference": 0.003,
+          "support_frames": 26
+        }
+      ],
+      "proposed_seconds": 0.06311869999626651,
+      "baseline_seconds": 0.01015050002024509,
+      "ablation_seconds": 0.0651644000026863,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15062,
+      "truth": {
+        "start": 5.68036763219167,
+        "end": 6.226244188737771,
+        "frequency_hz": 2985.017792614651,
+        "channel": "left"
+      },
+      "proposed": [
+        {
+          "start": 5.712,
+          "end": 6.223,
+          "frequency_hz": 2982.3,
+          "channel": "left",
+          "score": 0.714,
+          "prominence_db": 29.3,
+          "channel_difference": 0.928,
+          "support_frames": 10
+        }
+      ],
+      "baseline": [
+        {
+          "start": 4.08671201814059,
+          "end": 4.179591836734694,
+          "midpoint": 4.133151927437642,
+          "frequency_hz": 1345.8251953125,
+          "channel": "right",
+          "score": 0.04277950957676459
+        },
+        {
+          "start": 6.501587301587302,
+          "end": 6.594467120181406,
+          "midpoint": 6.548027210884354,
+          "frequency_hz": 1550.390625,
+          "channel": "right",
+          "score": 0.03726395434383335
+        },
+        {
+          "start": 5.990748299319728,
+          "end": 6.0836281179138325,
+          "midpoint": 6.03718820861678,
+          "frequency_hz": 2982.3486328125,
+          "channel": "left",
+          "score": 0.007820086752436494
+        }
+      ],
+      "ablation": [
+        {
+          "start": 3.762,
+          "end": 4.505,
+          "frequency_hz": 1345.8,
+          "channel": "left",
+          "score": 0.713,
+          "prominence_db": 42.4,
+          "channel_difference": 0.002,
+          "support_frames": 15
+        },
+        {
+          "start": 5.48,
+          "end": 6.873,
+          "frequency_hz": 1550.4,
+          "channel": "left",
+          "score": 0.709,
+          "prominence_db": 41.5,
+          "channel_difference": 0.001,
+          "support_frames": 29
+        },
+        {
+          "start": 5.712,
+          "end": 6.223,
+          "frequency_hz": 2982.3,
+          "channel": "left",
+          "score": 0.599,
+          "prominence_db": 29.3,
+          "channel_difference": 0.928,
+          "support_frames": 10
+        }
+      ],
+      "proposed_seconds": 0.06479480001144111,
+      "baseline_seconds": 0.010911499994108453,
+      "ablation_seconds": 0.06531279999762774,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.078125
+    },
+    {
+      "seed": 15063,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 1.3931972789115645,
+          "end": 1.486077097505669,
+          "midpoint": 1.4396371882086167,
+          "frequency_hz": 1496.5576171875,
+          "channel": "left",
+          "score": 0.02863435585588475
+        },
+        {
+          "start": 2.2755555555555556,
+          "end": 2.36843537414966,
+          "midpoint": 2.3219954648526078,
+          "frequency_hz": 1496.5576171875,
+          "channel": "right",
+          "score": 0.028621553462923322
+        },
+        {
+          "start": 3.6687528344671203,
+          "end": 3.7616326530612247,
+          "midpoint": 3.7151927437641725,
+          "frequency_hz": 462.9638671875,
+          "channel": "right",
+          "score": 0.02490192260690621
+        }
+      ],
+      "ablation": [
+        {
+          "start": 1.3,
+          "end": 2.554,
+          "frequency_hz": 1496.6,
+          "channel": "right",
+          "score": 0.711,
+          "prominence_db": 41.8,
+          "channel_difference": 0.002,
+          "support_frames": 26
+        },
+        {
+          "start": 3.576,
+          "end": 4.18,
+          "frequency_hz": 463.0,
+          "channel": "right",
+          "score": 0.705,
+          "prominence_db": 40.4,
+          "channel_difference": 0.002,
+          "support_frames": 12
+        }
+      ],
+      "proposed_seconds": 0.06427469998016022,
+      "baseline_seconds": 0.010740400000941008,
+      "ablation_seconds": 0.06462089999695309,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15064,
+      "truth": {
+        "start": 1.2230646723268555,
+        "end": 2.7976616883675156,
+        "frequency_hz": 1041.4778477997647,
+        "channel": "right"
+      },
+      "proposed": [
+        {
+          "start": 1.254,
+          "end": 2.786,
+          "frequency_hz": 1044.4,
+          "channel": "right",
+          "score": 0.723,
+          "prominence_db": 25.4,
+          "channel_difference": 0.905,
+          "support_frames": 32
+        }
+      ],
+      "baseline": [
+        {
+          "start": 5.015510204081632,
+          "end": 5.108390022675737,
+          "midpoint": 5.061950113378685,
+          "frequency_hz": 3520.6787109375,
+          "channel": "left",
+          "score": 0.03511622985848786
+        },
+        {
+          "start": 5.340589569160998,
+          "end": 5.433469387755102,
+          "midpoint": 5.38702947845805,
+          "frequency_hz": 4468.1396484375,
+          "channel": "left",
+          "score": 0.024199600132038493
+        },
+        {
+          "start": 4.6439909297052155,
+          "end": 4.73687074829932,
+          "midpoint": 4.690430839002268,
+          "frequency_hz": 4468.1396484375,
+          "channel": "left",
+          "score": 0.024168927643797515
+        }
+      ],
+      "ablation": [
+        {
+          "start": 3.994,
+          "end": 5.712,
+          "frequency_hz": 4468.1,
+          "channel": "left",
+          "score": 0.711,
+          "prominence_db": 41.9,
+          "channel_difference": 0.001,
+          "support_frames": 36
+        },
+        {
+          "start": 4.876,
+          "end": 5.433,
+          "frequency_hz": 3520.7,
+          "channel": "right",
+          "score": 0.69,
+          "prominence_db": 43.1,
+          "channel_difference": 0.001,
+          "support_frames": 11
+        },
+        {
+          "start": 1.254,
+          "end": 2.786,
+          "frequency_hz": 1044.4,
+          "channel": "right",
+          "score": 0.625,
+          "prominence_db": 25.4,
+          "channel_difference": 0.905,
+          "support_frames": 32
+        }
+      ],
+      "proposed_seconds": 0.0633160000143107,
+      "baseline_seconds": 0.010951300006126985,
+      "ablation_seconds": 0.0648640000144951,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15065,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 5.340589569160998,
+          "end": 5.433469387755102,
+          "midpoint": 5.38702947845805,
+          "frequency_hz": 3219.2138671875,
+          "channel": "left",
+          "score": 0.04445169098858588
+        },
+        {
+          "start": 2.6006349206349206,
+          "end": 2.693514739229025,
+          "midpoint": 2.647074829931973,
+          "frequency_hz": 3154.6142578125,
+          "channel": "left",
+          "score": 0.03825940996480552
+        },
+        {
+          "start": 4.040272108843538,
+          "end": 4.133151927437642,
+          "midpoint": 4.08671201814059,
+          "frequency_hz": 1033.59375,
+          "channel": "left",
+          "score": 0.0006642698272796403
+        }
+      ],
+      "ablation": [
+        {
+          "start": 5.201,
+          "end": 5.805,
+          "frequency_hz": 3219.2,
+          "channel": "right",
+          "score": 0.714,
+          "prominence_db": 42.6,
+          "channel_difference": 0.002,
+          "support_frames": 12
+        },
+        {
+          "start": 2.508,
+          "end": 3.065,
+          "frequency_hz": 3154.6,
+          "channel": "left",
+          "score": 0.681,
+          "prominence_db": 40.7,
+          "channel_difference": 0.002,
+          "support_frames": 11
+        }
+      ],
+      "proposed_seconds": 0.06479570001829416,
+      "baseline_seconds": 0.010708599991630763,
+      "ablation_seconds": 0.06557239999528974,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15066,
+      "truth": {
+        "start": 1.246150597618498,
+        "end": 2.471630495098161,
+        "frequency_hz": 761.1635794249512,
+        "channel": "left"
+      },
+      "proposed": [
+        {
+          "start": 1.254,
+          "end": 2.461,
+          "frequency_hz": 764.4,
+          "channel": "left",
+          "score": 0.739,
+          "prominence_db": 27.8,
+          "channel_difference": 0.923,
+          "support_frames": 25
+        }
+      ],
+      "baseline": [
+        {
+          "start": 3.436553287981859,
+          "end": 3.5294331065759637,
+          "midpoint": 3.4829931972789114,
+          "frequency_hz": 3671.4111328125,
+          "channel": "right",
+          "score": 0.04269018278918735
+        },
+        {
+          "start": 1.7647165532879818,
+          "end": 1.8575963718820863,
+          "midpoint": 1.811156462585034,
+          "frequency_hz": 4048.2421875,
+          "channel": "left",
+          "score": 0.01369943552889834
+        },
+        {
+          "start": 1.857596371882086,
+          "end": 1.9504761904761905,
+          "midpoint": 1.9040362811791383,
+          "frequency_hz": 764.4287109375,
+          "channel": "left",
+          "score": 0.00870163834897573
+        }
+      ],
+      "ablation": [
+        {
+          "start": 2.833,
+          "end": 3.715,
+          "frequency_hz": 3671.4,
+          "channel": "right",
+          "score": 0.706,
+          "prominence_db": 40.7,
+          "channel_difference": 0.002,
+          "support_frames": 18
+        },
+        {
+          "start": 1.254,
+          "end": 2.461,
+          "frequency_hz": 764.4,
+          "channel": "left",
+          "score": 0.64,
+          "prominence_db": 27.7,
+          "channel_difference": 0.921,
+          "support_frames": 25
+        },
+        {
+          "start": 1.579,
+          "end": 2.043,
+          "frequency_hz": 4048.2,
+          "channel": "right",
+          "score": 0.587,
+          "prominence_db": 31.8,
+          "channel_difference": 0.004,
+          "support_frames": 9
+        }
+      ],
+      "proposed_seconds": 0.06442640000022948,
+      "baseline_seconds": 0.009973100008210167,
+      "ablation_seconds": 0.06629879999672994,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15067,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 1.4396371882086167,
+          "end": 1.5325170068027212,
+          "midpoint": 1.486077097505669,
+          "frequency_hz": 3725.244140625,
+          "channel": "left",
+          "score": 0.036788144514276165
+        },
+        {
+          "start": 0.9752380952380953,
+          "end": 1.0681179138321997,
+          "midpoint": 1.0216780045351475,
+          "frequency_hz": 1636.5234375,
+          "channel": "left",
+          "score": 0.010525552410278518
+        },
+        {
+          "start": 4.96907029478458,
+          "end": 5.061950113378685,
+          "midpoint": 5.015510204081632,
+          "frequency_hz": 893.6279296875,
+          "channel": "right",
+          "score": 0.000802393350511177
+        }
+      ],
+      "ablation": [
+        {
+          "start": 1.161,
+          "end": 1.904,
+          "frequency_hz": 3725.2,
+          "channel": "right",
+          "score": 0.701,
+          "prominence_db": 39.6,
+          "channel_difference": 0.001,
+          "support_frames": 15
+        },
+        {
+          "start": 0.743,
+          "end": 1.254,
+          "frequency_hz": 1636.5,
+          "channel": "right",
+          "score": 0.594,
+          "prominence_db": 28.6,
+          "channel_difference": 0.005,
+          "support_frames": 10
+        }
+      ],
+      "proposed_seconds": 0.06491410001763143,
+      "baseline_seconds": 0.010701899998821318,
+      "ablation_seconds": 0.06410679998225532,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15068,
+      "truth": {
+        "start": 1.4856586851656735,
+        "end": 2.0797470676386647,
+        "frequency_hz": 3223.7494939814446,
+        "channel": "left"
+      },
+      "proposed": [
+        {
+          "start": 1.533,
+          "end": 2.043,
+          "frequency_hz": 3219.2,
+          "channel": "left",
+          "score": 0.609,
+          "prominence_db": 17.5,
+          "channel_difference": 0.791,
+          "support_frames": 10
+        }
+      ],
+      "baseline": [
+        {
+          "start": 5.201269841269841,
+          "end": 5.294149659863946,
+          "midpoint": 5.2477097505668935,
+          "frequency_hz": 1658.056640625,
+          "channel": "right",
+          "score": 0.04754061708640104
+        },
+        {
+          "start": 4.551111111111111,
+          "end": 4.6439909297052155,
+          "midpoint": 4.597551020408163,
+          "frequency_hz": 2368.65234375,
+          "channel": "right",
+          "score": 0.03569738784971119
+        },
+        {
+          "start": 1.5789569160997732,
+          "end": 1.6718367346938776,
+          "midpoint": 1.6253968253968254,
+          "frequency_hz": 3219.2138671875,
+          "channel": "left",
+          "score": 0.0023842367192249874
+        }
+      ],
+      "ablation": [
+        {
+          "start": 4.644,
+          "end": 5.526,
+          "frequency_hz": 1658.1,
+          "channel": "left",
+          "score": 0.709,
+          "prominence_db": 41.4,
+          "channel_difference": 0.002,
+          "support_frames": 18
+        },
+        {
+          "start": 4.412,
+          "end": 5.062,
+          "frequency_hz": 2368.7,
+          "channel": "right",
+          "score": 0.697,
+          "prominence_db": 38.6,
+          "channel_difference": 0.002,
+          "support_frames": 13
+        },
+        {
+          "start": 1.533,
+          "end": 2.043,
+          "frequency_hz": 3219.2,
+          "channel": "left",
+          "score": 0.511,
+          "prominence_db": 17.5,
+          "channel_difference": 0.791,
+          "support_frames": 10
+        }
+      ],
+      "proposed_seconds": 0.06749260000651702,
+      "baseline_seconds": 0.011134400003356859,
+      "ablation_seconds": 0.06484599999384955,
+      "proposed_cpu_seconds": 0.078125,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15069,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 3.622312925170068,
+          "end": 3.7151927437641725,
+          "midpoint": 3.6687528344671203,
+          "frequency_hz": 4123.6083984375,
+          "channel": "right",
+          "score": 0.03726144397824765
+        },
+        {
+          "start": 1.1609977324263039,
+          "end": 1.2538775510204083,
+          "midpoint": 1.207437641723356,
+          "frequency_hz": 2551.6845703125,
+          "channel": "left",
+          "score": 0.009802844757259871
+        },
+        {
+          "start": 1.253877551020408,
+          "end": 1.3467573696145125,
+          "midpoint": 1.3003174603174603,
+          "frequency_hz": 3100.78125,
+          "channel": "right",
+          "score": 0.00021524434345387107
+        }
+      ],
+      "ablation": [
+        {
+          "start": 3.158,
+          "end": 3.947,
+          "frequency_hz": 4123.6,
+          "channel": "right",
+          "score": 0.737,
+          "prominence_db": 49.0,
+          "channel_difference": 0.001,
+          "support_frames": 16
+        },
+        {
+          "start": 0.65,
+          "end": 1.44,
+          "frequency_hz": 2551.7,
+          "channel": "right",
+          "score": 0.698,
+          "prominence_db": 38.7,
+          "channel_difference": 0.002,
+          "support_frames": 16
+        }
+      ],
+      "proposed_seconds": 0.06370259998948313,
+      "baseline_seconds": 0.01046620000852272,
+      "ablation_seconds": 0.06515439998474903,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.078125
+    },
+    {
+      "seed": 15070,
+      "truth": {
+        "start": 1.0100909786353065,
+        "end": 1.8017699299142989,
+        "frequency_hz": 2637.604969174928,
+        "channel": "left"
+      },
+      "proposed": [
+        {
+          "start": 1.022,
+          "end": 1.811,
+          "frequency_hz": 2637.8,
+          "channel": "left",
+          "score": 0.777,
+          "prominence_db": 34.0,
+          "channel_difference": 0.966,
+          "support_frames": 16
+        }
+      ],
+      "baseline": [
+        {
+          "start": 3.01859410430839,
+          "end": 3.1114739229024946,
+          "midpoint": 3.0650340136054424,
+          "frequency_hz": 1539.6240234375,
+          "channel": "right",
+          "score": 0.04519525175742879
+        },
+        {
+          "start": 2.9257142857142857,
+          "end": 3.01859410430839,
+          "midpoint": 2.972154195011338,
+          "frequency_hz": 2659.3505859375,
+          "channel": "left",
+          "score": 0.015844007572408173
+        },
+        {
+          "start": 2.3219954648526078,
+          "end": 2.414875283446712,
+          "midpoint": 2.36843537414966,
+          "frequency_hz": 2659.3505859375,
+          "channel": "left",
+          "score": 0.015805867791072698
+        }
+      ],
+      "ablation": [
+        {
+          "start": 2.554,
+          "end": 3.204,
+          "frequency_hz": 1539.6,
+          "channel": "left",
+          "score": 0.733,
+          "prominence_db": 47.7,
+          "channel_difference": 0.001,
+          "support_frames": 13
+        },
+        {
+          "start": 2.229,
+          "end": 3.297,
+          "frequency_hz": 2659.4,
+          "channel": "right",
+          "score": 0.698,
+          "prominence_db": 38.8,
+          "channel_difference": 0.002,
+          "support_frames": 22
+        },
+        {
+          "start": 1.022,
+          "end": 1.811,
+          "frequency_hz": 2637.8,
+          "channel": "left",
+          "score": 0.676,
+          "prominence_db": 34.0,
+          "channel_difference": 0.966,
+          "support_frames": 16
+        }
+      ],
+      "proposed_seconds": 0.06623120000585914,
+      "baseline_seconds": 0.01026169999386184,
+      "ablation_seconds": 0.06428680001408793,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15071,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 4.96907029478458,
+          "end": 5.061950113378685,
+          "midpoint": 5.015510204081632,
+          "frequency_hz": 4037.4755859375,
+          "channel": "left",
+          "score": 0.038565923627823906
+        },
+        {
+          "start": 5.61922902494331,
+          "end": 5.712108843537415,
+          "midpoint": 5.6656689342403626,
+          "frequency_hz": 4080.5419921875,
+          "channel": "right",
+          "score": 0.033030676802394875
+        },
+        {
+          "start": 1.9504761904761905,
+          "end": 2.043356009070295,
+          "midpoint": 1.9969160997732427,
+          "frequency_hz": 3746.77734375,
+          "channel": "right",
+          "score": 0.0007781286684786779
+        }
+      ],
+      "ablation": [
+        {
+          "start": 4.69,
+          "end": 6.037,
+          "frequency_hz": 4037.5,
+          "channel": "right",
+          "score": 0.697,
+          "prominence_db": 38.4,
+          "channel_difference": 0.002,
+          "support_frames": 28
+        }
+      ],
+      "proposed_seconds": 0.06498319999082014,
+      "baseline_seconds": 0.01016970002092421,
+      "ablation_seconds": 0.06533739998121746,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15072,
+      "truth": {
+        "start": 3.2782210537927106,
+        "end": 4.029812776387612,
+        "frequency_hz": 4154.764640650006,
+        "channel": "right"
+      },
+      "proposed": [
+        {
+          "start": 3.297,
+          "end": 3.994,
+          "frequency_hz": 4155.9,
+          "channel": "right",
+          "score": 0.71,
+          "prominence_db": 24.4,
+          "channel_difference": 0.879,
+          "support_frames": 14
+        }
+      ],
+      "baseline": [
+        {
+          "start": 5.6656689342403626,
+          "end": 5.758548752834467,
+          "midpoint": 5.712108843537415,
+          "frequency_hz": 4392.7734375,
+          "channel": "left",
+          "score": 0.04148426799151651
+        },
+        {
+          "start": 4.504671201814059,
+          "end": 4.597551020408163,
+          "midpoint": 4.551111111111111,
+          "frequency_hz": 4392.7734375,
+          "channel": "right",
+          "score": 0.04140289815338842
+        },
+        {
+          "start": 3.622312925170068,
+          "end": 3.7151927437641725,
+          "midpoint": 3.6687528344671203,
+          "frequency_hz": 3800.6103515625,
+          "channel": "right",
+          "score": 0.018724227044568144
+        }
+      ],
+      "ablation": [
+        {
+          "start": 4.18,
+          "end": 5.851,
+          "frequency_hz": 4392.8,
+          "channel": "right",
+          "score": 0.702,
+          "prominence_db": 39.8,
+          "channel_difference": 0.002,
+          "support_frames": 35
+        },
+        {
+          "start": 2.786,
+          "end": 4.133,
+          "frequency_hz": 3800.6,
+          "channel": "left",
+          "score": 0.673,
+          "prominence_db": 33.5,
+          "channel_difference": 0.003,
+          "support_frames": 28
+        },
+        {
+          "start": 3.297,
+          "end": 3.994,
+          "frequency_hz": 4155.9,
+          "channel": "right",
+          "score": 0.618,
+          "prominence_db": 24.4,
+          "channel_difference": 0.879,
+          "support_frames": 14
+        }
+      ],
+      "proposed_seconds": 0.06438870000420138,
+      "baseline_seconds": 0.01108090000343509,
+      "ablation_seconds": 0.06494489999022335,
+      "proposed_cpu_seconds": 0.078125,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15073,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 5.061950113378685,
+          "end": 5.154829931972789,
+          "midpoint": 5.108390022675737,
+          "frequency_hz": 1281.2255859375,
+          "channel": "left",
+          "score": 0.031615553951776745
+        },
+        {
+          "start": 4.458231292517007,
+          "end": 4.551111111111111,
+          "midpoint": 4.504671201814059,
+          "frequency_hz": 1281.2255859375,
+          "channel": "left",
+          "score": 0.03159056098028272
+        },
+        {
+          "start": 2.739954648526077,
+          "end": 2.8328344671201813,
+          "midpoint": 2.786394557823129,
+          "frequency_hz": 839.794921875,
+          "channel": "right",
+          "score": 0.015893468157619762
+        }
+      ],
+      "ablation": [
+        {
+          "start": 4.087,
+          "end": 5.248,
+          "frequency_hz": 1281.2,
+          "channel": "left",
+          "score": 0.691,
+          "prominence_db": 37.3,
+          "channel_difference": 0.002,
+          "support_frames": 24
+        },
+        {
+          "start": 1.347,
+          "end": 2.972,
+          "frequency_hz": 839.8,
+          "channel": "left",
+          "score": 0.661,
+          "prominence_db": 31.2,
+          "channel_difference": 0.004,
+          "support_frames": 34
+        }
+      ],
+      "proposed_seconds": 0.06418899999698624,
+      "baseline_seconds": 0.010842200019396842,
+      "ablation_seconds": 0.06506569997873157,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.078125
+    },
+    {
+      "seed": 15074,
+      "truth": {
+        "start": 1.2742145398240259,
+        "end": 2.5132471024442093,
+        "frequency_hz": 4307.924907216511,
+        "channel": "left"
+      },
+      "proposed": [
+        {
+          "start": 1.3,
+          "end": 2.508,
+          "frequency_hz": 4306.6,
+          "channel": "left",
+          "score": 0.759,
+          "prominence_db": 30.5,
+          "channel_difference": 0.948,
+          "support_frames": 25
+        }
+      ],
+      "baseline": [
+        {
+          "start": 4.551111111111111,
+          "end": 4.6439909297052155,
+          "midpoint": 4.597551020408163,
+          "frequency_hz": 2476.318359375,
+          "channel": "left",
+          "score": 0.03827336348378306
+        },
+        {
+          "start": 1.9040362811791383,
+          "end": 1.9969160997732427,
+          "midpoint": 1.9504761904761905,
+          "frequency_hz": 2594.7509765625,
+          "channel": "right",
+          "score": 0.025676207430860905
+        },
+        {
+          "start": 2.786394557823129,
+          "end": 2.8792743764172335,
+          "midpoint": 2.8328344671201813,
+          "frequency_hz": 2594.7509765625,
+          "channel": "right",
+          "score": 0.02567232486870867
+        }
+      ],
+      "ablation": [
+        {
+          "start": 1.625,
+          "end": 3.065,
+          "frequency_hz": 2594.8,
+          "channel": "right",
+          "score": 0.696,
+          "prominence_db": 38.2,
+          "channel_difference": 0.002,
+          "support_frames": 30
+        },
+        {
+          "start": 1.3,
+          "end": 2.508,
+          "frequency_hz": 4306.6,
+          "channel": "left",
+          "score": 0.657,
+          "prominence_db": 30.5,
+          "channel_difference": 0.948,
+          "support_frames": 25
+        },
+        {
+          "start": 4.319,
+          "end": 4.83,
+          "frequency_hz": 2476.3,
+          "channel": "left",
+          "score": 0.656,
+          "prominence_db": 41.0,
+          "channel_difference": 0.002,
+          "support_frames": 10
+        }
+      ],
+      "proposed_seconds": 0.06444280000869185,
+      "baseline_seconds": 0.010294399980921298,
+      "ablation_seconds": 0.06735300002037548,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15075,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 3.065034013605442,
+          "end": 3.1579138321995464,
+          "midpoint": 3.111473922902494,
+          "frequency_hz": 635.2294921875,
+          "channel": "right",
+          "score": 0.04013400935627192
+        },
+        {
+          "start": 3.4829931972789114,
+          "end": 3.575873015873016,
+          "midpoint": 3.5294331065759637,
+          "frequency_hz": 4134.375,
+          "channel": "left",
+          "score": 0.013667565170916933
+        },
+        {
+          "start": 5.2477097505668935,
+          "end": 5.340589569160998,
+          "midpoint": 5.294149659863946,
+          "frequency_hz": 1571.923828125,
+          "channel": "right",
+          "score": 0.0003780047335426753
+        }
+      ],
+      "ablation": [
+        {
+          "start": 2.74,
+          "end": 3.344,
+          "frequency_hz": 635.2,
+          "channel": "right",
+          "score": 0.726,
+          "prominence_db": 45.8,
+          "channel_difference": 0.001,
+          "support_frames": 12
+        },
+        {
+          "start": 3.065,
+          "end": 3.669,
+          "frequency_hz": 4134.4,
+          "channel": "right",
+          "score": 0.694,
+          "prominence_db": 38.0,
+          "channel_difference": 0.002,
+          "support_frames": 12
+        }
+      ],
+      "proposed_seconds": 0.06460769998375326,
+      "baseline_seconds": 0.010820700001204386,
+      "ablation_seconds": 0.06487709999782965,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15076,
+      "truth": {
+        "start": 3.8158211741223713,
+        "end": 5.051724887763342,
+        "frequency_hz": 1520.0371459183511,
+        "channel": "right"
+      },
+      "proposed": [
+        {
+          "start": 3.808,
+          "end": 5.016,
+          "frequency_hz": 1518.1,
+          "channel": "right",
+          "score": 0.747,
+          "prominence_db": 28.6,
+          "channel_difference": 0.936,
+          "support_frames": 25
+        }
+      ],
+      "baseline": [
+        {
+          "start": 5.38702947845805,
+          "end": 5.479909297052155,
+          "midpoint": 5.433469387755102,
+          "frequency_hz": 3359.1796875,
+          "channel": "right",
+          "score": 0.04429161089428505
+        },
+        {
+          "start": 4.73687074829932,
+          "end": 4.829750566893424,
+          "midpoint": 4.783310657596372,
+          "frequency_hz": 3359.1796875,
+          "channel": "right",
+          "score": 0.04424807853567328
+        },
+        {
+          "start": 4.226031746031746,
+          "end": 4.31891156462585,
+          "midpoint": 4.272471655328798,
+          "frequency_hz": 3359.1796875,
+          "channel": "left",
+          "score": 0.044205278245340214
+        }
+      ],
+      "ablation": [
+        {
+          "start": 4.04,
+          "end": 5.712,
+          "frequency_hz": 3359.2,
+          "channel": "left",
+          "score": 0.717,
+          "prominence_db": 43.5,
+          "channel_difference": 0.001,
+          "support_frames": 35
+        },
+        {
+          "start": 2.601,
+          "end": 3.158,
+          "frequency_hz": 3262.3,
+          "channel": "left",
+          "score": 0.654,
+          "prominence_db": 34.8,
+          "channel_difference": 0.003,
+          "support_frames": 11
+        },
+        {
+          "start": 3.808,
+          "end": 5.016,
+          "frequency_hz": 1518.1,
+          "channel": "right",
+          "score": 0.646,
+          "prominence_db": 28.6,
+          "channel_difference": 0.936,
+          "support_frames": 25
+        }
+      ],
+      "proposed_seconds": 0.0660238999989815,
+      "baseline_seconds": 0.01061420000041835,
+      "ablation_seconds": 0.06605049999780022,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.078125
+    },
+    {
+      "seed": 15077,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 4.597551020408163,
+          "end": 4.690430839002268,
+          "midpoint": 4.6439909297052155,
+          "frequency_hz": 3423.779296875,
+          "channel": "left",
+          "score": 0.03350099796626623
+        },
+        {
+          "start": 3.900952380952381,
+          "end": 3.9938321995464854,
+          "midpoint": 3.947392290249433,
+          "frequency_hz": 3423.779296875,
+          "channel": "left",
+          "score": 0.03334611928481328
+        },
+        {
+          "start": 4.133151927437642,
+          "end": 4.2260317460317465,
+          "midpoint": 4.179591836734694,
+          "frequency_hz": 1787.255859375,
+          "channel": "left",
+          "score": 0.020153814823491226
+        }
+      ],
+      "ablation": [
+        {
+          "start": 3.762,
+          "end": 5.016,
+          "frequency_hz": 3423.8,
+          "channel": "left",
+          "score": 0.729,
+          "prominence_db": 46.7,
+          "channel_difference": 0.001,
+          "support_frames": 26
+        },
+        {
+          "start": 3.901,
+          "end": 5.016,
+          "frequency_hz": 1787.3,
+          "channel": "right",
+          "score": 0.707,
+          "prominence_db": 41.0,
+          "channel_difference": 0.002,
+          "support_frames": 23
+        }
+      ],
+      "proposed_seconds": 0.06479440000839531,
+      "baseline_seconds": 0.010595200001262128,
+      "ablation_seconds": 0.0658941000001505,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.015625,
+      "ablation_cpu_seconds": 0.0625
+    },
+    {
+      "seed": 15078,
+      "truth": {
+        "start": 4.480928142504103,
+        "end": 5.196978565783072,
+        "frequency_hz": 4203.555470335733,
+        "channel": "right"
+      },
+      "proposed": [
+        {
+          "start": 4.505,
+          "end": 5.201,
+          "frequency_hz": 4199.0,
+          "channel": "right",
+          "score": 0.759,
+          "prominence_db": 30.6,
+          "channel_difference": 0.949,
+          "support_frames": 14
+        }
+      ],
+      "baseline": [
+        {
+          "start": 2.5541950113378684,
+          "end": 2.647074829931973,
+          "midpoint": 2.6006349206349206,
+          "frequency_hz": 3520.6787109375,
+          "channel": "left",
+          "score": 0.039412129396233876
+        },
+        {
+          "start": 3.1579138321995464,
+          "end": 3.250793650793651,
+          "midpoint": 3.2043537414965986,
+          "frequency_hz": 3520.6787109375,
+          "channel": "left",
+          "score": 0.03939976189201547
+        },
+        {
+          "start": 5.944308390022676,
+          "end": 6.03718820861678,
+          "midpoint": 5.990748299319728,
+          "frequency_hz": 2971.58203125,
+          "channel": "right",
+          "score": 0.01917460724006412
+        }
+      ],
+      "ablation": [
+        {
+          "start": 2.461,
+          "end": 3.39,
+          "frequency_hz": 3520.7,
+          "channel": "left",
+          "score": 0.719,
+          "prominence_db": 44.0,
+          "channel_difference": 0.001,
+          "support_frames": 19
+        },
+        {
+          "start": 5.573,
+          "end": 6.13,
+          "frequency_hz": 2971.6,
+          "channel": "right",
+          "score": 0.664,
+          "prominence_db": 37.0,
+          "channel_difference": 0.002,
+          "support_frames": 11
+        },
+        {
+          "start": 4.505,
+          "end": 5.201,
+          "frequency_hz": 4199.0,
+          "channel": "right",
+          "score": 0.657,
+          "prominence_db": 30.6,
+          "channel_difference": 0.949,
+          "support_frames": 14
+        }
+      ],
+      "proposed_seconds": 0.0668526999943424,
+      "baseline_seconds": 0.010608500015223399,
+      "ablation_seconds": 0.06607560001430102,
+      "proposed_cpu_seconds": 0.078125,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.078125
+    },
+    {
+      "seed": 15079,
+      "truth": null,
+      "proposed": [],
+      "baseline": [
+        {
+          "start": 2.4148752834467118,
+          "end": 2.507755102040816,
+          "midpoint": 2.461315192743764,
+          "frequency_hz": 409.130859375,
+          "channel": "left",
+          "score": 0.017675348851506564
+        },
+        {
+          "start": 4.365351473922902,
+          "end": 4.458231292517007,
+          "midpoint": 4.4117913832199545,
+          "frequency_hz": 3402.24609375,
+          "channel": "right",
+          "score": 0.01696898877880513
+        },
+        {
+          "start": 4.876190476190476,
+          "end": 4.96907029478458,
+          "midpoint": 4.922630385487528,
+          "frequency_hz": 3402.24609375,
+          "channel": "left",
+          "score": 0.01696409325654493
+        }
+      ],
+      "ablation": [
+        {
+          "start": 1.904,
+          "end": 2.601,
+          "frequency_hz": 409.1,
+          "channel": "left",
+          "score": 0.687,
+          "prominence_db": 36.4,
+          "channel_difference": 0.002,
+          "support_frames": 14
+        },
+        {
+          "start": 4.319,
+          "end": 5.294,
+          "frequency_hz": 3402.2,
+          "channel": "right",
+          "score": 0.685,
+          "prominence_db": 35.9,
+          "channel_difference": 0.003,
+          "support_frames": 20
+        }
+      ],
+      "proposed_seconds": 0.06394110000110231,
+      "baseline_seconds": 0.010027299984358251,
+      "ablation_seconds": 0.06443910000962205,
+      "proposed_cpu_seconds": 0.0625,
+      "baseline_cpu_seconds": 0.0,
+      "ablation_cpu_seconds": 0.0625
+    }
+  ],
+  "unilateral_interference_stress": {
+    "cases": 20,
+    "alarms": 20,
+    "alarm_rate": 1.0,
+    "note": "one-sided tones are unrelated interference in this scenario",
+    "case_details": [
+      {
+        "seed": 9000,
+        "interference": {
+          "start": 1.8597275699534688,
+          "end": 2.706984706127048,
+          "frequency_hz": 3630.0507977291736,
+          "channel": "left"
+        },
+        "candidates": [
+          {
+            "start": 1.858,
+            "end": 2.694,
+            "frequency_hz": 3628.3,
+            "channel": "left",
+            "score": 0.754,
+            "prominence_db": 29.8,
+            "channel_difference": 0.943,
+            "support_frames": 17
+          }
+        ]
+      },
+      {
+        "seed": 9002,
+        "interference": {
+          "start": 1.168869703589853,
+          "end": 2.6345471809851624,
+          "frequency_hz": 3645.2328657268904,
+          "channel": "left"
+        },
+        "candidates": [
+          {
+            "start": 1.161,
+            "end": 2.601,
+            "frequency_hz": 3649.9,
+            "channel": "left",
+            "score": 0.735,
+            "prominence_db": 27.4,
+            "channel_difference": 0.914,
+            "support_frames": 30
+          }
+        ]
+      },
+      {
+        "seed": 9004,
+        "interference": {
+          "start": 2.742360114122898,
+          "end": 3.563076703705359,
+          "frequency_hz": 591.9838073430757,
+          "channel": "right"
+        },
+        "candidates": [
+          {
+            "start": 2.786,
+            "end": 3.529,
+            "frequency_hz": 592.2,
+            "channel": "right",
+            "score": 0.701,
+            "prominence_db": 22.7,
+            "channel_difference": 0.879,
+            "support_frames": 15
+          }
+        ]
+      },
+      {
+        "seed": 9006,
+        "interference": {
+          "start": 1.9682093867883448,
+          "end": 3.487438030881268,
+          "frequency_hz": 4313.729158157083,
+          "channel": "right"
+        },
+        "candidates": [
+          {
+            "start": 1.997,
+            "end": 3.483,
+            "frequency_hz": 4317.4,
+            "channel": "right",
+            "score": 0.72,
+            "prominence_db": 24.5,
+            "channel_difference": 0.908,
+            "support_frames": 31
+          }
+        ]
+      },
+      {
+        "seed": 9008,
+        "interference": {
+          "start": 5.255938499049204,
+          "end": 6.134411671163838,
+          "frequency_hz": 2869.0986802762513,
+          "channel": "left"
+        },
+        "candidates": [
+          {
+            "start": 5.294,
+            "end": 6.084,
+            "frequency_hz": 2874.7,
+            "channel": "left",
+            "score": 0.7,
+            "prominence_db": 22.6,
+            "channel_difference": 0.874,
+            "support_frames": 16
+          }
+        ]
+      },
+      {
+        "seed": 9010,
+        "interference": {
+          "start": 3.498798201845923,
+          "end": 4.116930878632967,
+          "frequency_hz": 3558.275172112371,
+          "channel": "right"
+        },
+        "candidates": [
+          {
+            "start": 3.529,
+            "end": 4.087,
+            "frequency_hz": 3553.0,
+            "channel": "right",
+            "score": 0.72,
+            "prominence_db": 26.9,
+            "channel_difference": 0.927,
+            "support_frames": 11
+          }
+        ]
+      },
+      {
+        "seed": 9012,
+        "interference": {
+          "start": 1.4769665877327087,
+          "end": 2.4925595811656915,
+          "frequency_hz": 1086.6300563731902,
+          "channel": "right"
+        },
+        "candidates": [
+          {
+            "start": 1.486,
+            "end": 2.461,
+            "frequency_hz": 1087.4,
+            "channel": "right",
+            "score": 0.741,
+            "prominence_db": 26.8,
+            "channel_difference": 0.939,
+            "support_frames": 20
+          }
+        ]
+      },
+      {
+        "seed": 9014,
+        "interference": {
+          "start": 1.4974294274059563,
+          "end": 2.9968386904605615,
+          "frequency_hz": 2943.8620668242284,
+          "channel": "right"
+        },
+        "candidates": [
+          {
+            "start": 1.533,
+            "end": 2.972,
+            "frequency_hz": 2939.3,
+            "channel": "right",
+            "score": 0.684,
+            "prominence_db": 20.7,
+            "channel_difference": 0.858,
+            "support_frames": 30
+          }
+        ]
+      },
+      {
+        "seed": 9016,
+        "interference": {
+          "start": 1.1495559204474093,
+          "end": 2.1726637572546954,
+          "frequency_hz": 2801.8796950009632,
+          "channel": "left"
+        },
+        "candidates": [
+          {
+            "start": 1.161,
+            "end": 2.136,
+            "frequency_hz": 2799.3,
+            "channel": "left",
+            "score": 0.737,
+            "prominence_db": 26.9,
+            "channel_difference": 0.926,
+            "support_frames": 20
+          }
+        ]
+      },
+      {
+        "seed": 9018,
+        "interference": {
+          "start": 5.1479261157507885,
+          "end": 6.705206471273506,
+          "frequency_hz": 1995.231630891309,
+          "channel": "left"
+        },
+        "candidates": [
+          {
+            "start": 5.201,
+            "end": 6.641,
+            "frequency_hz": 1991.8,
+            "channel": "left",
+            "score": 0.689,
+            "prominence_db": 21.3,
+            "channel_difference": 0.865,
+            "support_frames": 30
+          }
+        ]
+      },
+      {
+        "seed": 9020,
+        "interference": {
+          "start": 4.530098702141276,
+          "end": 5.742131472221418,
+          "frequency_hz": 2920.832803736096,
+          "channel": "left"
+        },
+        "candidates": [
+          {
+            "start": 4.551,
+            "end": 5.712,
+            "frequency_hz": 2917.7,
+            "channel": "left",
+            "score": 0.751,
+            "prominence_db": 29.0,
+            "channel_difference": 0.943,
+            "support_frames": 24
+          }
+        ]
+      },
+      {
+        "seed": 9022,
+        "interference": {
+          "start": 5.36913877251057,
+          "end": 6.6208825015526624,
+          "frequency_hz": 1200.2082806128944,
+          "channel": "left"
+        },
+        "candidates": [
+          {
+            "start": 5.387,
+            "end": 6.594,
+            "frequency_hz": 1195.1,
+            "channel": "left",
+            "score": 0.724,
+            "prominence_db": 25.3,
+            "channel_difference": 0.909,
+            "support_frames": 25
+          }
+        ]
+      },
+      {
+        "seed": 9024,
+        "interference": {
+          "start": 0.8393267086693357,
+          "end": 2.329048874035288,
+          "frequency_hz": 3307.87787605521,
+          "channel": "left"
+        },
+        "candidates": [
+          {
+            "start": 0.882,
+            "end": 2.322,
+            "frequency_hz": 3305.3,
+            "channel": "left",
+            "score": 0.703,
+            "prominence_db": 22.9,
+            "channel_difference": 0.881,
+            "support_frames": 30
+          }
+        ]
+      },
+      {
+        "seed": 9026,
+        "interference": {
+          "start": 1.8538418823440437,
+          "end": 3.3479967554480012,
+          "frequency_hz": 1179.4125834392473,
+          "channel": "right"
+        },
+        "candidates": [
+          {
+            "start": 1.904,
+            "end": 3.344,
+            "frequency_hz": 1184.3,
+            "channel": "right",
+            "score": 0.712,
+            "prominence_db": 24.5,
+            "channel_difference": 0.883,
+            "support_frames": 30
+          }
+        ]
+      },
+      {
+        "seed": 9028,
+        "interference": {
+          "start": 2.031265587855016,
+          "end": 2.7919024892544684,
+          "frequency_hz": 2998.8386647492766,
+          "channel": "right"
+        },
+        "candidates": [
+          {
+            "start": 2.043,
+            "end": 2.786,
+            "frequency_hz": 3003.9,
+            "channel": "right",
+            "score": 0.726,
+            "prominence_db": 25.9,
+            "channel_difference": 0.908,
+            "support_frames": 15
+          }
+        ]
+      },
+      {
+        "seed": 9030,
+        "interference": {
+          "start": 2.199213923948472,
+          "end": 3.0817767294354996,
+          "frequency_hz": 2824.276284335771,
+          "channel": "left"
+        },
+        "candidates": [
+          {
+            "start": 2.229,
+            "end": 3.065,
+            "frequency_hz": 2820.8,
+            "channel": "left",
+            "score": 0.738,
+            "prominence_db": 27.2,
+            "channel_difference": 0.927,
+            "support_frames": 17
+          }
+        ]
+      },
+      {
+        "seed": 9032,
+        "interference": {
+          "start": 3.64569496060831,
+          "end": 4.22184908444912,
+          "frequency_hz": 3886.5900144647685,
+          "channel": "left"
+        },
+        "candidates": [
+          {
+            "start": 3.669,
+            "end": 4.18,
+            "frequency_hz": 3886.7,
+            "channel": "left",
+            "score": 0.676,
+            "prominence_db": 23.9,
+            "channel_difference": 0.886,
+            "support_frames": 10
+          }
+        ]
+      },
+      {
+        "seed": 9034,
+        "interference": {
+          "start": 0.9033375812378506,
+          "end": 1.7498163989530184,
+          "frequency_hz": 2013.6137911885432,
+          "channel": "left"
+        },
+        "candidates": [
+          {
+            "start": 0.929,
+            "end": 1.718,
+            "frequency_hz": 2013.4,
+            "channel": "left",
+            "score": 0.699,
+            "prominence_db": 22.9,
+            "channel_difference": 0.868,
+            "support_frames": 16
+          }
+        ]
+      },
+      {
+        "seed": 9036,
+        "interference": {
+          "start": 3.241348859096998,
+          "end": 4.18157372839754,
+          "frequency_hz": 772.5687394284456,
+          "channel": "right"
+        },
+        "candidates": [
+          {
+            "start": 3.251,
+            "end": 4.18,
+            "frequency_hz": 775.2,
+            "channel": "right",
+            "score": 0.748,
+            "prominence_db": 28.6,
+            "channel_difference": 0.938,
+            "support_frames": 19
+          }
+        ]
+      },
+      {
+        "seed": 9038,
+        "interference": {
+          "start": 3.864236017808979,
+          "end": 5.248647526078027,
+          "frequency_hz": 556.5239974010663,
+          "channel": "left"
+        },
+        "candidates": [
+          {
+            "start": 3.855,
+            "end": 5.248,
+            "frequency_hz": 559.9,
+            "channel": "left",
+            "score": 0.786,
+            "prominence_db": 36.4,
+            "channel_difference": 0.97,
+            "support_frames": 29
+          }
+        ]
+      }
+    ]
+  }
+}

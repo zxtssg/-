@@ -146,3 +146,7 @@ ECS `other-clue` namespace 已运行前端、API、Worker、MySQL 与 Prometheus
 
 已新增 `/operations` 管理员只读页面、Pod 级业务指标、Prometheus/Adapter 配置及隔离性能脚本；ECS Prometheus 与 CPU HPA 已实测，业务 RPS Adapter/HPA 仍未打通。`OPERATIONS_TOKEN` 不配置时监控 API 禁用；配置后通过管理员令牌访问，普通游戏不需要该令牌。请仅在 TLS 和授权访问控制下对外使用。Kubernetes 配置静态验证、部署条件、镜像和 Secret 说明见 `DEPLOYMENT.md`；测量数据及未运行实验见 `EXPERIMENTS.md`。 本阶段验收矩阵与剩余条件见 `PHASE3_FINAL_REPORT.md`。
 
+
+### 双声道可疑片段自动定位
+
+声学实验室新增完整录音自动定位：按局部频谱突出、声道差异和持续性提供最多三个可解释候选；选择候选后可继续提交详细分析。合成对照、误报边界及复现步骤见 `STEREO_LOCATOR.md`。本次仅本机验证，云端镜像尚未更新。

@@ -19,3 +19,6 @@ load-tests/__pycache__/
 snapshot.sql
 *.py[cod]
 
+
+# Local research audio datasets are large; keep source and provenance separate.
+/experiments/datasets/

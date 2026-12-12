@@ -41,7 +41,7 @@ def analyse(raw: bytes, start: float, end: float, method: str):
 
 def run_once():
     # Import only inside worker entrypoint; the API never executes this calculation.
-    from main import engine, AnalysisTask, sound
+    from main import engine, AnalysisTask, sample_sound
     now=stamp(); lease=(datetime.now(timezone.utc)+timedelta(seconds=LEASE_SECONDS)).isoformat()
     with Session(engine) as db:
         # Conditional update is the claim: competing workers cannot both win it.
@@ -60,10 +60,39 @@ def run_once():
     started=time.perf_counter()
     try:
         if params.get('version') != VERSION: raise ValueError('分析算法版本不匹配，请重新提交任务')
-        raw=sound()
+        sample=params.get('sample','case')
+        raw=sample_sound(sample)
         if params.get('content_sha256') and hashlib.sha256(raw).hexdigest()!=params['content_sha256']:
             raise ValueError('录音内容版本不匹配，请重新提交任务')
         result,audio=analyse(raw,params['start'],params['end'],params['method'])
+        if params['method']=='auto':
+            from stereo_locator import VERSION as LOCATOR_VERSION, locate
+            if params.get('locator_version')!=LOCATOR_VERSION: raise ValueError('定位算法版本不匹配，请重新提交任务')
+            result['locator']=locate(raw)
+        elif params['method']=='auto_fusion':
+            from stereo_locator_v2_fusion import VERSION as LOCATOR_VERSION, locate
+            if params.get('locator_version')!=LOCATOR_VERSION: raise ValueError('定位算法版本不匹配，请重新提交任务')
+            result['locator']=locate(raw)
+        elif params['method']=='auto_snr_model':
+            from stereo_locator_snr_model import VERSION as LOCATOR_VERSION, locate
+            if params.get('locator_version')!=LOCATOR_VERSION: raise ValueError('定位算法版本不匹配，请重新提交任务')
+            result['locator']=locate(raw)
+        elif params['method']=='auto_weak90':
+            from weak90_runtime.entry import VERSION as LOCATOR_VERSION, locate
+            if params.get('locator_version')!=LOCATOR_VERSION: raise ValueError('定位算法版本不匹配，请重新提交任务')
+            result['locator']=locate(raw)
+        elif params['method'] in ('auto_track_group','auto_track_35','auto_track_pair'):
+            from stereo_track_runtime import VERSION as TRACK_VERSION, PAIR_VERSION, locate
+            expected=PAIR_VERSION if params['method']=='auto_track_pair' else TRACK_VERSION+('-35' if params['method']=='auto_track_35' else '-150')
+            if params.get('locator_version')!=expected: raise ValueError('定位算法版本不匹配，请重新提交任务')
+            result['locator']=locate(raw,params['method'])
+        if sample!='case' and params['method'].startswith('auto'):
+            # These maps are display-only; candidate inference above receives only raw audio.
+            result['channel_heatmaps']={ch:analyse(raw,params['start'],params['end'],ch)[0]['heatmap'] for ch in ('left','right')}
+        if sample=='demo_signal' and result.get('locator'):
+            # Compare with known injected truth only after inference has completed.
+            from demo_case import assess
+            result['demo_assessment']=assess(result['locator'])
         error=None
     except Exception as exc:
         result=audio=None;error=str(exc)[:500]

@@ -20,3 +20,42 @@
 .lab .instrument-head:not(:first-child){margin-top:18px}
 
 .board-spectrum{height:40px;display:flex;align-items:end;gap:2px;border-bottom:1px solid #6c9695;margin:12px 0}.board-spectrum i{flex:1;background:#6c9695;min-height:1px}
+
+/* Lab layout: candidate cards are vertical, not the flex task-list row. */
+.lab .candidate-card{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;min-width:0;margin:14px 0;padding:12px;border:1px solid #3b4845;background:#151c1d}
+.lab .candidate-card .btn{width:100%;min-width:0;min-height:42px;height:auto;margin:0;padding:10px 12px;white-space:normal;overflow-wrap:anywhere;line-height:1.55;text-align:left;justify-content:flex-start}
+.lab .candidate-detail{display:block;width:100%;min-width:0;color:#aab8b4;font-size:12px;line-height:1.75;overflow-wrap:anywhere;word-break:normal}
+.lab .lab-task>span{min-width:0;overflow-wrap:anywhere}.lab .lab-task>i{flex:0 0 auto;white-space:nowrap;margin-left:8px}
+.lab .lab-controls .experiment-note{border-left:2px solid #c5a46d;padding:8px 10px;background:#25251f;color:#c8bc9e}
+.lab .instrument,.lab .lab-comparison,.lab .lab-controls{min-width:0}.lab .instrument audio{min-width:0}.lab .instrument-head{flex-wrap:wrap}.lab .lab-head nav{flex-wrap:wrap}
+@media(max-width:1050px){.lab .lab-controls{display:block}.lab .candidate-card{max-width:620px}.lab .lab-controls .btn.full{max-width:620px}}
+@media(max-width:650px){.lab .lab-head nav{gap:12px}.lab .instrument{padding:12px}.lab .lab-task{gap:8px}.lab .lab-controls{padding:18px}.lab .candidate-card{padding:10px}}
+
+/* Compact experimental locator controls. */
+.lab .locator-options{margin-top:12px;border:1px solid #414a48;padding:10px 12px}.lab .locator-options summary{cursor:pointer;color:#c8c6bd;font-size:13px}.lab .locator-hint{font-size:12px;margin:10px 0}.lab .candidate-card .btn{overflow-wrap:normal;word-break:normal}.lab .candidate-detail{overflow-wrap:normal;word-break:normal}
+
+/* Concise, evidence-first demonstration controls. */
+.demo-lab .source-list{display:grid;gap:8px}
+.demo-lab .source-item{width:100%;display:flex;flex-direction:column;gap:5px;padding:12px;text-align:left;border:1px solid #394642;background:#141b1c;color:#e0e4db;cursor:pointer}
+.demo-lab .source-item.active{border-color:#c5a46d;background:#2c2a21}
+.demo-lab .source-item small{font-size:11px;color:#a2ada6;line-height:1.4}
+.demo-lab .source-credit{display:inline-block;margin-top:11px;color:#a9b9ad;font-size:11px;text-decoration:underline;text-underline-offset:3px}
+.demo-lab .demo-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 18px;border:1px solid #5b5746;background:linear-gradient(110deg,#2a2921,#1b2825)}
+.demo-lab .demo-banner>div{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.demo-lab .demo-banner strong{font-size:14px;color:#f1e5cf;font-weight:600}
+.demo-lab .demo-banner small{font-size:12px;color:#b9c6b9;font-family:monospace}
+.demo-lab .demo-badge{display:inline-block;color:#d5b982;font-size:10px;letter-spacing:.08em}
+.demo-lab .demo-banner .btn{flex:0 0 auto;white-space:nowrap}
+.demo-lab .comparison-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.demo-lab .comparison-card{min-width:0;display:grid;grid-template-columns:1fr auto;gap:6px;padding:13px 15px;text-align:left;background:#17211f;border:1px solid #34433f;color:#e2e4dc;cursor:pointer}
+.demo-lab .comparison-card:disabled{cursor:default;opacity:.7}.demo-lab .comparison-card.active{border-color:#c5a46d}
+.demo-lab .comparison-card span{font-size:12px;color:#aebbb2}.demo-lab .comparison-card strong{grid-column:1;font-size:16px;font-weight:600}
+.demo-lab .comparison-card strong.hit{color:#73e0c6}.demo-lab .comparison-card small{grid-column:2;grid-row:1/3;align-self:center;color:#a9b4ab;font:12px monospace}
+.demo-lab .plot-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.demo-lab .channel-switch{display:flex;gap:4px}.demo-lab .channel-switch button{border:1px solid #3e524e;background:#141f1d;color:#a4b7af;font-size:12px;padding:5px 10px;cursor:pointer}.demo-lab .channel-switch button.active{color:#e8dbb8;border-color:#c5a46d}
+.demo-lab .plot-legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:#b6c4bc;font-size:12px}.demo-lab .plot-legend label{display:flex;align-items:center;gap:5px;white-space:nowrap}.demo-lab .plot-legend input{accent-color:#c5a46d}
+.demo-lab .plot-legend i{display:inline-block;width:20px;border-top:3px solid #59d4c0}.demo-lab .plot-legend .legend-ref{border-top:3px dashed #e9b969}
+.demo-lab .candidates-heading{display:flex;align-items:center;justify-content:space-between;margin:22px 0 4px;color:#c7d0c5;font-size:13px}.demo-lab .candidates-heading b{font:12px monospace;color:#c5a46d}
+.demo-lab .candidate-card.active{border-color:#68cbb8}.demo-lab .candidate-card .btn{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.demo-lab .candidate-card .btn strong{color:#e8dfcc;font-weight:600}.demo-lab .candidate-card .btn span{display:block}
+@media(max-width:650px){.demo-lab .demo-banner{align-items:stretch;flex-direction:column}.demo-lab .demo-banner .btn{width:100%}.demo-lab .comparison-row{grid-template-columns:1fr}.demo-lab .plot-legend{gap:8px}}
+

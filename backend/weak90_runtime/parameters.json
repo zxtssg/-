@@ -1,0 +1,381 @@
+{
+  "tree": {
+    "note": "Post-hoc relaxed validation budget; no independent acceptance claim.",
+    "selected": "extra_trees",
+    "selected_cut": 0.5396068364154066,
+    "old_cut": 0.9556616776216588,
+    "selection_rule": "maximum validation hit gain, at most 2 additional background alerts",
+    "source_freeze_sha256": "0fd2d1fe0abce46efc6f53efec9b581f08434547dcdd022917d6b26ec636f57e",
+    "model_sha256": "8cf95b7634d5b10fa5070ac57e8c64e9be9e763b4c05d7259d66beff4c3fb817",
+    "program_sha256": "092bdeccdc0d0d1373d3ef78eb4af8aaf3adc892f21af4735b2e2e18fe6d645a",
+    "script_sha256": "f0707580898ba1a26a1bb82fd1fe4ce0470663f0dedc44bb6adcdb4d7ba3f1e8"
+  },
+  "treefloors": {
+    "note": "Thresholds from training positives; selection on reused validation; exploratory only.",
+    "selected": {
+      "name": "both10",
+      "quantile": 0.1,
+      "kind": "both",
+      "flat_min": 0.6450845473429084,
+      "coherence_min": 0.004946862631074177,
+      "retained_train_positive": 0.76,
+      "validation": {
+        "cases": 32,
+        "prior_hits": 20,
+        "hits": 24,
+        "gained": 4,
+        "lost": 0,
+        "prior_background_alerts": 8,
+        "background_alerts": 8,
+        "background_windows": 41
+      },
+      "vs_tree": {
+        "gained": 0,
+        "lost": 0
+      },
+      "qualifies": true
+    },
+    "choices": [
+      {
+        "name": "flat5",
+        "quantile": 0.05,
+        "kind": "flat",
+        "flat_min": -1.426009445838353,
+        "coherence_min": null,
+        "retained_train_positive": 0.92,
+        "validation": {
+          "cases": 32,
+          "prior_hits": 20,
+          "hits": 24,
+          "gained": 4,
+          "lost": 0,
+          "prior_background_alerts": 8,
+          "background_alerts": 10,
+          "background_windows": 41
+        },
+        "vs_tree": {
+          "gained": 0,
+          "lost": 0
+        },
+        "qualifies": false
+      },
+      {
+        "name": "coherence5",
+        "quantile": 0.05,
+        "kind": "coherence",
+        "flat_min": null,
+        "coherence_min": 0.004733539083447575,
+        "retained_train_positive": 0.92,
+        "validation": {
+          "cases": 32,
+          "prior_hits": 20,
+          "hits": 24,
+          "gained": 4,
+          "lost": 0,
+          "prior_background_alerts": 8,
+          "background_alerts": 9,
+          "background_windows": 41
+        },
+        "vs_tree": {
+          "gained": 0,
+          "lost": 0
+        },
+        "qualifies": true
+      },
+      {
+        "name": "both5",
+        "quantile": 0.05,
+        "kind": "both",
+        "flat_min": -1.426009445838353,
+        "coherence_min": 0.004733539083447575,
+        "retained_train_positive": 0.84,
+        "validation": {
+          "cases": 32,
+          "prior_hits": 20,
+          "hits": 24,
+          "gained": 4,
+          "lost": 0,
+          "prior_background_alerts": 8,
+          "background_alerts": 9,
+          "background_windows": 41
+        },
+        "vs_tree": {
+          "gained": 0,
+          "lost": 0
+        },
+        "qualifies": true
+      },
+      {
+        "name": "flat10",
+        "quantile": 0.1,
+        "kind": "flat",
+        "flat_min": 0.6450845473429084,
+        "coherence_min": null,
+        "retained_train_positive": 0.88,
+        "validation": {
+          "cases": 32,
+          "prior_hits": 20,
+          "hits": 24,
+          "gained": 4,
+          "lost": 0,
+          "prior_background_alerts": 8,
+          "background_alerts": 9,
+          "background_windows": 41
+        },
+        "vs_tree": {
+          "gained": 0,
+          "lost": 0
+        },
+        "qualifies": true
+      },
+      {
+        "name": "coherence10",
+        "quantile": 0.1,
+        "kind": "coherence",
+        "flat_min": null,
+        "coherence_min": 0.004946862631074177,
+        "retained_train_positive": 0.88,
+        "validation": {
+          "cases": 32,
+          "prior_hits": 20,
+          "hits": 24,
+          "gained": 4,
+          "lost": 0,
+          "prior_background_alerts": 8,
+          "background_alerts": 9,
+          "background_windows": 41
+        },
+        "vs_tree": {
+          "gained": 0,
+          "lost": 0
+        },
+        "qualifies": true
+      },
+      {
+        "name": "both10",
+        "quantile": 0.1,
+        "kind": "both",
+        "flat_min": 0.6450845473429084,
+        "coherence_min": 0.004946862631074177,
+        "retained_train_positive": 0.76,
+        "validation": {
+          "cases": 32,
+          "prior_hits": 20,
+          "hits": 24,
+          "gained": 4,
+          "lost": 0,
+          "prior_background_alerts": 8,
+          "background_alerts": 8,
+          "background_windows": 41
+        },
+        "vs_tree": {
+          "gained": 0,
+          "lost": 0
+        },
+        "qualifies": true
+      }
+    ],
+    "training_positive_count": 25,
+    "training_positive_sources": 7,
+    "thresholds": {
+      "0.05": {
+        "flat": -1.426009445838353,
+        "coherence": 0.004733539083447575
+      },
+      "0.1": {
+        "flat": 0.6450845473429084,
+        "coherence": 0.004946862631074177
+      }
+    },
+    "train_data_sha256": "737b9b684129f399defbf79751b69c9ecc8311cec58eb2636fd345757f81bb97",
+    "augmented_sha256": "79e111a90827acf986539c96f4910e75ff5868c7ad23db88ad5b948d75ccf305",
+    "tree_freeze_sha256": "8f3e4cef519bc1763e78692150321043a9398435cd0bcab1c54083372f692c62",
+    "protocol_sha256": "13c3db1db8414f07cc514e28191e1f9762e904e3a7c2ef8268a755da0b6aa034",
+    "gate_code_sha256": "3a313979235a0288683eb834c548105f83d4ad6ef1266450729dc1e1ff3b7f53",
+    "script_sha256": "e370cff9fa8d488694d81208cfed8716879a6255c72558d7f4fe67cab7864855"
+  },
+  "chirpfloors": {
+    "note": "Repeatedly inspected validation; exploratory only.",
+    "selected": {
+      "name": "flat0_coh10",
+      "flat_min": 0.0,
+      "coherence_min": 0.007003842035953266,
+      "cut": 0.2294727490911606,
+      "train_positive_retained": 0.89453125,
+      "validation": {
+        "cases": 32,
+        "old_hits": 25,
+        "hits": 26,
+        "gained": 1,
+        "lost": 0,
+        "background_windows": 41,
+        "old_background_alerts": 11,
+        "background_alerts": 9
+      },
+      "dual_qualifies": true
+    },
+    "category": "dual",
+    "trials": [
+      {
+        "name": "no_gate",
+        "flat_min": null,
+        "coherence_min": null,
+        "cut": 0.2294727490911606,
+        "train_positive_retained": 1.0,
+        "validation": {
+          "cases": 32,
+          "old_hits": 25,
+          "hits": 26,
+          "gained": 1,
+          "lost": 0,
+          "background_windows": 41,
+          "old_background_alerts": 11,
+          "background_alerts": 12
+        },
+        "dual_qualifies": false
+      },
+      {
+        "name": "flat0",
+        "flat_min": 0.0,
+        "coherence_min": null,
+        "cut": 0.2294727490911606,
+        "train_positive_retained": 0.99609375,
+        "validation": {
+          "cases": 32,
+          "old_hits": 25,
+          "hits": 26,
+          "gained": 1,
+          "lost": 0,
+          "background_windows": 41,
+          "old_background_alerts": 11,
+          "background_alerts": 11
+        },
+        "dual_qualifies": false
+      },
+      {
+        "name": "coh05",
+        "flat_min": null,
+        "coherence_min": 0.004494577411223618,
+        "cut": 0.2294727490911606,
+        "train_positive_retained": 0.94921875,
+        "validation": {
+          "cases": 32,
+          "old_hits": 25,
+          "hits": 26,
+          "gained": 1,
+          "lost": 0,
+          "background_windows": 41,
+          "old_background_alerts": 11,
+          "background_alerts": 12
+        },
+        "dual_qualifies": false
+      },
+      {
+        "name": "coh10",
+        "flat_min": null,
+        "coherence_min": 0.007003842035953266,
+        "cut": 0.2294727490911606,
+        "train_positive_retained": 0.8984375,
+        "validation": {
+          "cases": 32,
+          "old_hits": 25,
+          "hits": 26,
+          "gained": 1,
+          "lost": 0,
+          "background_windows": 41,
+          "old_background_alerts": 11,
+          "background_alerts": 10
+        },
+        "dual_qualifies": true
+      },
+      {
+        "name": "flat0_coh05",
+        "flat_min": 0.0,
+        "coherence_min": 0.004494577411223618,
+        "cut": 0.2294727490911606,
+        "train_positive_retained": 0.9453125,
+        "validation": {
+          "cases": 32,
+          "old_hits": 25,
+          "hits": 26,
+          "gained": 1,
+          "lost": 0,
+          "background_windows": 41,
+          "old_background_alerts": 11,
+          "background_alerts": 11
+        },
+        "dual_qualifies": false
+      },
+      {
+        "name": "flat0_coh10",
+        "flat_min": 0.0,
+        "coherence_min": 0.007003842035953266,
+        "cut": 0.2294727490911606,
+        "train_positive_retained": 0.89453125,
+        "validation": {
+          "cases": 32,
+          "old_hits": 25,
+          "hits": 26,
+          "gained": 1,
+          "lost": 0,
+          "background_windows": 41,
+          "old_background_alerts": 11,
+          "background_alerts": 9
+        },
+        "dual_qualifies": true
+      }
+    ],
+    "training_selected_positives": 256,
+    "training_source_recordings": 11,
+    "q05": 0.004494577411223618,
+    "q10": 0.007003842035953266,
+    "paired_model_sha256": "070130de19fb696c6aece6aa2c59c8049ef81743589356be085aea1dcd795111",
+    "original_data_sha256": "d8e2e43861b6346e1a6a27126264f376100051e49e5b25c312177c0164836472",
+    "gated_data_sha256": "5227fe6af81513c558731065b43521578265f24237af92356d71b05866da73dd",
+    "protocol_sha256": "7449ebb92cfbf04addb2f5f4d900b66f1658b14f148079cd05feb09788e74eff",
+    "script_sha256": "1ea4a7bf3fbdae9c8255f16c63faab58ae5de3ac0ec62ffa0dee966bb9637bb5"
+  },
+  "widefloors": {
+    "note": "Post-diagnostic 10% margin, four training sources; no selected -25 dB bilateral training positives.",
+    "flat_min": 0.0,
+    "min_log_channel_ratio": 2.3604600314000463,
+    "min_log1p_bilateral_peak": 3.0559889570459218,
+    "linear_margin": 0.9,
+    "training_sources": 4,
+    "training_candidates": 7,
+    "training_features_sha256": "2fa27404176af9d866c53e5155451678e58a1cc4c75fb5c8b0e9ed9e38824658",
+    "unilateral_gate_sha256": "4dabc6e6c781539f6a5f69f25b517cce909bb60d66aa84d61b4c8cbda84d88a6",
+    "protocol_sha256": "02f62a901bf72f9865422d422014fe40fae3f2d732adab918e8c74dd42f5d16f"
+  },
+  "tone": {
+    "note": "Post-hoc development acceptance on repeatedly used recordings; not a sealed independent evaluation.",
+    "selected_scales": [
+      "long"
+    ],
+    "base_cut": 33.2357095186596,
+    "scale_cuts": {
+      "long": 37.55902586774563
+    },
+    "summary": {
+      "short": {
+        "target_duration": "0.35",
+        "signal_only_gain": 5,
+        "extra_background_alerts": 3,
+        "passes": false
+      },
+      "long": {
+        "target_duration": "2.0",
+        "signal_only_gain": 2,
+        "extra_background_alerts": 0,
+        "passes": true
+      }
+    },
+    "trial_sha256": "4a164b01a59278dd091aa347df0109638200b43696f52f6309674596e31ca474",
+    "scale_bank_sha256": "aabe45591007689af18e59a058092b5e3a65469ca7f547ed9ee59c1ffdad0bc1",
+    "acceptance_protocol_sha256": "16296b6abd7ff96360579895801df5e1f63b324023b536d41739df7ddac738b9",
+    "duration_sha256": "5cf4c61d219c8bb95227107befb99fb971f26ac7e0aa49c7b07c60b6e1f2ca57",
+    "background_sha256": "18bf43164e0ac05773febcd694f87147c405b75bb5793c0323a565dc962d3440",
+    "both44_sha256": "c8950d1c3dcee03124a69451c6bb55a6803cb400627f595e7b82846690b87aab",
+    "multi_sha256": "c0c74f1ab4207f472504083a195d0803dc6b70b9a4b0b9fadc40de3465ed5700"
+  }
+}

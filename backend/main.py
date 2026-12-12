@@ -117,9 +117,11 @@ class AnalysisInput(BaseModel):
     start: float = Field(ge=0,le=7.75,allow_inf_nan=False)
     end: float = Field(ge=.25,le=8,allow_inf_nan=False)
     method: str
+    sample: Literal['case','demo_signal','demo_background'] = 'case'
     @model_validator(mode='after')
     def valid(self):
-        if self.end-self.start<.25 or self.method not in ('mix','left','right','difference'): raise ValueError('区间或方法无效')
+        if self.end-self.start<.25 or self.method not in ('mix','left','right','difference','auto','auto_fusion','auto_snr_model','auto_track_group','auto_track_35','auto_track_pair','auto_weak90'): raise ValueError('区间或方法无效')
+        if self.method in ('auto','auto_fusion','auto_snr_model','auto_track_group','auto_track_35','auto_track_pair','auto_weak90') and (self.start!=0 or self.end!=8): raise ValueError('自动定位需要扫描完整录音')
         return self
 
 def task_view(t):
@@ -421,12 +423,25 @@ def sound():
         w.writeframes((np.clip(stereo,-1,1)*32767).astype('<i2').tobytes())
     return result.getvalue()
 
+def sample_sound(sample='case'):
+    if sample=='case': return sound()
+    from demo_case import audio as demo_audio
+    return demo_audio(sample)
+
+@app.get('/api/rooms/{code}/analysis-demo')
+def analysis_demo(code: str, authorization: Optional[str]=Header(default=None)):
+    with Session(engine) as db:
+        m=membership(db,code,authorization)
+        if not can_read(db,m,'L1'): raise HTTPException(403,'无权查看演示录音')
+    from demo_case import reference
+    return reference()
+
 @app.get("/api/rooms/{code}/clues/{clue_id}/audio")
-def audio(code: str, clue_id: str, authorization: Optional[str]=Header(default=None)):
+def audio(code: str, clue_id: str, sample: Literal['case','demo_signal','demo_background']='case', authorization: Optional[str]=Header(default=None)):
     with Session(engine) as db:
         m=membership(db,code,authorization)
         if clue_id!="L1" or not can_read(db,m,clue_id): raise HTTPException(404,"录音不存在")
-    return Response(sound(), media_type="audio/wav",headers={"Cache-Control":"no-store"})
+    return Response(sample_sound(sample), media_type="audio/wav",headers={"Cache-Control":"no-store"})
 
 @app.get("/api/rooms/{code}/clues/{clue_id}/image")
 def evidence_image(code: str, clue_id: str, authorization: Optional[str]=Header(default=None)):
@@ -571,11 +586,30 @@ def result(code: str, authorization: Optional[str]=Header(default=None)):
 @app.post('/api/rooms/{code}/analysis')
 def create_analysis(code: str, data: AnalysisInput, authorization: Optional[str]=Header(default=None)):
     from forensics import VERSION
+    from stereo_locator import VERSION as LOCATOR_VERSION
     with Session(engine) as db:
         begin_locked(db);m=membership(db,code,authorization)
         if engine.dialect.name!='sqlite': db.execute(select(Room).where(Room.id==m.room_id).with_for_update())
         if not can_read(db,m,'L1'): raise HTTPException(403,'无权分析这段录音')
-        params=json.dumps({**data.model_dump(),'version':VERSION,'content_sha256':hashlib.sha256(sound()).hexdigest()},sort_keys=True)
+        values={**data.model_dump(exclude={'sample'}),'version':VERSION,'content_sha256':hashlib.sha256(sample_sound(data.sample)).hexdigest()}
+        if data.sample!='case': values['sample']=data.sample
+        if data.method=='auto': values['locator_version']=LOCATOR_VERSION
+        elif data.method=='auto_fusion':
+            from stereo_locator_v2_fusion import VERSION as FUSION_VERSION
+            values['locator_version']=FUSION_VERSION
+        elif data.method=='auto_snr_model':
+            from stereo_locator_snr_model import VERSION as MODEL_VERSION
+            values['locator_version']=MODEL_VERSION
+        elif data.method == 'auto_weak90':
+            from weak90_runtime.entry import VERSION as WEAK90_VERSION
+            values['locator_version']=WEAK90_VERSION
+        elif data.method == 'auto_track_pair':
+            from stereo_track_runtime import PAIR_VERSION
+            values['locator_version']=PAIR_VERSION
+        elif data.method in ('auto_track_group','auto_track_35'):
+            from stereo_track_runtime import VERSION as TRACK_VERSION
+            values['locator_version']=TRACK_VERSION+('-35' if data.method=='auto_track_35' else '-150')
+        params=json.dumps(values,sort_keys=True)
         old=db.scalar(select(AnalysisTask).where(AnalysisTask.room_id==m.room_id,AnalysisTask.member_id==m.id,AnalysisTask.clue_id=='L1',AnalysisTask.params==params,AnalysisTask.status.in_(['pending','running','succeeded'])).order_by(AnalysisTask.id.desc()).with_for_update())
         if old: return task_view(old)
         active=db.scalars(select(AnalysisTask.id).where(AnalysisTask.member_id==m.id,AnalysisTask.status.in_(['pending','running'])).with_for_update()).all()
@@ -626,6 +660,7 @@ def publish_analysis(code: str, task_id: int, authorization: Optional[str]=Heade
         if engine.dialect.name!='sqlite': db.execute(select(Room).where(Room.id==m.room_id).with_for_update())
         t=accessible_task(db,m,task_id,True)
         if t.status!='succeeded': raise HTTPException(409,'结果尚未完成')
+        if json.loads(t.params).get('sample','case')!='case': raise HTTPException(409,'演示样本不能公开为案件证据')
         t.public=1
         report_id='F'+str(t.id)
         existing=db.scalar(select(Shared).where(Shared.room_id==m.room_id,Shared.clue_id==report_id).with_for_update())

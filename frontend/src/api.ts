@@ -7,5 +7,5 @@ export async function api(path:string,opts:any={}) {
  if(!response.ok){let d:any={};try{d=await response.json()}catch{};throw new Error(typeof d.detail==='string'?d.detail:'操作未完成，请重试。')}
  return response.json()
 }
-export async function loadAudio(code:string,id:string){const r=await fetch('/api/rooms/'+code+'/clues/'+id+'/audio',{headers:{Authorization:'Bearer '+tokenFor(code)}});if(!r.ok)throw new Error('录音读取失败，请查看文字转录。');return URL.createObjectURL(await r.blob())}
+export async function loadAudio(code:string,id:string,sample='case'){const r=await fetch('/api/rooms/'+code+'/clues/'+id+'/audio?sample='+encodeURIComponent(sample),{headers:{Authorization:'Bearer '+tokenFor(code)}});if(!r.ok)throw new Error('录音读取失败，请查看文字转录。');return URL.createObjectURL(await r.blob())}
 export async function loadImage(code:string,id:string){const r=await fetch('/api/rooms/'+code+'/clues/'+id+'/image',{headers:{Authorization:'Bearer '+tokenFor(code)}});if(!r.ok)throw new Error('图片读取失败，请查看文字描述。');return URL.createObjectURL(await r.blob())}

@@ -1,0 +1,6 @@
+International Soundscape Database v1.0.1-alpha, RS101.wav (Russell Square, London).
+Creators: Andrew Mitchell, Tin Oberman, Francesco Aletta, Mercede Erfanian, Magdalena Kachlicka, Matteo Lionello, Xiang Fang and Jian Kang.
+Source and dataset citation: https://doi.org/10.5281/zenodo.10639661
+License: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+Changes: first eight seconds resampled to 22050 Hz stereo, normalised/quantised; one file mixes in a synthetic linear sweep at approximately -25 dB and the matched background uses the same scaling.
+Dataset creators request citation of the dataset and the protocol: https://doi.org/10.3390/app10072397

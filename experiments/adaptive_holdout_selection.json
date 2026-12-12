@@ -1,0 +1,171 @@
+{
+  "source": "https://zenodo.org/records/10106181",
+  "metadata_sha256": "b3dedd6553585feea5adb1dbc6c1a95f8f8a46d56922155045401d19408236b5",
+  "previous_manifest_sha256": "d1a9812e2be7199dd6eec26d94b5d9b3eba1b2cf8cc3bbdec3027dd0d8284a3f",
+  "selection_rule": "Two earliest sorted eligible IDs per city, at least 0.5 km from previous sites and each other; metadata only.",
+  "limitation": "Same cities, dataset and recording setup as development; not unseen-device or unseen-city testing.",
+  "files": [
+    {
+      "id": "R0053",
+      "city": "Berlin",
+      "location": "Leipziger Platz",
+      "upstream_name": "R0053_segment_binaural.wav",
+      "latitude": 52.509296,
+      "longitude": 13.37818,
+      "nearest_previous_site_km": 2.122583
+    },
+    {
+      "id": "R0054",
+      "city": "Berlin",
+      "location": "Gendarmenmarkt",
+      "upstream_name": "R0054_segment_binaural.wav",
+      "latitude": 52.513517,
+      "longitude": 13.3929,
+      "nearest_previous_site_km": 3.098122
+    },
+    {
+      "id": "R0017",
+      "city": "Boston",
+      "location": "Post Office Square",
+      "upstream_name": "R0017_segment_binaural.wav",
+      "latitude": 42.35623,
+      "longitude": -71.0556,
+      "nearest_previous_site_km": 0.568815
+    },
+    {
+      "id": "R0019",
+      "city": "Boston",
+      "location": "Christopher Columbus Waterfront Park",
+      "upstream_name": "R0019_segment_binaural.wav",
+      "latitude": 42.360975,
+      "longitude": -71.051846,
+      "nearest_previous_site_km": 0.588677
+    },
+    {
+      "id": "R0092",
+      "city": "Chicago",
+      "location": "River Walk - Arcade",
+      "upstream_name": "R0092_segment_binaural.wav",
+      "latitude": 41.887138,
+      "longitude": -87.631663,
+      "nearest_previous_site_km": 0.663221
+    },
+    {
+      "id": "R0094",
+      "city": "Chicago",
+      "location": "Federal Plaza",
+      "upstream_name": "R0094_segment_binaural.wav",
+      "latitude": 41.879048,
+      "longitude": -87.629467,
+      "nearest_previous_site_km": 0.663756
+    },
+    {
+      "id": "R0038",
+      "city": "Hong Kong",
+      "location": "Taikoo Shing",
+      "upstream_name": "R0038_segment_binaural.wav",
+      "latitude": 22.286715,
+      "longitude": 114.218385,
+      "nearest_previous_site_km": 4.410503
+    },
+    {
+      "id": "R0039",
+      "city": "Hong Kong",
+      "location": "Victoria Park",
+      "upstream_name": "R0039_segment_binaural.wav",
+      "latitude": 22.281835,
+      "longitude": 114.187832,
+      "nearest_previous_site_km": 1.23849
+    },
+    {
+      "id": "R0108",
+      "city": "Madrid",
+      "location": "Plaza de Olavide",
+      "upstream_name": "R0108_segment_binaural.wav",
+      "latitude": 40.43285,
+      "longitude": -3.700727,
+      "nearest_previous_site_km": 1.789766
+    },
+    {
+      "id": "R0109",
+      "city": "Madrid",
+      "location": "Plaza del Dos de Mayo",
+      "upstream_name": "R0109_segment_binaural.wav",
+      "latitude": 40.426854,
+      "longitude": -3.703708,
+      "nearest_previous_site_km": 1.108517
+    },
+    {
+      "id": "R0004",
+      "city": "Montreal",
+      "location": "Place Marguerite-Bourgeoys",
+      "upstream_name": "R0004_segment_binaural.wav",
+      "latitude": 45.507368,
+      "longitude": -73.555006,
+      "nearest_previous_site_km": 0.66496
+    },
+    {
+      "id": "R0005",
+      "city": "Montreal",
+      "location": "Parc La Fontaine",
+      "upstream_name": "R0005_segment_binaural.wav",
+      "latitude": 45.523279,
+      "longitude": -73.568341,
+      "nearest_previous_site_km": 2.152801
+    },
+    {
+      "id": "R0068",
+      "city": "New York",
+      "location": "Bowling Green",
+      "upstream_name": "R0068_segment_binaural.wav",
+      "latitude": 40.704898,
+      "longitude": -74.013691,
+      "nearest_previous_site_km": 0.525784
+    },
+    {
+      "id": "R0069",
+      "city": "New York",
+      "location": "Brooklyn Bridge Park",
+      "upstream_name": "R0069_segment_binaural.wav",
+      "latitude": 40.702319,
+      "longitude": -73.997133,
+      "nearest_previous_site_km": 1.374227
+    },
+    {
+      "id": "R0025",
+      "city": "Tianjin",
+      "location": "Xinkai Lake (NKU campus)",
+      "upstream_name": "R0025_segment_binaural.wav",
+      "latitude": 39.102765,
+      "longitude": 117.167819,
+      "nearest_previous_site_km": 0.548011
+    },
+    {
+      "id": "R0026",
+      "city": "Tianjin",
+      "location": "Water Park North",
+      "upstream_name": "R0026_segment_binaural.wav",
+      "latitude": 39.090986,
+      "longitude": 117.163317,
+      "nearest_previous_site_km": 1.912241
+    },
+    {
+      "id": "R0123",
+      "city": "Vilnius",
+      "location": "Saint Anne's Church",
+      "upstream_name": "R0123_segment_binaural.wav",
+      "latitude": 54.682659,
+      "longitude": 25.293156,
+      "nearest_previous_site_km": 0.507539
+    },
+    {
+      "id": "R0128",
+      "city": "Vilnius",
+      "location": "Stikliu Street",
+      "upstream_name": "R0128_segment_binaural.wav",
+      "latitude": 54.680431,
+      "longitude": 25.285918,
+      "nearest_previous_site_km": 0.536885
+    }
+  ]
+}

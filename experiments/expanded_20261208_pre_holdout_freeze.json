@@ -1,0 +1,14 @@
+{
+  "frozen_at": "2026-12-08T15:37:56.903354+08:00",
+  "selected_policy": "adjusted1",
+  "selection": "Development gain-condition total: adjusted1=184, raw1=183, raw2=183. Validation did not reject; inspect fresh holdout next.",
+  "hashes_sha256": {
+    "backend/stereo_locator.py": "1f65fcf80a58a09b7e57b5d5c8d350d5b0f45bb60f4a85a2f33ee7af2fb6c5bf",
+    "backend/stereo_locator_v2.py": "b8ca8071f063e77ca5a32fbf9fef67f94d64d7d6352cdb69349da8d5052b5d22",
+    "backend/stereo_locator_v2_fusion.py": "ee509e72759b1fa6f634d87b81d21a955805bb86b38b2cbdd2fca8562dd19898",
+    "experiments/evaluate_satp_expanded.py": "32d428d001dfc03887c30c1b158cb6229db93c89a09a095fcda1991792c5c8b0",
+    "experiments/compare_satp_fusion.py": "1f0281f8cd2bd9e7b6fea06ecdd6ec538cc2dbae8423725dc97c476c4308312d",
+    "experiments/SATP_EXPANDED_PROTOCOL.md": "32c90ad1f718f5329a4551e7e42c1430be79aa54fbb15951fbed630eeb6578a5",
+    "experiments/datasets/satp/manifest_expanded.json": "a16b8c8d4af27c0012f5345ca9b7df898d54c95da8b70be3f0386dddd2deb148"
+  }
+}

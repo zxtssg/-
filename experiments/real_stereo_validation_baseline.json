@@ -1,0 +1,1343 @@
+{
+  "dataset": "SATP CC-BY-4.0",
+  "split": "validation",
+  "variant": "baseline",
+  "source_files": [
+    "N1.wav",
+    "LS06.wav"
+  ],
+  "notes": [
+    "Real 24-bit binaural backgrounds resampled to 22050 Hz and converted to 16-bit PCM.",
+    "Injected targets are synthetic; natural audio has no clue labels.",
+    "Natural candidate rate is not a false-positive rate; at most 3 candidates.",
+    "The peak-amplitude baseline always returns up to three peaks; no common alert threshold is applied.",
+    "Hit requires same channel, within 45 Hz and any time overlap."
+  ],
+  "summary": {
+    "natural": {
+      "cases": 6,
+      "candidate_present": 6
+    },
+    "natural_right_attenuated": {
+      "cases": 6,
+      "candidate_present": 6
+    },
+    "natural_left_attenuated": {
+      "cases": 6,
+      "candidate_present": 6
+    },
+    "injected": {
+      "cases": 6,
+      "candidate_present": 6,
+      "top3_hit": 0
+    },
+    "injected_right_attenuated": {
+      "cases": 6,
+      "candidate_present": 6,
+      "top3_hit": 2
+    },
+    "injected_left_attenuated": {
+      "cases": 6,
+      "candidate_present": 6,
+      "top3_hit": 0
+    }
+  },
+  "cases": [
+    {
+      "source": "N1",
+      "offset_s": 0,
+      "case": "natural",
+      "truth": null,
+      "candidates": [
+        {
+          "start": 7.291065759637188,
+          "end": 7.383945578231293,
+          "midpoint": 7.337505668934241,
+          "frequency_hz": 4737.3046875,
+          "channel": "right",
+          "score": 0.0009118847430791329
+        },
+        {
+          "start": 7.523265306122449,
+          "end": 7.616145124716553,
+          "midpoint": 7.569705215419501,
+          "frequency_hz": 4285.107421875,
+          "channel": "right",
+          "score": 0.0008250315186566115
+        },
+        {
+          "start": 3.7616326530612243,
+          "end": 3.8545124716553287,
+          "midpoint": 3.8080725623582765,
+          "frequency_hz": 3843.6767578125,
+          "channel": "right",
+          "score": 0.0007574811944016482
+        }
+      ],
+      "elapsed_s": 0.01446340000256896
+    },
+    {
+      "source": "N1",
+      "offset_s": 0,
+      "case": "natural_right_attenuated",
+      "truth": null,
+      "candidates": [
+        {
+          "start": 7.291065759637188,
+          "end": 7.383945578231293,
+          "midpoint": 7.337505668934241,
+          "frequency_hz": 4737.3046875,
+          "channel": "right",
+          "score": 0.0005006783662123552
+        },
+        {
+          "start": 7.244625850340136,
+          "end": 7.337505668934241,
+          "midpoint": 7.291065759637188,
+          "frequency_hz": 3962.109375,
+          "channel": "left",
+          "score": 0.0004950437953929695
+        },
+        {
+          "start": 1.9969160997732427,
+          "end": 2.089795918367347,
+          "midpoint": 2.043356009070295,
+          "frequency_hz": 4565.0390625,
+          "channel": "left",
+          "score": 0.00048120474924654425
+        }
+      ],
+      "elapsed_s": 0.013494099985109642
+    },
+    {
+      "source": "N1",
+      "offset_s": 0,
+      "case": "natural_left_attenuated",
+      "truth": null,
+      "candidates": [
+        {
+          "start": 7.291065759637188,
+          "end": 7.383945578231293,
+          "midpoint": 7.337505668934241,
+          "frequency_hz": 4737.3046875,
+          "channel": "right",
+          "score": 0.0009118847430791329
+        },
+        {
+          "start": 7.523265306122449,
+          "end": 7.616145124716553,
+          "midpoint": 7.569705215419501,
+          "frequency_hz": 4285.107421875,
+          "channel": "right",
+          "score": 0.0008250315186566115
+        },
+        {
+          "start": 3.7616326530612243,
+          "end": 3.8545124716553287,
+          "midpoint": 3.8080725623582765,
+          "frequency_hz": 3843.6767578125,
+          "channel": "right",
+          "score": 0.0007574811944016482
+        }
+      ],
+      "elapsed_s": 0.013981199997942895
+    },
+    {
+      "source": "N1",
+      "offset_s": 0,
+      "case": "injected",
+      "truth": {
+        "start": 4.070008422444723,
+        "end": 5.454591054246306,
+        "frequency_hz": 1341.061845172444,
+        "channel": "left",
+        "amplitude": 0.0015
+      },
+      "candidates": [
+        {
+          "start": 7.291065759637188,
+          "end": 7.383945578231293,
+          "midpoint": 7.337505668934241,
+          "frequency_hz": 4737.3046875,
+          "channel": "right",
+          "score": 0.0009118847430791329
+        },
+        {
+          "start": 7.523265306122449,
+          "end": 7.616145124716553,
+          "midpoint": 7.569705215419501,
+          "frequency_hz": 4285.107421875,
+          "channel": "right",
+          "score": 0.0008250315186566115
+        },
+        {
+          "start": 3.7616326530612243,
+          "end": 3.8545124716553287,
+          "midpoint": 3.8080725623582765,
+          "frequency_hz": 3843.6767578125,
+          "channel": "right",
+          "score": 0.0007574811944016482
+        }
+      ],
+      "elapsed_s": 0.0129196000052616
+    },
+    {
+      "source": "N1",
+      "offset_s": 0,
+      "case": "injected_right_attenuated",
+      "truth": {
+        "start": 4.070008422444723,
+        "end": 5.454591054246306,
+        "frequency_hz": 1341.061845172444,
+        "channel": "left",
+        "amplitude": 0.0015
+      },
+      "candidates": [
+        {
+          "start": 4.179591836734694,
+          "end": 4.272471655328799,
+          "midpoint": 4.2260317460317465,
+          "frequency_hz": 1345.8251953125,
+          "channel": "left",
+          "score": 0.0007081572148293291
+        },
+        {
+          "start": 5.154829931972789,
+          "end": 5.2477097505668935,
+          "midpoint": 5.201269841269841,
+          "frequency_hz": 1345.8251953125,
+          "channel": "left",
+          "score": 0.0006869594609931978
+        },
+        {
+          "start": 7.291065759637188,
+          "end": 7.383945578231293,
+          "midpoint": 7.337505668934241,
+          "frequency_hz": 4737.3046875,
+          "channel": "right",
+          "score": 0.0005006783662123552
+        }
+      ],
+      "elapsed_s": 0.013528100011171773
+    },
+    {
+      "source": "N1",
+      "offset_s": 0,
+      "case": "injected_left_attenuated",
+      "truth": {
+        "start": 4.070008422444723,
+        "end": 5.454591054246306,
+        "frequency_hz": 1341.061845172444,
+        "channel": "left",
+        "amplitude": 0.0015
+      },
+      "candidates": [
+        {
+          "start": 7.291065759637188,
+          "end": 7.383945578231293,
+          "midpoint": 7.337505668934241,
+          "frequency_hz": 4737.3046875,
+          "channel": "right",
+          "score": 0.0009118847430791329
+        },
+        {
+          "start": 7.523265306122449,
+          "end": 7.616145124716553,
+          "midpoint": 7.569705215419501,
+          "frequency_hz": 4285.107421875,
+          "channel": "right",
+          "score": 0.0008250315186566115
+        },
+        {
+          "start": 3.7616326530612243,
+          "end": 3.8545124716553287,
+          "midpoint": 3.8080725623582765,
+          "frequency_hz": 3843.6767578125,
+          "channel": "right",
+          "score": 0.0007574811944016482
+        }
+      ],
+      "elapsed_s": 0.012360399996396154
+    },
+    {
+      "source": "N1",
+      "offset_s": 9,
+      "case": "natural",
+      "truth": null,
+      "candidates": [
+        {
+          "start": 6.965986394557823,
+          "end": 7.058866213151927,
+          "midpoint": 7.012426303854875,
+          "frequency_hz": 4500.439453125,
+          "channel": "right",
+          "score": 0.001035166737985613
+        },
+        {
+          "start": 3.01859410430839,
+          "end": 3.1114739229024946,
+          "midpoint": 3.0650340136054424,
+          "frequency_hz": 3854.443359375,
+          "channel": "right",
+          "score": 0.0009320879049097124
+        },
+        {
+          "start": 6.965986394557823,
+          "end": 7.058866213151927,
+          "midpoint": 7.012426303854875,
+          "frequency_hz": 4231.2744140625,
+          "channel": "right",
+          "score": 0.000847033980122623
+        }
+      ],
+      "elapsed_s": 0.012372899975162
+    },
+    {
+      "source": "N1",
+      "offset_s": 9,
+      "case": "natural_right_attenuated",
+      "truth": null,
+      "candidates": [
+        {
+          "start": 6.965986394557823,
+          "end": 7.058866213151927,
+          "midpoint": 7.012426303854875,
+          "frequency_hz": 4425.0732421875,
+          "channel": "left",
+          "score": 0.0007901815178825252
+        },
+        {
+          "start": 3.01859410430839,
+          "end": 3.1114739229024946,
+          "midpoint": 3.0650340136054424,
+          "frequency_hz": 3854.443359375,
+          "channel": "left",
+          "score": 0.0007404031951759908
+        },
+        {
+          "start": 3.2043537414965986,
+          "end": 3.297233560090703,
+          "midpoint": 3.250793650793651,
+          "frequency_hz": 4952.63671875,
+          "channel": "left",
+          "score": 0.0006165907093570224
+        }
+      ],
+      "elapsed_s": 0.012516099988715723
+    },
+    {
+      "source": "N1",
+      "offset_s": 9,
+      "case": "natural_left_attenuated",
+      "truth": null,
+      "candidates": [
+        {
+          "start": 6.965986394557823,
+          "end": 7.058866213151927,
+          "midpoint": 7.012426303854875,
+          "frequency_hz": 4500.439453125,
+          "channel": "right",
+          "score": 0.001035166737985613
+        },
+        {
+          "start": 3.01859410430839,
+          "end": 3.1114739229024946,
+          "midpoint": 3.0650340136054424,
+          "frequency_hz": 3854.443359375,
+          "channel": "right",
+          "score": 0.0009320879049097124
+        },
+        {
+          "start": 6.965986394557823,
+          "end": 7.058866213151927,
+          "midpoint": 7.012426303854875,
+          "frequency_hz": 4231.2744140625,
+          "channel": "right",
+          "score": 0.000847033980122623
+        }
+      ],
+      "elapsed_s": 0.012741400016238913
+    },
+    {
+      "source": "N1",
+      "offset_s": 9,
+      "case": "injected",
+      "truth": {
+        "start": 2.027197050467972,
+        "end": 3.4825955297707667,
+        "frequency_hz": 1109.9935884913298,
+        "channel": "right",
+        "amplitude": 0.0015
+      },
+      "candidates": [
+        {
+          "start": 6.965986394557823,
+          "end": 7.058866213151927,
+          "midpoint": 7.012426303854875,
+          "frequency_hz": 4500.439453125,
+          "channel": "right",
+          "score": 0.001035166737985613
+        },
+        {
+          "start": 3.01859410430839,
+          "end": 3.1114739229024946,
+          "midpoint": 3.0650340136054424,
+          "frequency_hz": 3854.443359375,
+          "channel": "right",
+          "score": 0.0009321481266862233
+        },
+        {
+          "start": 6.965986394557823,
+          "end": 7.058866213151927,
+          "midpoint": 7.012426303854875,
+          "frequency_hz": 4231.2744140625,
+          "channel": "right",
+          "score": 0.000847033980122623
+        }
+      ],
+      "elapsed_s": 0.012615300016477704
+    },
+    {
+      "source": "N1",
+      "offset_s": 9,
+      "case": "injected_right_attenuated",
+      "truth": {
+        "start": 2.027197050467972,
+        "end": 3.4825955297707667,
+        "frequency_hz": 1109.9935884913298,
+        "channel": "right",
+        "amplitude": 0.0015
+      },
+      "candidates": [
+        {
+          "start": 6.965986394557823,
+          "end": 7.058866213151927,
+          "midpoint": 7.012426303854875,
+          "frequency_hz": 4425.0732421875,
+          "channel": "left",
+          "score": 0.0007901815178825252
+        },
+        {
+          "start": 3.01859410430839,
+          "end": 3.1114739229024946,
+          "midpoint": 3.0650340136054424,
+          "frequency_hz": 3854.443359375,
+          "channel": "left",
+          "score": 0.0007404031951759908
+        },
+        {
+          "start": 3.2043537414965986,
+          "end": 3.297233560090703,
+          "midpoint": 3.250793650793651,
+          "frequency_hz": 4952.63671875,
+          "channel": "left",
+          "score": 0.0006165907093570224
+        }
+      ],
+      "elapsed_s": 0.012391500000376254
+    },
+    {
+      "source": "N1",
+      "offset_s": 9,
+      "case": "injected_left_attenuated",
+      "truth": {
+        "start": 2.027197050467972,
+        "end": 3.4825955297707667,
+        "frequency_hz": 1109.9935884913298,
+        "channel": "right",
+        "amplitude": 0.0015
+      },
+      "candidates": [
+        {
+          "start": 6.965986394557823,
+          "end": 7.058866213151927,
+          "midpoint": 7.012426303854875,
+          "frequency_hz": 4500.439453125,
+          "channel": "right",
+          "score": 0.001035166737985613
+        },
+        {
+          "start": 3.01859410430839,
+          "end": 3.1114739229024946,
+          "midpoint": 3.0650340136054424,
+          "frequency_hz": 3854.443359375,
+          "channel": "right",
+          "score": 0.0009321481266862233
+        },
+        {
+          "start": 6.965986394557823,
+          "end": 7.058866213151927,
+          "midpoint": 7.012426303854875,
+          "frequency_hz": 4231.2744140625,
+          "channel": "right",
+          "score": 0.000847033980122623
+        }
+      ],
+      "elapsed_s": 0.01297579999663867
+    },
+    {
+      "source": "N1",
+      "offset_s": 18,
+      "case": "natural",
+      "truth": null,
+      "candidates": [
+        {
+          "start": 5.201269841269841,
+          "end": 5.294149659863946,
+          "midpoint": 5.2477097505668935,
+          "frequency_hz": 3736.0107421875,
+          "channel": "right",
+          "score": 0.0016087036598336389
+        },
+        {
+          "start": 5.108390022675737,
+          "end": 5.201269841269841,
+          "midpoint": 5.154829931972789,
+          "frequency_hz": 4737.3046875,
+          "channel": "right",
+          "score": 0.0011701766163116835
+        },
+        {
+          "start": 4.6439909297052155,
+          "end": 4.73687074829932,
+          "midpoint": 4.690430839002268,
+          "frequency_hz": 4489.6728515625,
+          "channel": "right",
+          "score": 0.0010628661698834085
+        }
+      ],
+      "elapsed_s": 0.012559300026623532
+    },
+    {
+      "source": "N1",
+      "offset_s": 18,
+      "case": "natural_right_attenuated",
+      "truth": null,
+      "candidates": [
+        {
+          "start": 5.201269841269841,
+          "end": 5.294149659863946,
+          "midpoint": 5.2477097505668935,
+          "frequency_hz": 3736.0107421875,
+          "channel": "right",
+          "score": 0.0008831851812115989
+        },
+        {
+          "start": 1.9504761904761905,
+          "end": 2.043356009070295,
+          "midpoint": 1.9969160997732427,
+          "frequency_hz": 3940.576171875,
+          "channel": "left",
+          "score": 0.0007631310045737892
+        },
+        {
+          "start": 2.3219954648526078,
+          "end": 2.414875283446712,
+          "midpoint": 2.36843537414966,
+          "frequency_hz": 3585.2783203125,
+          "channel": "left",
+          "score": 0.0007222439645332826
+        }
+      ],
+      "elapsed_s": 0.013816799997584894
+    },
+    {
+      "source": "N1",
+      "offset_s": 18,
+      "case": "natural_left_attenuated",
+      "truth": null,
+      "candidates": [
+        {
+          "start": 5.201269841269841,
+          "end": 5.294149659863946,
+          "midpoint": 5.2477097505668935,
+          "frequency_hz": 3736.0107421875,
+          "channel": "right",
+          "score": 0.0016087036598336389
+        },
+        {
+          "start": 5.108390022675737,
+          "end": 5.201269841269841,
+          "midpoint": 5.154829931972789,
+          "frequency_hz": 4737.3046875,
+          "channel": "right",
+          "score": 0.0011701766163116835
+        },
+        {
+          "start": 4.6439909297052155,
+          "end": 4.73687074829932,
+          "midpoint": 4.690430839002268,
+          "frequency_hz": 4489.6728515625,
+          "channel": "right",
+          "score": 0.0010628661698834085
+        }
+      ],
+      "elapsed_s": 0.012488599983043969
+    },
+    {
+      "source": "N1",
+      "offset_s": 18,
+      "case": "injected",
+      "truth": {
+        "start": 3.934205857133565,
+        "end": 5.145528956554465,
+        "frequency_hz": 512.0527073059579,
+        "channel": "left",
+        "amplitude": 0.0015
+      },
+      "candidates": [
+        {
+          "start": 5.201269841269841,
+          "end": 5.294149659863946,
+          "midpoint": 5.2477097505668935,
+          "frequency_hz": 3736.0107421875,
+          "channel": "right",
+          "score": 0.0016087036598336389
+        },
+        {
+          "start": 5.108390022675737,
+          "end": 5.201269841269841,
+          "midpoint": 5.154829931972789,
+          "frequency_hz": 4737.3046875,
+          "channel": "right",
+          "score": 0.0011701766163116835
+        },
+        {
+          "start": 4.6439909297052155,
+          "end": 4.73687074829932,
+          "midpoint": 4.690430839002268,
+          "frequency_hz": 4489.6728515625,
+          "channel": "right",
+          "score": 0.0010628661698834085
+        }
+      ],
+      "elapsed_s": 0.012425599998096004
+    },
+    {
+      "source": "N1",
+      "offset_s": 18,
+      "case": "injected_right_attenuated",
+      "truth": {
+        "start": 3.934205857133565,
+        "end": 5.145528956554465,
+        "frequency_hz": 512.0527073059579,
+        "channel": "left",
+        "amplitude": 0.0015
+      },
+      "candidates": [
+        {
+          "start": 5.201269841269841,
+          "end": 5.294149659863946,
+          "midpoint": 5.2477097505668935,
+          "frequency_hz": 3736.0107421875,
+          "channel": "right",
+          "score": 0.0008831851812115989
+        },
+        {
+          "start": 4.040272108843538,
+          "end": 4.133151927437642,
+          "midpoint": 4.08671201814059,
+          "frequency_hz": 516.796875,
+          "channel": "left",
+          "score": 0.0007760834315036233
+        },
+        {
+          "start": 1.9504761904761905,
+          "end": 2.043356009070295,
+          "midpoint": 1.9969160997732427,
+          "frequency_hz": 3940.576171875,
+          "channel": "left",
+          "score": 0.0007631310045737892
+        }
+      ],
+      "elapsed_s": 0.013032999995630234
+    },
+    {
+      "source": "N1",
+      "offset_s": 18,
+      "case": "injected_left_attenuated",
+      "truth": {
+        "start": 3.934205857133565,
+        "end": 5.145528956554465,
+        "frequency_hz": 512.0527073059579,
+        "channel": "left",
+        "amplitude": 0.0015
+      },
+      "candidates": [
+        {
+          "start": 5.201269841269841,
+          "end": 5.294149659863946,
+          "midpoint": 5.2477097505668935,
+          "frequency_hz": 3736.0107421875,
+          "channel": "right",
+          "score": 0.0016087036598336389
+        },
+        {
+          "start": 5.108390022675737,
+          "end": 5.201269841269841,
+          "midpoint": 5.154829931972789,
+          "frequency_hz": 4737.3046875,
+          "channel": "right",
+          "score": 0.0011701766163116835
+        },
+        {
+          "start": 4.6439909297052155,
+          "end": 4.73687074829932,
+          "midpoint": 4.690430839002268,
+          "frequency_hz": 4489.6728515625,
+          "channel": "right",
+          "score": 0.0010628661698834085
+        }
+      ],
+      "elapsed_s": 0.012414600001648068
+    },
+    {
+      "source": "LS06",
+      "offset_s": 0,
+      "case": "natural",
+      "truth": null,
+      "candidates": [
+        {
+          "start": 1.6718367346938774,
+          "end": 1.7647165532879818,
+          "midpoint": 1.7182766439909296,
+          "frequency_hz": 269.1650390625,
+          "channel": "right",
+          "score": 0.009430144641362688
+        },
+        {
+          "start": 6.6873469387755105,
+          "end": 6.780226757369615,
+          "midpoint": 6.733786848072563,
+          "frequency_hz": 247.6318359375,
+          "channel": "left",
+          "score": 0.009151224598597851
+        },
+        {
+          "start": 7.848344671201814,
+          "end": 7.9412244897959186,
+          "midpoint": 7.894784580498866,
+          "frequency_hz": 215.33203125,
+          "channel": "right",
+          "score": 0.007562159048980746
+        }
+      ],
+      "elapsed_s": 0.012604800023837015
+    },
+    {
+      "source": "LS06",
+      "offset_s": 0,
+      "case": "natural_right_attenuated",
+      "truth": null,
+      "candidates": [
+        {
+          "start": 6.6873469387755105,
+          "end": 6.780226757369615,
+          "midpoint": 6.733786848072563,
+          "frequency_hz": 247.6318359375,
+          "channel": "left",
+          "score": 0.009151224598597851
+        },
+        {
+          "start": 1.5789569160997732,
+          "end": 1.6718367346938776,
+          "midpoint": 1.6253968253968254,
+          "frequency_hz": 269.1650390625,
+          "channel": "left",
+          "score": 0.008121181091326557
+        },
+        {
+          "start": 0.7430385487528345,
+          "end": 0.8359183673469387,
+          "midpoint": 0.7894784580498866,
+          "frequency_hz": 150.732421875,
+          "channel": "left",
+          "score": 0.005465028213165103
+        }
+      ],
+      "elapsed_s": 0.012397699989378452
+    },
+    {
+      "source": "LS06",
+      "offset_s": 0,
+      "case": "natural_left_attenuated",
+      "truth": null,
+      "candidates": [
+        {
+          "start": 1.6718367346938774,
+          "end": 1.7647165532879818,
+          "midpoint": 1.7182766439909296,
+          "frequency_hz": 269.1650390625,
+          "channel": "right",
+          "score": 0.009430144641362688
+        },
+        {
+          "start": 6.6873469387755105,
+          "end": 6.780226757369615,
+          "midpoint": 6.733786848072563,
+          "frequency_hz": 247.6318359375,
+          "channel": "right",
+          "score": 0.008437132098360334
+        },
+        {
+          "start": 7.848344671201814,
+          "end": 7.9412244897959186,
+          "midpoint": 7.894784580498866,
+          "frequency_hz": 215.33203125,
+          "channel": "right",
+          "score": 0.007562159048980746
+        }
+      ],
+      "elapsed_s": 0.012093900004401803
+    },
+    {
+      "source": "LS06",
+      "offset_s": 0,
+      "case": "injected",
+      "truth": {
+        "start": 5.413968430466609,
+        "end": 6.494286649964867,
+        "frequency_hz": 2004.4228935702913,
+        "channel": "right",
+        "amplitude": 0.0015777147107124722
+      },
+      "candidates": [
+        {
+          "start": 1.6718367346938774,
+          "end": 1.7647165532879818,
+          "midpoint": 1.7182766439909296,
+          "frequency_hz": 269.1650390625,
+          "channel": "right",
+          "score": 0.009430144641362688
+        },
+        {
+          "start": 6.6873469387755105,
+          "end": 6.780226757369615,
+          "midpoint": 6.733786848072563,
+          "frequency_hz": 247.6318359375,
+          "channel": "left",
+          "score": 0.009151224598597851
+        },
+        {
+          "start": 7.848344671201814,
+          "end": 7.9412244897959186,
+          "midpoint": 7.894784580498866,
+          "frequency_hz": 215.33203125,
+          "channel": "right",
+          "score": 0.007562159048980746
+        }
+      ],
+      "elapsed_s": 0.012415300006978214
+    },
+    {
+      "source": "LS06",
+      "offset_s": 0,
+      "case": "injected_right_attenuated",
+      "truth": {
+        "start": 5.413968430466609,
+        "end": 6.494286649964867,
+        "frequency_hz": 2004.4228935702913,
+        "channel": "right",
+        "amplitude": 0.0015777147107124722
+      },
+      "candidates": [
+        {
+          "start": 6.6873469387755105,
+          "end": 6.780226757369615,
+          "midpoint": 6.733786848072563,
+          "frequency_hz": 247.6318359375,
+          "channel": "left",
+          "score": 0.009151224598597851
+        },
+        {
+          "start": 1.5789569160997732,
+          "end": 1.6718367346938776,
+          "midpoint": 1.6253968253968254,
+          "frequency_hz": 269.1650390625,
+          "channel": "left",
+          "score": 0.008121181091326557
+        },
+        {
+          "start": 0.7430385487528345,
+          "end": 0.8359183673469387,
+          "midpoint": 0.7894784580498866,
+          "frequency_hz": 150.732421875,
+          "channel": "left",
+          "score": 0.005465028213165103
+        }
+      ],
+      "elapsed_s": 0.012411799980327487
+    },
+    {
+      "source": "LS06",
+      "offset_s": 0,
+      "case": "injected_left_attenuated",
+      "truth": {
+        "start": 5.413968430466609,
+        "end": 6.494286649964867,
+        "frequency_hz": 2004.4228935702913,
+        "channel": "right",
+        "amplitude": 0.0015777147107124722
+      },
+      "candidates": [
+        {
+          "start": 1.6718367346938774,
+          "end": 1.7647165532879818,
+          "midpoint": 1.7182766439909296,
+          "frequency_hz": 269.1650390625,
+          "channel": "right",
+          "score": 0.009430144641362688
+        },
+        {
+          "start": 6.6873469387755105,
+          "end": 6.780226757369615,
+          "midpoint": 6.733786848072563,
+          "frequency_hz": 247.6318359375,
+          "channel": "right",
+          "score": 0.008437132098360334
+        },
+        {
+          "start": 7.848344671201814,
+          "end": 7.9412244897959186,
+          "midpoint": 7.894784580498866,
+          "frequency_hz": 215.33203125,
+          "channel": "right",
+          "score": 0.007562159048980746
+        }
+      ],
+      "elapsed_s": 0.012793200003216043
+    },
+    {
+      "source": "LS06",
+      "offset_s": 9,
+      "case": "natural",
+      "truth": null,
+      "candidates": [
+        {
+          "start": 6.362267573696145,
+          "end": 6.455147392290249,
+          "midpoint": 6.408707482993197,
+          "frequency_hz": 269.1650390625,
+          "channel": "right",
+          "score": 0.009578134938773233
+        },
+        {
+          "start": 0.046439909297052155,
+          "end": 0.13931972789115646,
+          "midpoint": 0.09287981859410431,
+          "frequency_hz": 193.798828125,
+          "channel": "right",
+          "score": 0.006668983206160351
+        },
+        {
+          "start": 5.572789115646258,
+          "end": 5.6656689342403626,
+          "midpoint": 5.61922902494331,
+          "frequency_hz": 215.33203125,
+          "channel": "right",
+          "score": 0.006247689195186429
+        }
+      ],
+      "elapsed_s": 0.013216300023486838
+    },
+    {
+      "source": "LS06",
+      "offset_s": 9,
+      "case": "natural_right_attenuated",
+      "truth": null,
+      "candidates": [
+        {
+          "start": 6.315827664399093,
+          "end": 6.408707482993197,
+          "midpoint": 6.362267573696145,
+          "frequency_hz": 269.1650390625,
+          "channel": "left",
+          "score": 0.00824376180524772
+        },
+        {
+          "start": 0.046439909297052155,
+          "end": 0.13931972789115646,
+          "midpoint": 0.09287981859410431,
+          "frequency_hz": 193.798828125,
+          "channel": "left",
+          "score": 0.004951927061572981
+        },
+        {
+          "start": 1.811156462585034,
+          "end": 1.9040362811791385,
+          "midpoint": 1.8575963718820863,
+          "frequency_hz": 150.732421875,
+          "channel": "left",
+          "score": 0.004745613419701373
+        }
+      ],
+      "elapsed_s": 0.012353900005109608
+    },
+    {
+      "source": "LS06",
+      "offset_s": 9,
+      "case": "natural_left_attenuated",
+      "truth": null,
+      "candidates": [
+        {
+          "start": 6.362267573696145,
+          "end": 6.455147392290249,
+          "midpoint": 6.408707482993197,
+          "frequency_hz": 269.1650390625,
+          "channel": "right",
+          "score": 0.009578134938773233
+        },
+        {
+          "start": 0.046439909297052155,
+          "end": 0.13931972789115646,
+          "midpoint": 0.09287981859410431,
+          "frequency_hz": 193.798828125,
+          "channel": "right",
+          "score": 0.006668983206160351
+        },
+        {
+          "start": 5.572789115646258,
+          "end": 5.6656689342403626,
+          "midpoint": 5.61922902494331,
+          "frequency_hz": 215.33203125,
+          "channel": "right",
+          "score": 0.006247689195186429
+        }
+      ],
+      "elapsed_s": 0.012981300009414554
+    },
+    {
+      "source": "LS06",
+      "offset_s": 9,
+      "case": "injected",
+      "truth": {
+        "start": 4.327202593352213,
+        "end": 5.614491173496312,
+        "frequency_hz": 2321.135767179271,
+        "channel": "right",
+        "amplitude": 0.0015
+      },
+      "candidates": [
+        {
+          "start": 6.362267573696145,
+          "end": 6.455147392290249,
+          "midpoint": 6.408707482993197,
+          "frequency_hz": 269.1650390625,
+          "channel": "right",
+          "score": 0.009578134938773233
+        },
+        {
+          "start": 0.046439909297052155,
+          "end": 0.13931972789115646,
+          "midpoint": 0.09287981859410431,
+          "frequency_hz": 193.798828125,
+          "channel": "right",
+          "score": 0.006668983206160351
+        },
+        {
+          "start": 5.572789115646258,
+          "end": 5.6656689342403626,
+          "midpoint": 5.61922902494331,
+          "frequency_hz": 215.33203125,
+          "channel": "right",
+          "score": 0.0062476376887116904
+        }
+      ],
+      "elapsed_s": 0.012953900004504248
+    },
+    {
+      "source": "LS06",
+      "offset_s": 9,
+      "case": "injected_right_attenuated",
+      "truth": {
+        "start": 4.327202593352213,
+        "end": 5.614491173496312,
+        "frequency_hz": 2321.135767179271,
+        "channel": "right",
+        "amplitude": 0.0015
+      },
+      "candidates": [
+        {
+          "start": 6.315827664399093,
+          "end": 6.408707482993197,
+          "midpoint": 6.362267573696145,
+          "frequency_hz": 269.1650390625,
+          "channel": "left",
+          "score": 0.00824376180524772
+        },
+        {
+          "start": 0.046439909297052155,
+          "end": 0.13931972789115646,
+          "midpoint": 0.09287981859410431,
+          "frequency_hz": 193.798828125,
+          "channel": "left",
+          "score": 0.004951927061572981
+        },
+        {
+          "start": 1.811156462585034,
+          "end": 1.9040362811791385,
+          "midpoint": 1.8575963718820863,
+          "frequency_hz": 150.732421875,
+          "channel": "left",
+          "score": 0.004745613419701373
+        }
+      ],
+      "elapsed_s": 0.01261589999194257
+    },
+    {
+      "source": "LS06",
+      "offset_s": 9,
+      "case": "injected_left_attenuated",
+      "truth": {
+        "start": 4.327202593352213,
+        "end": 5.614491173496312,
+        "frequency_hz": 2321.135767179271,
+        "channel": "right",
+        "amplitude": 0.0015
+      },
+      "candidates": [
+        {
+          "start": 6.362267573696145,
+          "end": 6.455147392290249,
+          "midpoint": 6.408707482993197,
+          "frequency_hz": 269.1650390625,
+          "channel": "right",
+          "score": 0.009578134938773233
+        },
+        {
+          "start": 0.046439909297052155,
+          "end": 0.13931972789115646,
+          "midpoint": 0.09287981859410431,
+          "frequency_hz": 193.798828125,
+          "channel": "right",
+          "score": 0.006668983206160351
+        },
+        {
+          "start": 5.572789115646258,
+          "end": 5.6656689342403626,
+          "midpoint": 5.61922902494331,
+          "frequency_hz": 215.33203125,
+          "channel": "right",
+          "score": 0.0062476376887116904
+        }
+      ],
+      "elapsed_s": 0.01301579998107627
+    },
+    {
+      "source": "LS06",
+      "offset_s": 18,
+      "case": "natural",
+      "truth": null,
+      "candidates": [
+        {
+          "start": 0.0,
+          "end": 0.09287981859410431,
+          "midpoint": 0.046439909297052155,
+          "frequency_hz": 150.732421875,
+          "channel": "left",
+          "score": 0.00750340408574444
+        },
+        {
+          "start": 2.043356009070295,
+          "end": 2.1362358276643993,
+          "midpoint": 2.089795918367347,
+          "frequency_hz": 258.3984375,
+          "channel": "right",
+          "score": 0.006334561533420741
+        },
+        {
+          "start": 4.690430839002268,
+          "end": 4.783310657596372,
+          "midpoint": 4.73687074829932,
+          "frequency_hz": 333.7646484375,
+          "channel": "left",
+          "score": 0.005916555808978609
+        }
+      ],
+      "elapsed_s": 0.014042499999050051
+    },
+    {
+      "source": "LS06",
+      "offset_s": 18,
+      "case": "natural_right_attenuated",
+      "truth": null,
+      "candidates": [
+        {
+          "start": 0.0,
+          "end": 0.09287981859410431,
+          "midpoint": 0.046439909297052155,
+          "frequency_hz": 150.732421875,
+          "channel": "left",
+          "score": 0.00750340408574444
+        },
+        {
+          "start": 1.9504761904761905,
+          "end": 2.043356009070295,
+          "midpoint": 1.9969160997732427,
+          "frequency_hz": 247.6318359375,
+          "channel": "left",
+          "score": 0.0061547183290466935
+        },
+        {
+          "start": 4.690430839002268,
+          "end": 4.783310657596372,
+          "midpoint": 4.73687074829932,
+          "frequency_hz": 333.7646484375,
+          "channel": "left",
+          "score": 0.005916555808978609
+        }
+      ],
+      "elapsed_s": 0.013252700009616092
+    },
+    {
+      "source": "LS06",
+      "offset_s": 18,
+      "case": "natural_left_attenuated",
+      "truth": null,
+      "candidates": [
+        {
+          "start": 0.0,
+          "end": 0.09287981859410431,
+          "midpoint": 0.046439909297052155,
+          "frequency_hz": 150.732421875,
+          "channel": "right",
+          "score": 0.006676879531528571
+        },
+        {
+          "start": 2.043356009070295,
+          "end": 2.1362358276643993,
+          "midpoint": 2.089795918367347,
+          "frequency_hz": 258.3984375,
+          "channel": "right",
+          "score": 0.006334561533420741
+        },
+        {
+          "start": 4.226031746031746,
+          "end": 4.31891156462585,
+          "midpoint": 4.272471655328798,
+          "frequency_hz": 322.998046875,
+          "channel": "right",
+          "score": 0.004601875039036527
+        }
+      ],
+      "elapsed_s": 0.012302499992074445
+    },
+    {
+      "source": "LS06",
+      "offset_s": 18,
+      "case": "injected",
+      "truth": {
+        "start": 2.076750792403228,
+        "end": 3.503127716342055,
+        "frequency_hz": 2037.417673044843,
+        "channel": "left",
+        "amplitude": 0.0022212569252202962
+      },
+      "candidates": [
+        {
+          "start": 0.0,
+          "end": 0.09287981859410431,
+          "midpoint": 0.046439909297052155,
+          "frequency_hz": 150.732421875,
+          "channel": "left",
+          "score": 0.00750340408574444
+        },
+        {
+          "start": 2.043356009070295,
+          "end": 2.1362358276643993,
+          "midpoint": 2.089795918367347,
+          "frequency_hz": 258.3984375,
+          "channel": "right",
+          "score": 0.006334561533420741
+        },
+        {
+          "start": 4.690430839002268,
+          "end": 4.783310657596372,
+          "midpoint": 4.73687074829932,
+          "frequency_hz": 333.7646484375,
+          "channel": "left",
+          "score": 0.005916555808978609
+        }
+      ],
+      "elapsed_s": 0.012361300003249198
+    },
+    {
+      "source": "LS06",
+      "offset_s": 18,
+      "case": "injected_right_attenuated",
+      "truth": {
+        "start": 2.076750792403228,
+        "end": 3.503127716342055,
+        "frequency_hz": 2037.417673044843,
+        "channel": "left",
+        "amplitude": 0.0022212569252202962
+      },
+      "candidates": [
+        {
+          "start": 0.0,
+          "end": 0.09287981859410431,
+          "midpoint": 0.046439909297052155,
+          "frequency_hz": 150.732421875,
+          "channel": "left",
+          "score": 0.00750340408574444
+        },
+        {
+          "start": 1.9504761904761905,
+          "end": 2.043356009070295,
+          "midpoint": 1.9969160997732427,
+          "frequency_hz": 247.6318359375,
+          "channel": "left",
+          "score": 0.0061547183290466935
+        },
+        {
+          "start": 4.690430839002268,
+          "end": 4.783310657596372,
+          "midpoint": 4.73687074829932,
+          "frequency_hz": 333.7646484375,
+          "channel": "left",
+          "score": 0.005916555808978609
+        }
+      ],
+      "elapsed_s": 0.012590099999215454
+    },
+    {
+      "source": "LS06",
+      "offset_s": 18,
+      "case": "injected_left_attenuated",
+      "truth": {
+        "start": 2.076750792403228,
+        "end": 3.503127716342055,
+        "frequency_hz": 2037.417673044843,
+        "channel": "left",
+        "amplitude": 0.0022212569252202962
+      },
+      "candidates": [
+        {
+          "start": 0.0,
+          "end": 0.09287981859410431,
+          "midpoint": 0.046439909297052155,
+          "frequency_hz": 150.732421875,
+          "channel": "right",
+          "score": 0.006676879531528571
+        },
+        {
+          "start": 2.043356009070295,
+          "end": 2.1362358276643993,
+          "midpoint": 2.089795918367347,
+          "frequency_hz": 258.3984375,
+          "channel": "right",
+          "score": 0.006334561533420741
+        },
+        {
+          "start": 4.226031746031746,
+          "end": 4.31891156462585,
+          "midpoint": 4.272471655328798,
+          "frequency_hz": 322.998046875,
+          "channel": "right",
+          "score": 0.004601875039036527
+        }
+      ],
+      "elapsed_s": 0.013452300016069785
+    }
+  ]
+}
