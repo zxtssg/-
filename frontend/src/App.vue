@@ -28,6 +28,20 @@ const busyAction=async(fn:()=>Promise<any>)=>{error.value='';busy.value=true;try
 function notice(text:string){status.value=text;window.setTimeout(()=>{if(status.value===text)status.value=''},3500)}
 function navigate(path:string){router.push(path)}
 function confirmUnsaved(){return page.value!=='private'||noteSaved.value||window.confirm('你的私人笔记尚未保存，确定离开吗？')}
+async function logout(){
+ const roomCode=code.value
+ if(!roomCode||!window.confirm('退出后本浏览器将清除该房间的身份凭证，无法恢复当前身份；房间和角色仍会保留。确定退出吗？'))return
+ const failure=await router.push('/')
+ if(failure)return
+ localStorage.removeItem('oc-token-'+roomCode)
+ localStorage.removeItem('oc-analysis-pending-'+roomCode)
+ if(localStorage.getItem('oc-last-room')===roomCode){localStorage.removeItem('oc-last-room');lastRoom.value=''}
+ sessionVersion.value++;room.value=null;clues.value=[];selectedClue.value=null;note.value='';completedAnalysis.value=null
+ board.value={cards:[],links:[],messages:[],required:{}};result.value=null;modal.value='';error.value=''
+ if(audioUrl.value){URL.revokeObjectURL(audioUrl.value);audioUrl.value=''}
+ if(imageUrl.value){URL.revokeObjectURL(imageUrl.value);imageUrl.value=''}
+ notice('已退出当前房间')
+}
 onBeforeRouteLeave(()=>confirmUnsaved())
 onBeforeRouteUpdate(()=>confirmUnsaved())
 function roomPath(p=''){return '/room/'+code.value+(p?'/'+p:'')}
@@ -97,7 +111,7 @@ onBeforeUnmount(()=>{clearInterval(timer);if(audioUrl.value)URL.revokeObjectURL(
     <div v-if="code && room" class="header-case"><span class="slash">/</span> 案件 001 <span class="header-case-title">消失的最后一段广播</span></div>
     <nav class="header-right">
       <button v-if="completedAnalysis!==null && code" class="nav-link" @click="navigate(roomPath('lab')+'?task='+completedAnalysis);completedAnalysis=null">分析报告已更新 ↗</button>
-      <template v-if="code && room"><span class="connection"><i :class="{offline:!connected}"></i>{{connected?'调查已连接':'连接中断'}}</span><span class="header-user">{{roleName(room.me.role)}} / {{room.me.name}}</span></template>
+      <template v-if="code && room"><span class="connection"><i :class="{offline:!connected}"></i>{{connected?'调查已连接':'连接中断'}}</span><span class="header-user">{{roleName(room.me.role)}} / {{room.me.name}}</span><button class="nav-link" type="button" @click="logout">退出登录</button></template>
       <template v-else><button class="nav-link" @click="navigate('/case')">案件档案</button><a class="nav-link" href="#how" v-if="page==='home'">玩法说明</a></template>
     </nav>
   </header>

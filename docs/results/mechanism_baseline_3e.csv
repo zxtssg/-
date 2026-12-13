@@ -1,0 +1,6 @@
+tag,method,tasks,matched,missing,p95_wait,p95_e2e,slo_violations,slo_violation_rate,allocated_core_seconds,max_replicas,min_replicas,replica_changes,high1_p95,high2_p95,high2_violations,high2_tasks,mean_exec,failures,max_attempts,retries,duplicates,replica_seconds_2x
+hpa120_single,HPA-120,84,84,0,6.399,9.68,0,0.0,422.9,2,1,1,0.936,,,0,2.553,0,1,0,0,185.0
+fq90_single,FAST-QUEUE-90,84,84,0,6.356,9.413,0,0.0,355.0,2,1,2,0.938,,,0,2.403,0,1,0,0,115.0
+hpa90_single,HPA90-SINGLE,84,84,0,10.276,12.304,0,0.0,410.6,2,1,1,0.818,,,0,2.381,0,1,0,0,173.0
+hpa90_double,HPA90-DOUBLE,96,96,0,11.23,13.258,0,0.0,436.9,2,1,1,12.218,2.603,0.0,36,2.395,0,1,0,0,199.0
+fq90_double,FQ90-DOUBLE,96,96,0,20.485,22.856,6,0.0625,399.2,2,1,3,8.528,21.552,5.0,36,2.435,0,1,0,0,161.0

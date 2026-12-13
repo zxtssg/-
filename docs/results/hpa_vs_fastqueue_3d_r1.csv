@@ -1,0 +1,6 @@
+run_id,method,tasks,p95_wait,p95_e2e,max_wait,slo_violations,slo_violation_rate,allocated_core_seconds_240s,max_replicas,first_scale_after_high_load_seconds,failures,phase_low_tasks,phase_high_tasks,phase_recovery_tasks,phase_high_p95,phase_high_violations,phase_recovery_p95,phase_recovery_violations
+1,FIXED-1,84,50.771,55.005,54.063,44,0.5238,240.0,1,,0,9,54,21,51.717,32,50.802,12
+2,FIXED-2,84,2.256,5.585,3.314,0,0.0,480.0,2,,0,9,54,21,2.343,0,0.926,0
+3,HPA,84,6.399,9.68,8.797,0,0.0,422.9,2,12.1,0,9,54,21,7.05,0,0.949,0
+4,FAST-QUEUE,84,50.532,54.732,53.824,45,0.5357,240.0,1,,0,9,54,21,51.505,33,50.554,12
+5,FAST-QUEUE-VALID,84,6.356,9.413,7.884,0,0.0,355.0,2,20.3,0,9,54,21,6.911,0,1.005,0
